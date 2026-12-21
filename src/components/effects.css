@@ -1,0 +1,52 @@
+*{-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+html,body,#root{height:100%;margin:0;overflow:hidden;background:#0e7c86}
+#root{position:relative;font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-weight:700;color:#0b3b47}
+.kaydir{overflow-y:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}
+.kaydir *{touch-action:pan-y}
+.dugme{border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:pointer;text-align:center;position:relative}
+.dugme::before{content:'';position:absolute;left:50%;top:50%;width:max(100%,calc(56px / var(--s)));height:max(100%,calc(56px / var(--s)));transform:translate(-50%,-50%);border-radius:20px}
+.veli .dugme::before,.bag::before{width:100%;height:max(100%,calc(44px / var(--s)))}
+.nesne::before{width:100%;height:100%}
+.dugme:disabled{cursor:default}
+.dugme:disabled>*{opacity:.5}
+:focus{outline:none}
+/* Çerçeve yalnız dış klavye kullanılırken görünür; dokununca çıkmaz. */
+.klavye :focus-visible{outline:4px solid #ffc42e;outline-offset:2px;border-radius:20px}
+.yuzu{transition:transform 160ms cubic-bezier(.3,1.7,.5,1)}
+.dugme:active:not(:disabled)>.yuzu,.dugme:active:not(:disabled)>svg>.yuzu{transform:translateY(8px);transition:transform 90ms ease-out}
+.arac{transition:transform 160ms cubic-bezier(.3,1.7,.5,1)}.arac:active:not(:disabled){transform:translateY(6px) scale(.97);transition-duration:90ms}
+[dir=rtl] .ayna{transform:scaleX(-1)}
+[dir=rtl] .kuyruk{scale:-1 1}
+[dir=rtl] .sahne-yon{transform:scaleX(-1)}
+@keyframes yuz{50%{transform:translateY(7px)}}@keyframes kirp{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@keyframes dalga{50%{transform:translateX(-14px)}}@keyframes nab{50%{stroke-opacity:.35}}
+.yuz{animation:yuz 4.6s ease-in-out infinite}.kirp{animation:kirp 5s infinite}.dalga{animation:dalga 6s ease-in-out infinite}.nab{animation:nab 1.4s infinite}
+@keyframes nefes{50%{transform:scale(1.015,.975)}}.nefes{animation:nefes 3s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes don{to{transform:rotate(360deg)}}.don{animation:don 70s linear infinite}
+@keyframes parla{0%,100%{opacity:1}50%{opacity:.45}}.parla{animation:parla 1.1s ease-in-out infinite}
+@keyframes parla-yazi{0%,100%{text-shadow:0 0 0 #ffc42e00}50%{text-shadow:0 0 14px #ffe58a}}.parla-yazi{animation:parla-yazi 1.2s ease-in-out infinite}
+@keyframes parla-kutu{0%,100%{filter:drop-shadow(0 0 2px #ffe58a)}50%{filter:drop-shadow(0 0 12px #ffe58a)}}.parla-kutu{animation:parla-kutu 1.1s ease-in-out infinite}
+@keyframes salla{0%{transform:none}15%{transform:rotate(-4deg)}40%{transform:rotate(3.5deg)}70%{transform:rotate(-2deg)}100%{transform:none}}.salla{animation:salla 300ms}
+@keyframes ipucu{0%{opacity:0}45%{opacity:1}70%{opacity:.3}100%{opacity:1}}.ipucu{animation:ipucu 900ms 300ms both}
+@keyframes ac{0%{transform:scale(.3)}45%{transform:scale(1.14)}70%{transform:scale(.96)}100%{transform:none}}.ac{animation:ac 420ms both;transform-origin:195px 370px}.ac-html{animation:ac 420ms 60ms both}
+@keyframes sac{0%{transform:translateY(110px) scale(.2);opacity:0}25%{opacity:1}100%{transform:none;opacity:1}}.sac{animation:sac 620ms cubic-bezier(.2,.8,.3,1) both;transform-origin:195px 372px}
+@keyframes yildiz{0%{transform:scale(0) rotate(-40deg)}70%{transform:scale(1.2)}100%{transform:none}}.yildiz{animation:yildiz 460ms both}
+@keyframes uyuyan{0%,30%{transform:none;opacity:1}60%{transform:scaleX(0);opacity:1}61%,100%{transform:scaleX(0);opacity:0}}@keyframes yanan{0%,60%{transform:scaleX(0)}84%{transform:scale(1.12)}100%{transform:none}}
+.isik-uyuyan{animation:uyuyan 1400ms both}.isik-yanan{animation:yanan 1400ms both}
+@keyframes altin{0%{transform:translate(var(--ax),var(--ay)) scale(.3);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:none;opacity:0}}.altin{animation:altin 520ms ease-in-out both}
+@keyframes zipla{50%{transform:scale(1.1)}}.zipla{animation:zipla 180ms 5}
+@keyframes levha{from{transform:translateY(60%)}}.levha{animation:levha 280ms cubic-bezier(.2,.9,.3,1)}
+@keyframes elsalla{0%,100%{transform:rotate(0)}25%{transform:rotate(-16deg)}75%{transform:rotate(14deg)}}
+.selam .sol-kol{animation:elsalla .7s 3;transform-origin:36px 400px}
+@keyframes kapan{from{transform:translate(-50%,-50%) scale(0)}to{transform:translate(-50%,-50%) scale(1)}}@keyframes solma{from{opacity:1}to{opacity:0}}
+.gecis{position:absolute;width:300vmax;height:300vmax;clip-path:polygon(50% 0,93.3% 25%,93.3% 75%,50% 100%,6.7% 75%,6.7% 25%);background:#ffc42e;pointer-events:none;z-index:50;transform:translate(-50%,-50%)}
+.gecis.kapan{animation:kapan 220ms cubic-bezier(.5,0,.3,1) both}.gecis.acil{animation:solma 200ms ease-out both}
+.bebek{transition:transform .25s ease-out}
+.sakin *,.sakin *::before{animation:none!important;transition:none!important}
+.sakin .isik-uyuyan{opacity:0}
+.sakin .altin{opacity:0}
+
+/* Lalezar tek kalınlıktır; kalın yazıdan miras kalırsa tarayıcı harfi yapay kalınlaştırır. */
+svg text { font-weight: 400; }
+
+/* Her ekran sahnenin tamamını kaplar. */
+[data-ekran]{position:absolute;inset:0}

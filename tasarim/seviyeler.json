@@ -1,0 +1,2338 @@
+{
+ "aciklama": "Tosbi seviye verisi. Tek doğru kaynak budur; metinler çeviri anahtarına taşınır. ucretsiz=false olanlar tosbi_full satın alımıyla açılır.",
+ "bolgeler": [
+  {
+   "no": 1,
+   "bolge": "Manav",
+   "konu": "Toplama",
+   "seviyeler": [
+    {
+     "id": "1-1",
+     "ad": "Say ve ver",
+     "ucretsiz": true,
+     "ekran": "S1-1",
+     "ilk_oyun": [
+      {
+       "tip": "say_ver",
+       "nesne": "armut",
+       "adet": 3,
+       "cevap": 3
+      },
+      {
+       "tip": "say_ver",
+       "nesne": "elma",
+       "adet": 5,
+       "cevap": 5
+      },
+      {
+       "tip": "say_ver",
+       "nesne": "muz",
+       "adet": 7,
+       "cevap": 7
+      },
+      {
+       "tip": "say_ver",
+       "nesne": "elma",
+       "adet": 8,
+       "cevap": 8
+      }
+     ],
+     "puf": "Son söylediğin sayı, kaç tane olduğudur.",
+     "yakalanan_hata": "Bir meyveyi iki kez saymak",
+     "tekrar_uretec": "adet 3-10"
+    },
+    {
+     "id": "1-2",
+     "ad": "5’e kadar topla",
+     "ucretsiz": true,
+     "ekran": "S1-2",
+     "ilk_oyun": [
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 2
+        },
+        {
+         "nesne": "armut",
+         "adet": 3
+        }
+       ],
+       "cevap": 5
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "muz",
+         "adet": 1
+        },
+        {
+         "nesne": "elma",
+         "adet": 2
+        }
+       ],
+       "cevap": 3
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "armut",
+         "adet": 3
+        },
+        {
+         "nesne": "muz",
+         "adet": 1
+        }
+       ],
+       "cevap": 4
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 4
+        },
+        {
+         "nesne": "muz",
+         "adet": 1
+        }
+       ],
+       "cevap": 5
+      }
+     ],
+     "puf": "Büyük sayıdan başla, küçüğü üstüne say.",
+     "yakalanan_hata": "Baştan 1, 2, 3 diye yeniden saymak",
+     "tekrar_uretec": "iki toplanan >=1, toplam 3-5"
+    },
+    {
+     "id": "1-3",
+     "ad": "10’a kadar topla",
+     "ucretsiz": true,
+     "ekran": "S1-3",
+     "ilk_oyun": [
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "muz",
+         "adet": 4
+        },
+        {
+         "nesne": "elma",
+         "adet": 5
+        }
+       ],
+       "cevap": 9
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 3
+        },
+        {
+         "nesne": "armut",
+         "adet": 4
+        }
+       ],
+       "cevap": 7
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "armut",
+         "adet": 6
+        },
+        {
+         "nesne": "muz",
+         "adet": 2
+        }
+       ],
+       "cevap": 8
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 5
+        },
+        {
+         "nesne": "muz",
+         "adet": 5
+        }
+       ],
+       "cevap": 10
+      }
+     ],
+     "puf": "Önce 5 yap, kalanı ekle.",
+     "yakalanan_hata": "Bir eksik ya da bir fazla saymak",
+     "tekrar_uretec": "iki toplanan >=1, toplam 6-10"
+    },
+    {
+     "id": "1-4",
+     "ad": "10’a tamamla",
+     "ucretsiz": true,
+     "ekran": "S1-4",
+     "ilk_oyun": [
+      {
+       "tip": "ona_tamamla",
+       "nesne": "muz",
+       "var": 7,
+       "cevap": 3
+      },
+      {
+       "tip": "ona_tamamla",
+       "nesne": "elma",
+       "var": 4,
+       "cevap": 6
+      },
+      {
+       "tip": "ona_tamamla",
+       "nesne": "armut",
+       "var": 9,
+       "cevap": 1
+      },
+      {
+       "tip": "ona_tamamla",
+       "nesne": "muz",
+       "var": 6,
+       "cevap": 4
+      }
+     ],
+     "puf": "10’un arkadaşları: 9 ve 1, 8 ve 2, 7 ve 3.",
+     "yakalanan_hata": "Eklediği yerine toplamı söylemek",
+     "tekrar_uretec": "var 1-9"
+    },
+    {
+     "id": "1-5",
+     "ad": "10’u geç",
+     "ucretsiz": true,
+     "ekran": "S1-5",
+     "ilk_oyun": [
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 8
+        },
+        {
+         "nesne": "armut",
+         "adet": 5
+        }
+       ],
+       "cevap": 13
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "muz",
+         "adet": 9
+        },
+        {
+         "nesne": "elma",
+         "adet": 4
+        }
+       ],
+       "cevap": 13
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "armut",
+         "adet": 7
+        },
+        {
+         "nesne": "muz",
+         "adet": 6
+        }
+       ],
+       "cevap": 13
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 8
+        },
+        {
+         "nesne": "muz",
+         "adet": 8
+        }
+       ],
+       "cevap": 16
+      }
+     ],
+     "puf": "8’e 2 ver, 10 olsun. Geriye 3 kalır: 13.",
+     "yakalanan_hata": "Onluğu unutup 3 demek",
+     "tekrar_uretec": "iki toplanan 4-9, toplam 11-18"
+    },
+    {
+     "id": "1-6",
+     "ad": "Üç sayı topla",
+     "ucretsiz": true,
+     "ekran": "S1-6",
+     "ilk_oyun": [
+      {
+       "tip": "topla_sor",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 3
+        },
+        {
+         "nesne": "armut",
+         "adet": 4
+        },
+        {
+         "nesne": "muz",
+         "adet": 2
+        }
+       ],
+       "cevap": 9
+      },
+      {
+       "tip": "topla_sor",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 5
+        },
+        {
+         "nesne": "armut",
+         "adet": 5
+        },
+        {
+         "nesne": "muz",
+         "adet": 3
+        }
+       ],
+       "cevap": 13
+      },
+      {
+       "tip": "topla_sor",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 2
+        },
+        {
+         "nesne": "armut",
+         "adet": 6
+        },
+        {
+         "nesne": "muz",
+         "adet": 4
+        }
+       ],
+       "cevap": 12
+      },
+      {
+       "tip": "topla_sor",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 4
+        },
+        {
+         "nesne": "armut",
+         "adet": 6
+        },
+        {
+         "nesne": "muz",
+         "adet": 5
+        }
+       ],
+       "cevap": 15
+      }
+     ],
+     "puf": "10 yapan ikiliyi bul, önce onu topla.",
+     "yakalanan_hata": "Üç sayıdan birini atlamak",
+     "tekrar_uretec": "üç toplanan 1-6, toplam 8-15; en az bir siparişte 10 yapan ikili olsun"
+    },
+    {
+     "id": "1-7",
+     "ad": "Usta sınavı",
+     "ucretsiz": true,
+     "ekran": "S1-7",
+     "ilk_oyun": [
+      {
+       "tip": "say_ver",
+       "nesne": "armut",
+       "adet": 5,
+       "cevap": 5
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 6
+        },
+        {
+         "nesne": "muz",
+         "adet": 3
+        }
+       ],
+       "cevap": 9
+      },
+      {
+       "tip": "ona_tamamla",
+       "nesne": "armut",
+       "var": 8,
+       "cevap": 2
+      },
+      {
+       "tip": "topla",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 9
+        },
+        {
+         "nesne": "armut",
+         "adet": 6
+        }
+       ],
+       "cevap": 15
+      },
+      {
+       "tip": "topla_sor",
+       "parcalar": [
+        {
+         "nesne": "elma",
+         "adet": 4
+        },
+        {
+         "nesne": "armut",
+         "adet": 3
+        },
+        {
+         "nesne": "muz",
+         "adet": 6
+        }
+       ],
+       "cevap": 13
+      }
+     ],
+     "puf": "4 ile 6 arkadaştır: 10. Üstüne 3.",
+     "sinav": true,
+     "en_fazla_hata": 2,
+     "tekrar_uretec": "bu bölgenin 1-6. seviyelerinin üreteçlerinden birer sipariş, 5 farklı seviye"
+    }
+   ]
+  },
+  {
+   "no": 2,
+   "bolge": "Kasa",
+   "konu": "Çıkarma",
+   "seviyeler": [
+    {
+     "id": "2-1",
+     "ad": "Az para üstü",
+     "ucretsiz": true,
+     "ekran": "S2-1",
+     "ilk_oyun": [
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 7
+        }
+       ],
+       "cevap": 3
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 5
+        }
+       ],
+       "cevap": 5
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 9
+        }
+       ],
+       "cevap": 1
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "süt",
+         "fiyat": 6
+        }
+       ],
+       "cevap": 4
+      }
+     ],
+     "puf": "Fiyattan verilen paraya kadar say.",
+     "yakalanan_hata": "Para üstü yerine fiyatı geri vermek",
+     "tekrar_uretec": "verilen 10, fiyat 5-9"
+    },
+    {
+     "id": "2-2",
+     "ad": "10 liradan",
+     "ucretsiz": false,
+     "ekran": "S2-2",
+     "ilk_oyun": [
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "süt",
+         "fiyat": 3
+        }
+       ],
+       "cevap": 7
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 1
+        }
+       ],
+       "cevap": 9
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 8
+        }
+       ],
+       "cevap": 2
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "süt",
+         "fiyat": 4
+        }
+       ],
+       "cevap": 6
+      }
+     ],
+     "puf": "Çıkarma, iki sayı arasındaki adımdır.",
+     "yakalanan_hata": "5 lira yerine beş tane 1 aramak",
+     "tekrar_uretec": "verilen 10, fiyat 1-9"
+    },
+    {
+     "id": "2-3",
+     "ad": "20 liradan, kolay",
+     "ucretsiz": false,
+     "ekran": "S2-3",
+     "ilk_oyun": [
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 14
+        }
+       ],
+       "cevap": 6
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 17
+        }
+       ],
+       "cevap": 3
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 11
+        }
+       ],
+       "cevap": 9
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 18
+        }
+       ],
+       "cevap": 2
+      }
+     ],
+     "puf": "14’e 1 ekle 15, 5 daha 20.",
+     "yakalanan_hata": "Onluğu karıştırıp 16 vermek",
+     "tekrar_uretec": "verilen 20, fiyat 11-19"
+    },
+    {
+     "id": "2-4",
+     "ad": "20 liradan, zor",
+     "ucretsiz": false,
+     "ekran": "S2-4",
+     "ilk_oyun": [
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 6
+        }
+       ],
+       "cevap": 14
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 9
+        }
+       ],
+       "cevap": 11
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "süt",
+         "fiyat": 3
+        }
+       ],
+       "cevap": 17
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 10
+        }
+       ],
+       "cevap": 10
+      }
+     ],
+     "puf": "Önce 10’a git, sonra 10 daha ekle.",
+     "yakalanan_hata": "10 lirayı vermeyi unutmak",
+     "tekrar_uretec": "verilen 20, fiyat 1-10"
+    },
+    {
+     "id": "2-5",
+     "ad": "İki ürün",
+     "ucretsiz": false,
+     "ekran": "S2-5",
+     "ilk_oyun": [
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 6
+        },
+        {
+         "urun": "süt",
+         "fiyat": 7
+        }
+       ],
+       "cevap": 7
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 5
+        },
+        {
+         "urun": "süt",
+         "fiyat": 4
+        }
+       ],
+       "cevap": 11
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 8
+        },
+        {
+         "urun": "ekmek",
+         "fiyat": 3
+        }
+       ],
+       "cevap": 9
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 9
+        },
+        {
+         "urun": "bal",
+         "fiyat": 9
+        }
+       ],
+       "cevap": 2
+      }
+     ],
+     "puf": "Önce iki fiyatı topla, sonra çıkar.",
+     "yakalanan_hata": "İkinci ürünü hesaba katmamak",
+     "tekrar_uretec": "verilen 20, iki fiyat 2-9, toplam 9-19"
+    },
+    {
+     "id": "2-6",
+     "ad": "50 liradan",
+     "ucretsiz": false,
+     "ekran": "S2-6",
+     "ilk_oyun": [
+      {
+       "tip": "para_ustu",
+       "verilen": 50,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 32
+        }
+       ],
+       "cevap": 18
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 50,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 45
+        }
+       ],
+       "cevap": 5
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 50,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 18
+        }
+       ],
+       "cevap": 32
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 50,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 27
+        }
+       ],
+       "cevap": 23
+      }
+     ],
+     "puf": "Önce en yakın onluğa çık: 32, 40, 50.",
+     "yakalanan_hata": "8 ile 10’u toplarken şaşırmak",
+     "tekrar_uretec": "verilen 50, fiyat 11-49"
+    },
+    {
+     "id": "2-7",
+     "ad": "Usta sınavı",
+     "ucretsiz": false,
+     "ekran": "S2-7",
+     "ilk_oyun": [
+      {
+       "tip": "para_ustu",
+       "verilen": 10,
+       "urunler": [
+        {
+         "urun": "süt",
+         "fiyat": 6
+        }
+       ],
+       "cevap": 4
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "kek",
+         "fiyat": 16
+        }
+       ],
+       "cevap": 4
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 7
+        }
+       ],
+       "cevap": 13
+      },
+      {
+       "tip": "para_ustu_sor",
+       "verilen": 20,
+       "urunler": [
+        {
+         "urun": "ekmek",
+         "fiyat": 4
+        },
+        {
+         "urun": "bal",
+         "fiyat": 8
+        }
+       ],
+       "cevap": 8
+      },
+      {
+       "tip": "para_ustu",
+       "verilen": 50,
+       "urunler": [
+        {
+         "urun": "bal",
+         "fiyat": 35
+        }
+       ],
+       "cevap": 15
+      }
+     ],
+     "puf": "Fişi topla, sonra 20’ye kadar say.",
+     "sinav": true,
+     "en_fazla_hata": 2,
+     "tekrar_uretec": "bu bölgenin 1-6. seviyelerinin üreteçlerinden birer sipariş, 5 farklı seviye"
+    }
+   ]
+  },
+  {
+   "no": 3,
+   "bolge": "Yumurta deposu",
+   "konu": "Çarpma",
+   "seviyeler": [
+    {
+     "id": "3-1",
+     "ad": "2’şerli sıralar",
+     "ucretsiz": true,
+     "ekran": "S3-1",
+     "ilk_oyun": [
+      {
+       "tip": "koli_diz",
+       "sira": 3,
+       "sirada": 2,
+       "cevap": 6
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 5,
+       "sirada": 2,
+       "cevap": 10
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 2,
+       "sirada": 2,
+       "cevap": 4
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 4,
+       "sirada": 2,
+       "cevap": 8
+      }
+     ],
+     "puf": "3 × 2, üç tane 2 demektir: 2 + 2 + 2.",
+     "yakalanan_hata": "3 ile 2’yi toplayıp 5 demek",
+     "tekrar_uretec": "sırada 2, sıra 2-6"
+    },
+    {
+     "id": "3-2",
+     "ad": "5’erli sıralar",
+     "ucretsiz": false,
+     "ekran": "S3-2",
+     "ilk_oyun": [
+      {
+       "tip": "koli_diz",
+       "sira": 4,
+       "sirada": 5,
+       "cevap": 20
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 2,
+       "sirada": 5,
+       "cevap": 10
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 5,
+       "sirada": 5,
+       "cevap": 25
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 3,
+       "sirada": 5,
+       "cevap": 15
+      }
+     ],
+     "puf": "Beşer say, saate bakar gibi.",
+     "yakalanan_hata": "Sıra sayısı ile sıradaki yumurtayı karıştırmak",
+     "tekrar_uretec": "sırada 5, sıra 2-6"
+    },
+    {
+     "id": "3-3",
+     "ad": "10’arlı sıralar",
+     "ucretsiz": false,
+     "ekran": "S3-3",
+     "ilk_oyun": [
+      {
+       "tip": "koli_diz",
+       "sira": 3,
+       "sirada": 10,
+       "cevap": 30
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 5,
+       "sirada": 10,
+       "cevap": 50
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 2,
+       "sirada": 10,
+       "cevap": 20
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 4,
+       "sirada": 10,
+       "cevap": 40
+      }
+     ],
+     "puf": "Onar say. Sonunda hep 0 vardır.",
+     "yakalanan_hata": "3 ile 10’u toplayıp 13 demek",
+     "tekrar_uretec": "sırada 10, sıra 2-5"
+    },
+    {
+     "id": "3-4",
+     "ad": "3’erli sıralar",
+     "ucretsiz": false,
+     "ekran": "S3-4",
+     "ilk_oyun": [
+      {
+       "tip": "koli_diz",
+       "sira": 4,
+       "sirada": 3,
+       "cevap": 12
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 2,
+       "sirada": 3,
+       "cevap": 6
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 5,
+       "sirada": 3,
+       "cevap": 15
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 3,
+       "sirada": 3,
+       "cevap": 9
+      }
+     ],
+     "puf": "Üçer say: 3, 6, 9, 12.",
+     "yakalanan_hata": "Son sırayı saymayı unutmak",
+     "tekrar_uretec": "sırada 3, sıra 2-6"
+    },
+    {
+     "id": "3-5",
+     "ad": "4’erli sıralar",
+     "ucretsiz": false,
+     "ekran": "S3-5",
+     "ilk_oyun": [
+      {
+       "tip": "koli_diz",
+       "sira": 5,
+       "sirada": 4,
+       "cevap": 20
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 3,
+       "sirada": 4,
+       "cevap": 12
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 2,
+       "sirada": 4,
+       "cevap": 8
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 4,
+       "sirada": 4,
+       "cevap": 16
+      }
+     ],
+     "puf": "4 kere, 2 kerenin iki katıdır.",
+     "yakalanan_hata": "İki katını almayı unutup 10 demek",
+     "tekrar_uretec": "sırada 4, sıra 2-6"
+    },
+    {
+     "id": "3-6",
+     "ad": "Karışık koli",
+     "ucretsiz": false,
+     "ekran": "S3-6",
+     "ilk_oyun": [
+      {
+       "tip": "koli_sor",
+       "sira": 5,
+       "sirada": 6,
+       "cevap": 30
+      },
+      {
+       "tip": "koli_sor",
+       "sira": 4,
+       "sirada": 3,
+       "cevap": 12
+      },
+      {
+       "tip": "koli_sor",
+       "sira": 3,
+       "sirada": 6,
+       "cevap": 18
+      },
+      {
+       "tip": "koli_sor",
+       "sira": 5,
+       "sirada": 5,
+       "cevap": 25
+      }
+     ],
+     "puf": "5 × 6 ile 6 × 5 aynıdır. Bildiğin taraftan say.",
+     "yakalanan_hata": "Çarpmak yerine toplamak: 5 + 6 = 11",
+     "tekrar_uretec": "sıra 2-6, sırada 2-6"
+    },
+    {
+     "id": "3-7",
+     "ad": "Usta sınavı",
+     "ucretsiz": false,
+     "ekran": "S3-7",
+     "ilk_oyun": [
+      {
+       "tip": "koli_diz",
+       "sira": 4,
+       "sirada": 2,
+       "cevap": 8
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 3,
+       "sirada": 5,
+       "cevap": 15
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 4,
+       "sirada": 10,
+       "cevap": 40
+      },
+      {
+       "tip": "koli_diz",
+       "sira": 5,
+       "sirada": 3,
+       "cevap": 15
+      },
+      {
+       "tip": "koli_sor",
+       "sira": 4,
+       "sirada": 6,
+       "cevap": 24
+      }
+     ],
+     "puf": "4 × 5 = 20. Bir 4 daha ekle.",
+     "sinav": true,
+     "en_fazla_hata": 2,
+     "tekrar_uretec": "bu bölgenin 1-6. seviyelerinin üreteçlerinden birer sipariş, 5 farklı seviye"
+    }
+   ]
+  },
+  {
+   "no": 4,
+   "bolge": "Kurabiye köşesi",
+   "konu": "Bölme",
+   "seviyeler": [
+    {
+     "id": "4-1",
+     "ad": "2 tabağa paylaştır",
+     "ucretsiz": true,
+     "ekran": "S4-1",
+     "ilk_oyun": [
+      {
+       "tip": "paylastir",
+       "toplam": 8,
+       "tabak": 2,
+       "cevap": 4
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 6,
+       "tabak": 2,
+       "cevap": 3
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 10,
+       "tabak": 2,
+       "cevap": 5
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 12,
+       "tabak": 2,
+       "cevap": 6
+      }
+     ],
+     "puf": "Sırayla birer birer dağıt.",
+     "yakalanan_hata": "Tabakları eşit yapmadan vermek",
+     "tekrar_uretec": "tabak 2, tabakta 2-6"
+    },
+    {
+     "id": "4-2",
+     "ad": "3 tabağa paylaştır",
+     "ucretsiz": false,
+     "ekran": "S4-2",
+     "ilk_oyun": [
+      {
+       "tip": "paylastir",
+       "toplam": 12,
+       "tabak": 3,
+       "cevap": 4
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 9,
+       "tabak": 3,
+       "cevap": 3
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 6,
+       "tabak": 3,
+       "cevap": 2
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 15,
+       "tabak": 3,
+       "cevap": 5
+      }
+     ],
+     "puf": "Çarpmayla kontrol et: 3 × 4 = 12.",
+     "yakalanan_hata": "12’den 3 çıkarıp 9 demek",
+     "tekrar_uretec": "tabak 3, tabakta 2-6"
+    },
+    {
+     "id": "4-3",
+     "ad": "4 tabağa paylaştır",
+     "ucretsiz": false,
+     "ekran": "S4-3",
+     "ilk_oyun": [
+      {
+       "tip": "paylastir",
+       "toplam": 12,
+       "tabak": 4,
+       "cevap": 3
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 8,
+       "tabak": 4,
+       "cevap": 2
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 16,
+       "tabak": 4,
+       "cevap": 4
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 20,
+       "tabak": 4,
+       "cevap": 5
+      }
+     ],
+     "puf": "Önce ikiye böl, sonra bir daha ikiye.",
+     "yakalanan_hata": "İlk yarıda durup 6 demek",
+     "tekrar_uretec": "tabak 4, tabakta 2-5"
+    },
+    {
+     "id": "4-4",
+     "ad": "5 tabağa paylaştır",
+     "ucretsiz": false,
+     "ekran": "S4-4",
+     "ilk_oyun": [
+      {
+       "tip": "paylastir",
+       "toplam": 20,
+       "tabak": 5,
+       "cevap": 4
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 10,
+       "tabak": 5,
+       "cevap": 2
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 15,
+       "tabak": 5,
+       "cevap": 3
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 25,
+       "tabak": 5,
+       "cevap": 5
+      }
+     ],
+     "puf": "Beşer say: 20’ye kaç adımda vardın?",
+     "yakalanan_hata": "Tabak sayısını cevap sanmak",
+     "tekrar_uretec": "tabak 5, tabakta 2-5"
+    },
+    {
+     "id": "4-5",
+     "ad": "Karışık tabak",
+     "ucretsiz": false,
+     "ekran": "S4-5",
+     "ilk_oyun": [
+      {
+       "tip": "tabakta_kac",
+       "toplam": 15,
+       "tabak": 3,
+       "cevap": 5
+      },
+      {
+       "tip": "tabakta_kac",
+       "toplam": 16,
+       "tabak": 4,
+       "cevap": 4
+      },
+      {
+       "tip": "tabakta_kac",
+       "toplam": 14,
+       "tabak": 2,
+       "cevap": 7
+      },
+      {
+       "tip": "tabakta_kac",
+       "toplam": 20,
+       "tabak": 5,
+       "cevap": 4
+      }
+     ],
+     "puf": "“3 kere kaç 15 eder?” diye sor.",
+     "yakalanan_hata": "Bölmek yerine çıkarmak: 15 − 3 = 12",
+     "tekrar_uretec": "tabak 2-5, tabakta 2-6"
+    },
+    {
+     "id": "4-6",
+     "ad": "Artan kurabiye",
+     "ucretsiz": false,
+     "ekran": "S4-6",
+     "ilk_oyun": [
+      {
+       "tip": "artan",
+       "toplam": 7,
+       "tabak": 2,
+       "tabakta": 3,
+       "cevap": 1
+      },
+      {
+       "tip": "artan",
+       "toplam": 10,
+       "tabak": 3,
+       "tabakta": 3,
+       "cevap": 1
+      },
+      {
+       "tip": "artan",
+       "toplam": 11,
+       "tabak": 4,
+       "tabakta": 2,
+       "cevap": 3
+      },
+      {
+       "tip": "artan",
+       "toplam": 9,
+       "tabak": 2,
+       "tabakta": 4,
+       "cevap": 1
+      }
+     ],
+     "puf": "Artan, tabak sayısından hep küçüktür.",
+     "yakalanan_hata": "Artan yerine tabaktakini söylemek",
+     "tekrar_uretec": "tabak 2-5, tabakta 2-5, artan 1..tabak-1"
+    },
+    {
+     "id": "4-7",
+     "ad": "Usta sınavı",
+     "ucretsiz": false,
+     "ekran": "S4-7",
+     "ilk_oyun": [
+      {
+       "tip": "paylastir",
+       "toplam": 12,
+       "tabak": 2,
+       "cevap": 6
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 9,
+       "tabak": 3,
+       "cevap": 3
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 16,
+       "tabak": 4,
+       "cevap": 4
+      },
+      {
+       "tip": "paylastir",
+       "toplam": 15,
+       "tabak": 5,
+       "cevap": 3
+      },
+      {
+       "tip": "artan",
+       "toplam": 13,
+       "tabak": 4,
+       "tabakta": 3,
+       "cevap": 1
+      }
+     ],
+     "puf": "Tabağa girmeyenleri say.",
+     "sinav": true,
+     "en_fazla_hata": 2,
+     "tekrar_uretec": "bu bölgenin 1-6. seviyelerinin üreteçlerinden birer sipariş, 5 farklı seviye"
+    }
+   ]
+  },
+  {
+   "no": 5,
+   "bolge": "Pizza fırını",
+   "konu": "Kesirler",
+   "seviyeler": [
+    {
+     "id": "5-1",
+     "ad": "Tek dilim",
+     "ucretsiz": true,
+     "ekran": "S5-1",
+     "ilk_oyun": [
+      {
+       "tip": "dilim_ver",
+       "pay": 1,
+       "payda": 4,
+       "cevap": 1
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 1,
+       "payda": 2,
+       "cevap": 1
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 1,
+       "payda": 6,
+       "cevap": 1
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 1,
+       "payda": 3,
+       "cevap": 1
+      }
+     ],
+     "puf": "Alttaki sayı kaç eş dilim olduğunu söyler.",
+     "yakalanan_hata": "1/4’e bakıp 4 dilim vermek",
+     "tekrar_uretec": "pay 1, payda 2-8"
+    },
+    {
+     "id": "5-2",
+     "ad": "Birkaç dilim",
+     "ucretsiz": false,
+     "ekran": "S5-2",
+     "ilk_oyun": [
+      {
+       "tip": "dilim_ver",
+       "pay": 3,
+       "payda": 4,
+       "cevap": 3
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 2,
+       "payda": 3,
+       "cevap": 2
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 2,
+       "payda": 5,
+       "cevap": 2
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 4,
+       "payda": 5,
+       "cevap": 4
+      }
+     ],
+     "puf": "Üstteki sayı kaç dilim vereceğini söyler.",
+     "yakalanan_hata": "Kalan dilimi vermek",
+     "tekrar_uretec": "pay 2..payda-1, payda 3-5"
+    },
+    {
+     "id": "5-3",
+     "ad": "Çok dilimli",
+     "ucretsiz": false,
+     "ekran": "S5-3",
+     "ilk_oyun": [
+      {
+       "tip": "dilim_ver",
+       "pay": 5,
+       "payda": 8,
+       "cevap": 5
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 4,
+       "payda": 6,
+       "cevap": 4
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 3,
+       "payda": 7,
+       "cevap": 3
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 7,
+       "payda": 8,
+       "cevap": 7
+      }
+     ],
+     "puf": "Önce alttaki sayıya bak, acele etme.",
+     "yakalanan_hata": "Çok dilimde sayıyı şaşırmak",
+     "tekrar_uretec": "pay 2..payda-1, payda 6-8"
+    },
+    {
+     "id": "5-4",
+     "ad": "Kaçı kaldı?",
+     "ucretsiz": false,
+     "ekran": "S5-4",
+     "ilk_oyun": [
+      {
+       "tip": "kalan_kesir",
+       "yenen": 3,
+       "payda": 8,
+       "cevap": "5/8"
+      },
+      {
+       "tip": "kalan_kesir",
+       "yenen": 1,
+       "payda": 4,
+       "cevap": "3/4"
+      },
+      {
+       "tip": "kalan_kesir",
+       "yenen": 2,
+       "payda": 6,
+       "cevap": "4/6"
+      },
+      {
+       "tip": "kalan_kesir",
+       "yenen": 4,
+       "payda": 5,
+       "cevap": "1/5"
+      }
+     ],
+     "puf": "Pizzanın tamamı 8/8’dir.",
+     "yakalanan_hata": "Kalan yerine yeneni söylemek",
+     "tekrar_uretec": "yenen 1..payda-1, payda 3-8"
+    },
+    {
+     "id": "5-5",
+     "ad": "Hangisi büyük?",
+     "ucretsiz": false,
+     "ekran": "S5-5",
+     "ilk_oyun": [
+      {
+       "tip": "buyuk_kesir",
+       "kesirler": [
+        "1/3",
+        "1/5"
+       ],
+       "cevap": "1/3"
+      },
+      {
+       "tip": "buyuk_kesir",
+       "kesirler": [
+        "1/2",
+        "1/4"
+       ],
+       "cevap": "1/2"
+      },
+      {
+       "tip": "buyuk_kesir",
+       "kesirler": [
+        "1/4",
+        "1/6"
+       ],
+       "cevap": "1/4"
+      },
+      {
+       "tip": "buyuk_kesir",
+       "kesirler": [
+        "1/5",
+        "1/8"
+       ],
+       "cevap": "1/5"
+      }
+     ],
+     "puf": "Çok kişiye bölünen pizzada dilim küçülür.",
+     "yakalanan_hata": "5, 3’ten büyük diye 1/5’i seçmek",
+     "tekrar_uretec": "1/x ile 1/y, x<y, x 2-5, y 3-8"
+    },
+    {
+     "id": "5-6",
+     "ad": "Denk kesir",
+     "ucretsiz": false,
+     "ekran": "S5-6",
+     "ilk_oyun": [
+      {
+       "tip": "denk_ver",
+       "kesir": "1/2",
+       "yeni_payda": 4,
+       "cevap": 2
+      },
+      {
+       "tip": "denk_ver",
+       "kesir": "1/2",
+       "yeni_payda": 8,
+       "cevap": 4
+      },
+      {
+       "tip": "denk_ver",
+       "kesir": "1/3",
+       "yeni_payda": 6,
+       "cevap": 2
+      },
+      {
+       "tip": "denk_ver",
+       "kesir": "3/4",
+       "yeni_payda": 8,
+       "cevap": 6
+      }
+     ],
+     "puf": "Yarım pizza, 4 dilimde 2 dilimdir.",
+     "yakalanan_hata": "Dilim sayısına bakıp 1 dilim vermek",
+     "tekrar_uretec": "1/2, 1/3, 2/3, 1/4, 3/4; yeni payda en çok 8"
+    },
+    {
+     "id": "5-7",
+     "ad": "Usta sınavı",
+     "ucretsiz": false,
+     "ekran": "S5-7",
+     "ilk_oyun": [
+      {
+       "tip": "dilim_ver",
+       "pay": 1,
+       "payda": 6,
+       "cevap": 1
+      },
+      {
+       "tip": "dilim_ver",
+       "pay": 3,
+       "payda": 5,
+       "cevap": 3
+      },
+      {
+       "tip": "kalan_kesir",
+       "yenen": 5,
+       "payda": 8,
+       "cevap": "3/8"
+      },
+      {
+       "tip": "buyuk_kesir",
+       "kesirler": [
+        "1/3",
+        "1/7"
+       ],
+       "cevap": "1/3"
+      },
+      {
+       "tip": "denk_sor",
+       "kesir": "2/3",
+       "yeni_payda": 6,
+       "cevap": "4/6"
+      }
+     ],
+     "puf": "Her dilimi ikiye böl: 2 dilim 4 olur.",
+     "sinav": true,
+     "en_fazla_hata": 2,
+     "tekrar_uretec": "bu bölgenin 1-6. seviyelerinin üreteçlerinden birer sipariş, 5 farklı seviye"
+    }
+   ]
+  },
+  {
+   "no": 6,
+   "bolge": "Saat kulesi",
+   "konu": "Saat okuma",
+   "seviyeler": [
+    {
+     "id": "6-1",
+     "ad": "Tam saat",
+     "ucretsiz": true,
+     "ekran": "S6-1",
+     "ilk_oyun": [
+      {
+       "tip": "saat_kur",
+       "saat": 3,
+       "dakika": 0,
+       "cevap": "3:00"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 7,
+       "dakika": 0,
+       "cevap": "7:00"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 10,
+       "dakika": 0,
+       "cevap": "10:00"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 1,
+       "dakika": 0,
+       "cevap": "1:00"
+      }
+     ],
+     "puf": "Uzun kol 12’deyse saat tamdır.",
+     "yakalanan_hata": "Kısa kol ile uzun kolu karıştırmak",
+     "tekrar_uretec": "saat 1-12, dakika 0"
+    },
+    {
+     "id": "6-2",
+     "ad": "Buçuk",
+     "ucretsiz": false,
+     "ekran": "S6-2",
+     "ilk_oyun": [
+      {
+       "tip": "saat_kur",
+       "saat": 7,
+       "dakika": 30,
+       "cevap": "7:30"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 2,
+       "dakika": 30,
+       "cevap": "2:30"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 11,
+       "dakika": 30,
+       "cevap": "11:30"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 5,
+       "dakika": 30,
+       "cevap": "5:30"
+      }
+     ],
+     "puf": "Buçukta kısa kol iki sayının ortasındadır.",
+     "yakalanan_hata": "Kısa kolu tam 7’de bırakmak",
+     "tekrar_uretec": "saat 1-12, dakika 30"
+    },
+    {
+     "id": "6-3",
+     "ad": "Çeyrek geçe",
+     "ucretsiz": false,
+     "ekran": "S6-3",
+     "ilk_oyun": [
+      {
+       "tip": "saat_kur",
+       "saat": 5,
+       "dakika": 15,
+       "cevap": "5:15"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 9,
+       "dakika": 15,
+       "cevap": "9:15"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 12,
+       "dakika": 15,
+       "cevap": "12:15"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 4,
+       "dakika": 15,
+       "cevap": "4:15"
+      }
+     ],
+     "puf": "Çeyrek 15 dakikadır, saatin dörtte biri.",
+     "yakalanan_hata": "Uzun kol 3’te diye 3 dakika demek",
+     "tekrar_uretec": "saat 1-12, dakika 15"
+    },
+    {
+     "id": "6-4",
+     "ad": "Çeyrek kala",
+     "ucretsiz": false,
+     "ekran": "S6-4",
+     "ilk_oyun": [
+      {
+       "tip": "saat_kur",
+       "saat": 3,
+       "dakika": 45,
+       "cevap": "3:45"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 8,
+       "dakika": 45,
+       "cevap": "8:45"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 10,
+       "dakika": 45,
+       "cevap": "10:45"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 6,
+       "dakika": 45,
+       "cevap": "6:45"
+      }
+     ],
+     "puf": "4 olmasına 15 dakika var: 3:45.",
+     "yakalanan_hata": "Saati 4:45 kurmak",
+     "tekrar_uretec": "saat 1-12, dakika 45"
+    },
+    {
+     "id": "6-5",
+     "ad": "5’er dakika",
+     "ucretsiz": false,
+     "ekran": "S6-5",
+     "ilk_oyun": [
+      {
+       "tip": "saat_kur",
+       "saat": 4,
+       "dakika": 25,
+       "cevap": "4:25"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 1,
+       "dakika": 50,
+       "cevap": "1:50"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 8,
+       "dakika": 5,
+       "cevap": "8:05"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 10,
+       "dakika": 40,
+       "cevap": "10:40"
+      }
+     ],
+     "puf": "Uzun kol her sayıda 5 dakika ilerler.",
+     "yakalanan_hata": "5’i gösteren kola 5 dakika demek",
+     "tekrar_uretec": "saat 1-12, dakika 5in katı, 0/15/30/45 hariç"
+    },
+    {
+     "id": "6-6",
+     "ad": "Ne zaman pişer?",
+     "ucretsiz": false,
+     "ekran": "S6-6",
+     "ilk_oyun": [
+      {
+       "tip": "saat_sonra_kur",
+       "saat": 2,
+       "dakika": 15,
+       "ekle": 30,
+       "cevap": "2:45"
+      },
+      {
+       "tip": "saat_sonra_kur",
+       "saat": 4,
+       "dakika": 0,
+       "ekle": 45,
+       "cevap": "4:45"
+      },
+      {
+       "tip": "saat_sonra_kur",
+       "saat": 6,
+       "dakika": 30,
+       "ekle": 15,
+       "cevap": "6:45"
+      },
+      {
+       "tip": "saat_sonra_kur",
+       "saat": 3,
+       "dakika": 45,
+       "ekle": 30,
+       "cevap": "4:15"
+      }
+     ],
+     "puf": "60 dakika dolunca saat bir artar.",
+     "yakalanan_hata": "3:75 gibi olmayan bir saat söylemek",
+     "tekrar_uretec": "dakika 0/15/30/45, ekle 15/30/45"
+    },
+    {
+     "id": "6-7",
+     "ad": "Usta sınavı",
+     "ucretsiz": false,
+     "ekran": "S6-7",
+     "ilk_oyun": [
+      {
+       "tip": "saat_kur",
+       "saat": 8,
+       "dakika": 0,
+       "cevap": "8:00"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 4,
+       "dakika": 30,
+       "cevap": "4:30"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 6,
+       "dakika": 15,
+       "cevap": "6:15"
+      },
+      {
+       "tip": "saat_kur",
+       "saat": 1,
+       "dakika": 45,
+       "cevap": "1:45"
+      },
+      {
+       "tip": "saat_sonra_sor",
+       "saat": 5,
+       "dakika": 20,
+       "ekle": 30,
+       "cevap": "5:50"
+      }
+     ],
+     "puf": "Uzun kol 6 sayı ilerler.",
+     "sinav": true,
+     "en_fazla_hata": 2,
+     "tekrar_uretec": "bu bölgenin 1-6. seviyelerinin üreteçlerinden birer sipariş, 5 farklı seviye"
+    }
+   ]
+  },
+  {
+   "no": 7,
+   "bolge": "Vitrin",
+   "konu": "Örüntü ve şekil",
+   "seviyeler": [
+    {
+     "id": "7-1",
+     "ad": "İkili örüntü",
+     "ucretsiz": true,
+     "ekran": "S7-1",
+     "ilk_oyun": [
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "elma",
+        "muz"
+       ],
+       "gosterilen": [
+        "elma",
+        "muz",
+        "elma",
+        "muz"
+       ],
+       "cevap": "elma"
+      },
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "armut",
+        "elma"
+       ],
+       "gosterilen": [
+        "armut",
+        "elma",
+        "armut",
+        "elma",
+        "armut"
+       ],
+       "cevap": "elma"
+      },
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "muz",
+        "armut"
+       ],
+       "gosterilen": [
+        "muz",
+        "armut",
+        "muz",
+        "armut"
+       ],
+       "cevap": "muz"
+      },
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "armut",
+        "muz"
+       ],
+       "gosterilen": [
+        "armut",
+        "muz",
+        "armut",
+        "muz",
+        "armut"
+       ],
+       "cevap": "muz"
+      }
+     ],
+     "puf": "Sesli oku, kulağın sıradakini bulur.",
+     "yakalanan_hata": "Son gördüğünü tekrarlamak",
+     "tekrar_uretec": "iki farklı nesne, 4-5 gösterilen"
+    },
+    {
+     "id": "7-2",
+     "ad": "Üçlü örüntü",
+     "ucretsiz": false,
+     "ekran": "S7-2",
+     "ilk_oyun": [
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "elma",
+        "elma",
+        "armut"
+       ],
+       "gosterilen": [
+        "elma",
+        "elma",
+        "armut",
+        "elma",
+        "elma"
+       ],
+       "cevap": "armut"
+      },
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "armut",
+        "muz",
+        "muz"
+       ],
+       "gosterilen": [
+        "armut",
+        "muz",
+        "muz",
+        "armut",
+        "muz",
+        "muz"
+       ],
+       "cevap": "armut"
+      },
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "elma",
+        "armut",
+        "muz"
+       ],
+       "gosterilen": [
+        "elma",
+        "armut",
+        "muz",
+        "elma",
+        "armut"
+       ],
+       "cevap": "muz"
+      },
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "muz",
+        "muz",
+        "elma"
+       ],
+       "gosterilen": [
+        "muz",
+        "muz",
+        "elma",
+        "muz",
+        "muz",
+        "elma"
+       ],
+       "cevap": "muz"
+      }
+     ],
+     "puf": "Tekrar eden parçayı bul, baştan başlat.",
+     "yakalanan_hata": "İkili örüntü sanmak",
+     "tekrar_uretec": "üç uzunluklu birim, 5-6 gösterilen; birim tek nesneden oluşmaz"
+    },
+    {
+     "id": "7-3",
+     "ad": "İleri say",
+     "ucretsiz": false,
+     "ekran": "S7-3",
+     "ilk_oyun": [
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        3,
+        6,
+        9,
+        12
+       ],
+       "adim": 3,
+       "cevap": 15
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        2,
+        4,
+        6,
+        8
+       ],
+       "adim": 2,
+       "cevap": 10
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        4,
+        8,
+        12,
+        16
+       ],
+       "adim": 4,
+       "cevap": 20
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        5,
+        7,
+        9,
+        11
+       ],
+       "adim": 2,
+       "cevap": 13
+      }
+     ],
+     "puf": "İki komşu sayının farkına bak.",
+     "yakalanan_hata": "Hep 1 artıyor sanmak",
+     "tekrar_uretec": "adım 2,3,4; ilk sayı 1-6; 4 gösterilen"
+    },
+    {
+     "id": "7-4",
+     "ad": "5’er ve 10’ar",
+     "ucretsiz": false,
+     "ekran": "S7-4",
+     "ilk_oyun": [
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        15,
+        20,
+        25,
+        30
+       ],
+       "adim": 5,
+       "cevap": 35
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        20,
+        30,
+        40,
+        50
+       ],
+       "adim": 10,
+       "cevap": 60
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        45,
+        50,
+        55,
+        60
+       ],
+       "adim": 5,
+       "cevap": 65
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        10,
+        20,
+        30,
+        40
+       ],
+       "adim": 10,
+       "cevap": 50
+      }
+     ],
+     "puf": "5’erde son rakam 5 ya da 0 olur.",
+     "yakalanan_hata": "5’er yerine 10’ar atlamak",
+     "tekrar_uretec": "adım 5 ya da 10; 4 gösterilen; en büyük 100"
+    },
+    {
+     "id": "7-5",
+     "ad": "Geri say",
+     "ucretsiz": false,
+     "ekran": "S7-5",
+     "ilk_oyun": [
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        20,
+        18,
+        16,
+        14
+       ],
+       "adim": -2,
+       "cevap": 12
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        30,
+        25,
+        20,
+        15
+       ],
+       "adim": -5,
+       "cevap": 10
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        21,
+        18,
+        15,
+        12
+       ],
+       "adim": -3,
+       "cevap": 9
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        40,
+        35,
+        30,
+        25
+       ],
+       "adim": -5,
+       "cevap": 20
+      }
+     ],
+     "puf": "Ne kadar azaldığını bul, bir kere daha çıkar.",
+     "yakalanan_hata": "Artıyor sanıp 16 demek",
+     "tekrar_uretec": "adım -2,-3,-5; 4 gösterilen; cevap >=0"
+    },
+    {
+     "id": "7-6",
+     "ad": "Köşeleri say",
+     "ucretsiz": false,
+     "ekran": "S7-6",
+     "ilk_oyun": [
+      {
+       "tip": "kose_say",
+       "kenar": 3,
+       "cevap": 3
+      },
+      {
+       "tip": "kose_say",
+       "kenar": 4,
+       "cevap": 4
+      },
+      {
+       "tip": "kose_say",
+       "kenar": 5,
+       "cevap": 5
+      },
+      {
+       "tip": "kose_say",
+       "kenar": 6,
+       "cevap": 6
+      }
+     ],
+     "puf": "Bir köşeden başla, parmağınla dolaş.",
+     "yakalanan_hata": "Başladığı köşeyi iki kez saymak",
+     "tekrar_uretec": "kenar 3-8"
+    },
+    {
+     "id": "7-7",
+     "ad": "Usta sınavı",
+     "ucretsiz": false,
+     "ekran": "S7-7",
+     "ilk_oyun": [
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "muz",
+        "armut"
+       ],
+       "gosterilen": [
+        "muz",
+        "armut",
+        "muz",
+        "armut",
+        "muz"
+       ],
+       "cevap": "armut"
+      },
+      {
+       "tip": "oruntu",
+       "tekrar": [
+        "elma",
+        "elma",
+        "muz"
+       ],
+       "gosterilen": [
+        "elma",
+        "elma",
+        "muz",
+        "elma",
+        "elma"
+       ],
+       "cevap": "muz"
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        6,
+        9,
+        12
+       ],
+       "adim": 3,
+       "cevap": 15
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        25,
+        20,
+        15
+       ],
+       "adim": -5,
+       "cevap": 10
+      },
+      {
+       "tip": "sayi_dizisi",
+       "gosterilen": [
+        21,
+        18,
+        15
+       ],
+       "adim": -3,
+       "cevap": 12
+      }
+     ],
+     "puf": "Azalıyor. Kaçar kaçar?",
+     "sinav": true,
+     "en_fazla_hata": 2,
+     "tekrar_uretec": "bu bölgenin 1-6. seviyelerinin üreteçlerinden birer sipariş, 5 farklı seviye"
+    }
+   ]
+  }
+ ]
+}

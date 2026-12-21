@@ -1,0 +1,33 @@
+# Kararlar
+
+Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda verdiğim kararlar. Her satır bir karar.
+
+## Ekranlar
+- URUN.md ile görseller çelişirse URUN.md geçerli: oynanabilen bölgeler renkli, ödeme isteyen bölge ve seviyeler küçük kilit rozetli.
+- Seviye sonu ekranı `Dogru`, sınavda "Az kaldı" ekranı `Hata` düzeninden türetildi; ayrı görselleri yoktu.
+- "Yeni arkadaş" sırası: Nermin, Rıza, Oya, Zeynep, Bipbip, Selim; yedincide "tam dükkân" rozeti.
+- Ücretsiz sürümde Manav bitince `Manav-bitti` ekranı çıkar ve diğer altı bölgenin ilk seviyelerini önerir.
+- Süre bitti ekranı `Satinal-bekliyor` düzeninden türetildi. Süre dolsa da başlanan sipariş bölünmez.
+- Dil ekranında 12 dil iki sütunda; panel bu yüzden 24 birim yukarıdan başlar. Cihazın dili seçili gelir.
+- Pizza bölgesinin tanıtımındaki sipariş dörtte bir.
+- Seçmeli sorularda hata ekranı cevabı değil soruyu gösterir, yoksa doğru cevap görünürdü.
+- Meyve kutusunda gözler 56 pt'den küçük olduğu için boşluğa dokunmak en yakın meyveyi çıkarır.
+- Dükkândaki "nedir" düğmesi o bölgenin ilk siparişinin dersini açar.
+
+## Öğretim
+- Bazı siparişlerde seviyenin hatası doğru cevapla aynı sonuca çıkar (10 − 5'te fiyat da para üstü de 5; 2 + 2 = 2 × 2; 25 ÷ 5'te tabak sayısı da 5; saat başını geçmeyen toplamalar). Bunlar: 2-1/2, 2-4/4, 3-1/3, 3-2/3, 4-4/4, 6-6/1-3, 6-7/5. Orada yalnız genel yanlışlar yakalanır.
+- 2-1 ile 2-2'nin aralıkları kesiştiği için sınavda her sipariş yalnız kendi konusundan seçilir; aynı soru iki kez gelmez.
+- Aynı siparişte ikinci yanlıştan sonra ders açılır, sipariş ışıklı ipucuyla döner.
+
+## Ödeme ve veli
+- Aile Paylaşımı kapalı. Satın alma yalnız StoreKit 2 ile, uygulamanın kendi eklentisiyle.
+- Mağazaya ulaşılamazsa son bilinen hak geçerlidir; iade ya da onay gelince hemen güncellenir.
+- Destek, gizlilik ve şartlar bağlantıları yalnız veli kapısının arkasında.
+- Ek süre, o gün tam 10 dakika kalacak kadar yazılır.
+
+## Teknik
+- Capacitor 9 + Vite 8 + React 19 + TypeScript 6. Üçüncü taraf analiz, reklam, satın alma ya da çökme paketi yok.
+- Sesleri `scripts/ses-uret.mjs` hesaplayarak üretir. Seslendirme kapalı (`VOICE_ENABLED=false`), düğmeleri görünmez.
+- Yeni ekran göründüğü an dokunuş kabul edilir; geçiş süsü dokunuşu yutmaz.
+- Dokunma testleri Chromium'da koşar. Playwright'ın bu sürümdeki WebKit paketi bozuk iniyor; WebKit denetimi iOS simülatöründe yapılır.
+- Test derlemesi ayrıdır (`dist-test`); testin kullandığı `window.__tosbi` kapısı yayın derlemesinde yoktur.

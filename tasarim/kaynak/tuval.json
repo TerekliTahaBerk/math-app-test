@@ -1,0 +1,2191 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-21T21:31:00Z"
+ },
+ "title": "Tosbi uygulama tasarımı",
+ "launch": {
+  "view": "canvas",
+  "page": "akis"
+ },
+ "pages": [
+  {
+   "id": "akis",
+   "name": "Ana akış"
+  },
+  {
+   "id": "seviye",
+   "name": "49 seviye"
+  },
+  {
+   "id": "odeme",
+   "name": "Ödeme"
+  },
+  {
+   "id": "dil",
+   "name": "Diller"
+  },
+  {
+   "id": "efekt",
+   "name": "Efektler"
+  },
+  {
+   "id": "stil",
+   "name": "Tasarım dili"
+  },
+  {
+   "id": "ikon",
+   "name": "İkon ve simge"
+  },
+  {
+   "id": "magaza",
+   "name": "Mağaza"
+  }
+ ],
+ "boards": {
+  "Hikaye-1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Sakin deniz",
+   "page": "akis"
+  },
+  "Hikaye-2.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ada gözünü açıyor",
+   "page": "akis"
+  },
+  "Hikaye-3.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Tosbi kalkıyor",
+   "page": "akis"
+  },
+  "Main.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Tosbi açılış ekranı",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Dil.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Dil seçimi",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Karakter.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Karakter seçimi",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Harita.dc.html": {
+   "x": 0,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Dünya haritası",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Bolge.dc.html": {
+   "x": 470,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Bölge haritası",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Seviye.dc.html": {
+   "x": 940,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Seviye kartı",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Dukkan.dc.html": {
+   "x": 1410,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Dükkânın içi",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Gorev.dc.html": {
+   "x": 1880,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Sipariş hazırlama",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Toplama.dc.html": {
+   "x": 2350,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Sipariş: 10’u geç",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Ders.dc.html": {
+   "x": 0,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Tosbi’nin dersi",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Hata.dc.html": {
+   "x": 470,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Hatanın nedeni",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Dogru.dc.html": {
+   "x": 940,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Doğru cevap anı",
+   "page": "akis"
+  },
+  "Kabuk.dc.html": {
+   "x": 1410,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Kabuk ışığı",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Dukkanim.dc.html": {
+   "x": 1880,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Dükkânımı süsle",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "VeliKapisi.dc.html": {
+   "x": 0,
+   "y": 3612,
+   "w": 390,
+   "h": 844,
+   "title": "Veli kapısı",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Veli.dc.html": {
+   "x": 470,
+   "y": 3612,
+   "w": 390,
+   "h": 844,
+   "title": "Veli paneli",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Ayarlar.dc.html": {
+   "x": 940,
+   "y": 3612,
+   "w": 390,
+   "h": 844,
+   "title": "Ayarlar",
+   "page": "akis",
+   "is_interactive": true
+  },
+  "Acilis-en.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "İngilizce: açılış",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Harita-en.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "İngilizce: harita",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Gorev-en.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "İngilizce: sipariş",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Satinal-en.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "İngilizce: satın alma",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Acilis-es.dc.html": {
+   "x": 0,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "İspanyolca: açılış",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Harita-es.dc.html": {
+   "x": 470,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "İspanyolca: harita",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Gorev-es.dc.html": {
+   "x": 940,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "İspanyolca: sipariş",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Satinal-es.dc.html": {
+   "x": 1410,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "İspanyolca: satın alma",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Acilis-ar.dc.html": {
+   "x": 0,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Arapça: açılış",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Harita-ar.dc.html": {
+   "x": 470,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Arapça: harita",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Gorev-ar.dc.html": {
+   "x": 940,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Arapça: sipariş",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Satinal-ar.dc.html": {
+   "x": 1410,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Arapça: satın alma",
+   "page": "dil",
+   "is_interactive": true
+  },
+  "Yol-1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Manav yolu",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S1-1.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "1. Say ve ver",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S1-2.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "2. 5’e kadar topla",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S1-3.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "3. 10’a kadar topla",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S1-4.dc.html": {
+   "x": 1880,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "4. 10’a tamamla",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S1-5.dc.html": {
+   "x": 2350,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "5. 10’u geç",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S1-6.dc.html": {
+   "x": 2820,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "6. Üç sayı topla",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S1-7.dc.html": {
+   "x": 3290,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "7. Usta sınavı",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "Yol-2.dc.html": {
+   "x": 0,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "Kasa yolu",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S2-1.dc.html": {
+   "x": 470,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "1. Az para üstü",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S2-2.dc.html": {
+   "x": 940,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "2. 10 liradan",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S2-3.dc.html": {
+   "x": 1410,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "3. 20 liradan, kolay",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S2-4.dc.html": {
+   "x": 1880,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "4. 20 liradan, zor",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S2-5.dc.html": {
+   "x": 2350,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "5. İki ürün",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S2-6.dc.html": {
+   "x": 2820,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "6. 50 liradan",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S2-7.dc.html": {
+   "x": 3290,
+   "y": 1560,
+   "w": 390,
+   "h": 844,
+   "title": "7. Usta sınavı",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "Yol-3.dc.html": {
+   "x": 0,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "Yumurta deposu yolu",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S3-1.dc.html": {
+   "x": 470,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "1. 2’şerli sıralar",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S3-2.dc.html": {
+   "x": 940,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "2. 5’erli sıralar",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S3-3.dc.html": {
+   "x": 1410,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "3. 10’arlı sıralar",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S3-4.dc.html": {
+   "x": 1880,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "4. 3’erli sıralar",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S3-5.dc.html": {
+   "x": 2350,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "5. 4’erli sıralar",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S3-6.dc.html": {
+   "x": 2820,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "6. Karışık koli",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S3-7.dc.html": {
+   "x": 3290,
+   "y": 3120,
+   "w": 390,
+   "h": 844,
+   "title": "7. Usta sınavı",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "Yol-4.dc.html": {
+   "x": 0,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "Kurabiye köşesi yolu",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S4-1.dc.html": {
+   "x": 470,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "1. 2 tabağa paylaştır",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S4-2.dc.html": {
+   "x": 940,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "2. 3 tabağa paylaştır",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S4-3.dc.html": {
+   "x": 1410,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "3. 4 tabağa paylaştır",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S4-4.dc.html": {
+   "x": 1880,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "4. 5 tabağa paylaştır",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S4-5.dc.html": {
+   "x": 2350,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "5. Karışık tabak",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S4-6.dc.html": {
+   "x": 2820,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "6. Artan kurabiye",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S4-7.dc.html": {
+   "x": 3290,
+   "y": 4680,
+   "w": 390,
+   "h": 844,
+   "title": "7. Usta sınavı",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "Yol-5.dc.html": {
+   "x": 0,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "Pizza fırını yolu",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S5-1.dc.html": {
+   "x": 470,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "1. Tek dilim",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S5-2.dc.html": {
+   "x": 940,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "2. Birkaç dilim",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S5-3.dc.html": {
+   "x": 1410,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "3. Çok dilimli",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S5-4.dc.html": {
+   "x": 1880,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "4. Kaçı kaldı?",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S5-5.dc.html": {
+   "x": 2350,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "5. Hangisi büyük?",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S5-6.dc.html": {
+   "x": 2820,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "6. Denk kesir",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S5-7.dc.html": {
+   "x": 3290,
+   "y": 6240,
+   "w": 390,
+   "h": 844,
+   "title": "7. Usta sınavı",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "Yol-6.dc.html": {
+   "x": 0,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "Saat kulesi yolu",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S6-1.dc.html": {
+   "x": 470,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "1. Tam saat",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S6-2.dc.html": {
+   "x": 940,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "2. Buçuk",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S6-3.dc.html": {
+   "x": 1410,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "3. Çeyrek geçe",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S6-4.dc.html": {
+   "x": 1880,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "4. Çeyrek kala",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S6-5.dc.html": {
+   "x": 2350,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "5. 5’er dakika",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S6-6.dc.html": {
+   "x": 2820,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "6. Ne zaman pişer?",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S6-7.dc.html": {
+   "x": 3290,
+   "y": 7800,
+   "w": 390,
+   "h": 844,
+   "title": "7. Usta sınavı",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "Yol-7.dc.html": {
+   "x": 0,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "Vitrin yolu",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S7-1.dc.html": {
+   "x": 470,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "1. İkili örüntü",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S7-2.dc.html": {
+   "x": 940,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "2. Üçlü örüntü",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S7-3.dc.html": {
+   "x": 1410,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "3. İleri say",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S7-4.dc.html": {
+   "x": 1880,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "4. 5’er ve 10’ar",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S7-5.dc.html": {
+   "x": 2350,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "5. Geri say",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S7-6.dc.html": {
+   "x": 2820,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "6. Köşeleri say",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "S7-7.dc.html": {
+   "x": 3290,
+   "y": 9360,
+   "w": 390,
+   "h": 844,
+   "title": "7. Usta sınavı",
+   "page": "seviye",
+   "is_interactive": true
+  },
+  "Ucretsiz-harita.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ücretsiz sürüm haritası",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Manav-bitti.dc.html": {
+   "x": 470,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Ücretsiz bölge bitti",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Kilitli-yol.dc.html": {
+   "x": 940,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Yol burada kapalı",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Buyuk-cagir.dc.html": {
+   "x": 1410,
+   "y": 0,
+   "w": 390,
+   "h": 844,
+   "title": "Telefonu büyüğüne ver",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Kapi-odeme.dc.html": {
+   "x": 0,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Veli kapısı",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Veli-ucretsiz.dc.html": {
+   "x": 470,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Veli paneli, ücretsiz sürüm",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Satinal.dc.html": {
+   "x": 940,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Satın alma ekranı",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Satinal-oldu.dc.html": {
+   "x": 1410,
+   "y": 1204,
+   "w": 390,
+   "h": 844,
+   "title": "Kabuğun tamamı açıldı",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Satinal-bekliyor.dc.html": {
+   "x": 0,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Aile onayı bekleniyor",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Satinal-olmadi.dc.html": {
+   "x": 470,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Ödeme tamamlanmadı",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Geri-yukle.dc.html": {
+   "x": 940,
+   "y": 2408,
+   "w": 390,
+   "h": 844,
+   "title": "Satın alım bulunamadı",
+   "page": "odeme",
+   "is_interactive": true
+  },
+  "Efekt-1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Düğme basışı",
+   "page": "efekt"
+  },
+  "Efekt-2.dc.html": {
+   "x": 480,
+   "y": 0,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Kutuya uçuş",
+   "page": "efekt"
+  },
+  "Efekt-3.dc.html": {
+   "x": 960,
+   "y": 0,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Doğru cevap",
+   "page": "efekt"
+  },
+  "Efekt-4.dc.html": {
+   "x": 1440,
+   "y": 0,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Yanlış cevap",
+   "page": "efekt"
+  },
+  "Efekt-5.dc.html": {
+   "x": 0,
+   "y": 640,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Altın kazanma",
+   "page": "efekt"
+  },
+  "Efekt-6.dc.html": {
+   "x": 480,
+   "y": 640,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Kabuk ışığı",
+   "page": "efekt"
+  },
+  "Efekt-7.dc.html": {
+   "x": 960,
+   "y": 640,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Ekran geçişi",
+   "page": "efekt"
+  },
+  "Efekt-8.dc.html": {
+   "x": 1440,
+   "y": 640,
+   "w": 400,
+   "h": 520,
+   "title": "Efekt: Tosbi hep canlı",
+   "page": "efekt"
+  },
+  "Stil-karakter.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1880,
+   "h": 550,
+   "title": "Karakterler",
+   "page": "stil"
+  },
+  "Stil-renk.dc.html": {
+   "x": 0,
+   "y": 670,
+   "w": 1200,
+   "h": 680,
+   "title": "Renk ve yazı",
+   "page": "stil"
+  },
+  "Stil-parca.dc.html": {
+   "x": 0,
+   "y": 1470,
+   "w": 1200,
+   "h": 680,
+   "title": "Düğmeler ve parçalar",
+   "page": "stil"
+  },
+  "Ikon.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 512,
+   "h": 512,
+   "title": "Uygulama ikonu",
+   "page": "ikon"
+  },
+  "Ikon-telefon.dc.html": {
+   "x": 592,
+   "y": 0,
+   "w": 1200,
+   "h": 560,
+   "title": "Telefonda nasıl görünür",
+   "page": "ikon"
+  },
+  "Ikon-ekran.dc.html": {
+   "x": 1872,
+   "y": 0,
+   "w": 390,
+   "h": 560,
+   "title": "Ana ekranda",
+   "page": "ikon"
+  },
+  "Ikon-fikir.dc.html": {
+   "x": 0,
+   "y": 660,
+   "w": 1200,
+   "h": 320,
+   "title": "Elenen fikirler",
+   "page": "ikon"
+  },
+  "Logo.dc.html": {
+   "x": 0,
+   "y": 1380,
+   "w": 1200,
+   "h": 560,
+   "title": "Logo",
+   "page": "ikon"
+  },
+  "Acilis-karesi.dc.html": {
+   "x": 1280,
+   "y": 1380,
+   "w": 390,
+   "h": 844,
+   "title": "Yükleme anı",
+   "page": "ikon"
+  },
+  "Simge-arayuz.dc.html": {
+   "x": 0,
+   "y": 2584,
+   "w": 1200,
+   "h": 520,
+   "title": "Arayüz simgeleri",
+   "page": "ikon"
+  },
+  "Simge-konu.dc.html": {
+   "x": 1280,
+   "y": 2584,
+   "w": 1200,
+   "h": 480,
+   "title": "Konu ve bölge simgeleri",
+   "page": "ikon"
+  },
+  "Simge-rozet.dc.html": {
+   "x": 0,
+   "y": 3184,
+   "w": 1200,
+   "h": 530,
+   "title": "Rozetler ve ödüller",
+   "page": "ikon"
+  },
+  "Simge-nesne.dc.html": {
+   "x": 1280,
+   "y": 3184,
+   "w": 1200,
+   "h": 390,
+   "title": "Tezgâh nesneleri",
+   "page": "ikon"
+  },
+  "Simge-yuz.dc.html": {
+   "x": 0,
+   "y": 3794,
+   "w": 1200,
+   "h": 460,
+   "title": "Karakter yüzleri",
+   "page": "ikon"
+  },
+  "Vitrin-tr-1.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 440,
+   "h": 956,
+   "title": "Türkçe vitrin 1",
+   "page": "magaza"
+  },
+  "Vitrin-tr-2.dc.html": {
+   "x": 520,
+   "y": 0,
+   "w": 440,
+   "h": 956,
+   "title": "Türkçe vitrin 2",
+   "page": "magaza"
+  },
+  "Vitrin-tr-3.dc.html": {
+   "x": 1040,
+   "y": 0,
+   "w": 440,
+   "h": 956,
+   "title": "Türkçe vitrin 3",
+   "page": "magaza"
+  },
+  "Vitrin-tr-4.dc.html": {
+   "x": 1560,
+   "y": 0,
+   "w": 440,
+   "h": 956,
+   "title": "Türkçe vitrin 4",
+   "page": "magaza"
+  },
+  "Vitrin-tr-5.dc.html": {
+   "x": 2080,
+   "y": 0,
+   "w": 440,
+   "h": 956,
+   "title": "Türkçe vitrin 5",
+   "page": "magaza"
+  },
+  "Vitrin-tr-6.dc.html": {
+   "x": 2600,
+   "y": 0,
+   "w": 440,
+   "h": 956,
+   "title": "Türkçe vitrin 6",
+   "page": "magaza"
+  },
+  "Yazi-tr.dc.html": {
+   "x": 3120,
+   "y": 0,
+   "w": 620,
+   "h": 956,
+   "title": "Türkçe mağaza yazıları",
+   "page": "magaza"
+  },
+  "Vitrin-en-1.dc.html": {
+   "x": 0,
+   "y": 1316,
+   "w": 440,
+   "h": 956,
+   "title": "İngilizce vitrin 1",
+   "page": "magaza"
+  },
+  "Vitrin-en-2.dc.html": {
+   "x": 520,
+   "y": 1316,
+   "w": 440,
+   "h": 956,
+   "title": "İngilizce vitrin 2",
+   "page": "magaza"
+  },
+  "Vitrin-en-3.dc.html": {
+   "x": 1040,
+   "y": 1316,
+   "w": 440,
+   "h": 956,
+   "title": "İngilizce vitrin 3",
+   "page": "magaza"
+  },
+  "Vitrin-en-4.dc.html": {
+   "x": 1560,
+   "y": 1316,
+   "w": 440,
+   "h": 956,
+   "title": "İngilizce vitrin 4",
+   "page": "magaza"
+  },
+  "Vitrin-en-5.dc.html": {
+   "x": 2080,
+   "y": 1316,
+   "w": 440,
+   "h": 956,
+   "title": "İngilizce vitrin 5",
+   "page": "magaza"
+  },
+  "Vitrin-en-6.dc.html": {
+   "x": 2600,
+   "y": 1316,
+   "w": 440,
+   "h": 956,
+   "title": "İngilizce vitrin 6",
+   "page": "magaza"
+  },
+  "Yazi-en.dc.html": {
+   "x": 3120,
+   "y": 1316,
+   "w": 620,
+   "h": 956,
+   "title": "İngilizce mağaza yazıları",
+   "page": "magaza"
+  },
+  "Vitrin-es-1.dc.html": {
+   "x": 0,
+   "y": 2632,
+   "w": 440,
+   "h": 956,
+   "title": "İspanyolca vitrin 1",
+   "page": "magaza"
+  },
+  "Vitrin-es-2.dc.html": {
+   "x": 520,
+   "y": 2632,
+   "w": 440,
+   "h": 956,
+   "title": "İspanyolca vitrin 2",
+   "page": "magaza"
+  },
+  "Vitrin-es-3.dc.html": {
+   "x": 1040,
+   "y": 2632,
+   "w": 440,
+   "h": 956,
+   "title": "İspanyolca vitrin 3",
+   "page": "magaza"
+  },
+  "Vitrin-es-4.dc.html": {
+   "x": 1560,
+   "y": 2632,
+   "w": 440,
+   "h": 956,
+   "title": "İspanyolca vitrin 4",
+   "page": "magaza"
+  },
+  "Vitrin-es-5.dc.html": {
+   "x": 2080,
+   "y": 2632,
+   "w": 440,
+   "h": 956,
+   "title": "İspanyolca vitrin 5",
+   "page": "magaza"
+  },
+  "Vitrin-es-6.dc.html": {
+   "x": 2600,
+   "y": 2632,
+   "w": 440,
+   "h": 956,
+   "title": "İspanyolca vitrin 6",
+   "page": "magaza"
+  },
+  "Yazi-es.dc.html": {
+   "x": 3120,
+   "y": 2632,
+   "w": 620,
+   "h": 956,
+   "title": "İspanyolca mağaza yazıları",
+   "page": "magaza"
+  },
+  "Vitrin-ar-1.dc.html": {
+   "x": 0,
+   "y": 3948,
+   "w": 440,
+   "h": 956,
+   "title": "Arapça vitrin 1",
+   "page": "magaza"
+  },
+  "Vitrin-ar-2.dc.html": {
+   "x": 520,
+   "y": 3948,
+   "w": 440,
+   "h": 956,
+   "title": "Arapça vitrin 2",
+   "page": "magaza"
+  },
+  "Vitrin-ar-3.dc.html": {
+   "x": 1040,
+   "y": 3948,
+   "w": 440,
+   "h": 956,
+   "title": "Arapça vitrin 3",
+   "page": "magaza"
+  },
+  "Vitrin-ar-4.dc.html": {
+   "x": 1560,
+   "y": 3948,
+   "w": 440,
+   "h": 956,
+   "title": "Arapça vitrin 4",
+   "page": "magaza"
+  },
+  "Vitrin-ar-5.dc.html": {
+   "x": 2080,
+   "y": 3948,
+   "w": 440,
+   "h": 956,
+   "title": "Arapça vitrin 5",
+   "page": "magaza"
+  },
+  "Vitrin-ar-6.dc.html": {
+   "x": 2600,
+   "y": 3948,
+   "w": 440,
+   "h": 956,
+   "title": "Arapça vitrin 6",
+   "page": "magaza"
+  },
+  "Yazi-ar.dc.html": {
+   "x": 3120,
+   "y": 3948,
+   "w": 620,
+   "h": 956,
+   "title": "Arapça mağaza yazıları",
+   "page": "magaza"
+  },
+  "Tanitim-tr.dc.html": {
+   "x": 0,
+   "y": 5264,
+   "w": 1024,
+   "h": 500,
+   "title": "Türkçe tanıtım görseli",
+   "page": "magaza"
+  },
+  "Tanitim-en.dc.html": {
+   "x": 1104,
+   "y": 5264,
+   "w": 1024,
+   "h": 500,
+   "title": "İngilizce tanıtım görseli",
+   "page": "magaza"
+  },
+  "Tamsurum-gorsel.dc.html": {
+   "x": 2208,
+   "y": 5264,
+   "w": 512,
+   "h": 512,
+   "title": "Tam sürüm görseli",
+   "page": "magaza"
+  },
+  "Tanitim-es.dc.html": {
+   "x": 0,
+   "y": 5856,
+   "w": 1024,
+   "h": 500,
+   "title": "İspanyolca tanıtım görseli",
+   "page": "magaza"
+  },
+  "Tanitim-ar.dc.html": {
+   "x": 1104,
+   "y": 5856,
+   "w": 1024,
+   "h": 500,
+   "title": "Arapça tanıtım görseli",
+   "page": "magaza"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Hikaye-1.dc.html",
+  "Hikaye-2.dc.html",
+  "Hikaye-3.dc.html",
+  "Dil.dc.html",
+  "Karakter.dc.html",
+  "Harita.dc.html",
+  "Bolge.dc.html",
+  "Seviye.dc.html",
+  "Dukkan.dc.html",
+  "Gorev.dc.html",
+  "Toplama.dc.html",
+  "Ders.dc.html",
+  "Hata.dc.html",
+  "Dogru.dc.html",
+  "Kabuk.dc.html",
+  "Dukkanim.dc.html",
+  "VeliKapisi.dc.html",
+  "Veli.dc.html",
+  "Ayarlar.dc.html",
+  "Acilis-en.dc.html",
+  "Harita-en.dc.html",
+  "Gorev-en.dc.html",
+  "Satinal-en.dc.html",
+  "Acilis-es.dc.html",
+  "Harita-es.dc.html",
+  "Gorev-es.dc.html",
+  "Satinal-es.dc.html",
+  "Acilis-ar.dc.html",
+  "Harita-ar.dc.html",
+  "Gorev-ar.dc.html",
+  "Satinal-ar.dc.html",
+  "Yol-1.dc.html",
+  "S1-1.dc.html",
+  "S1-2.dc.html",
+  "S1-3.dc.html",
+  "S1-4.dc.html",
+  "S1-5.dc.html",
+  "S1-6.dc.html",
+  "S1-7.dc.html",
+  "Yol-2.dc.html",
+  "S2-1.dc.html",
+  "S2-2.dc.html",
+  "S2-3.dc.html",
+  "S2-4.dc.html",
+  "S2-5.dc.html",
+  "S2-6.dc.html",
+  "S2-7.dc.html",
+  "Yol-3.dc.html",
+  "S3-1.dc.html",
+  "S3-2.dc.html",
+  "S3-3.dc.html",
+  "S3-4.dc.html",
+  "S3-5.dc.html",
+  "S3-6.dc.html",
+  "S3-7.dc.html",
+  "Yol-4.dc.html",
+  "S4-1.dc.html",
+  "S4-2.dc.html",
+  "S4-3.dc.html",
+  "S4-4.dc.html",
+  "S4-5.dc.html",
+  "S4-6.dc.html",
+  "S4-7.dc.html",
+  "Yol-5.dc.html",
+  "S5-1.dc.html",
+  "S5-2.dc.html",
+  "S5-3.dc.html",
+  "S5-4.dc.html",
+  "S5-5.dc.html",
+  "S5-6.dc.html",
+  "S5-7.dc.html",
+  "Yol-6.dc.html",
+  "S6-1.dc.html",
+  "S6-2.dc.html",
+  "S6-3.dc.html",
+  "S6-4.dc.html",
+  "S6-5.dc.html",
+  "S6-6.dc.html",
+  "S6-7.dc.html",
+  "Yol-7.dc.html",
+  "S7-1.dc.html",
+  "S7-2.dc.html",
+  "S7-3.dc.html",
+  "S7-4.dc.html",
+  "S7-5.dc.html",
+  "S7-6.dc.html",
+  "S7-7.dc.html",
+  "Ucretsiz-harita.dc.html",
+  "Manav-bitti.dc.html",
+  "Kilitli-yol.dc.html",
+  "Buyuk-cagir.dc.html",
+  "Kapi-odeme.dc.html",
+  "Veli-ucretsiz.dc.html",
+  "Satinal.dc.html",
+  "Satinal-oldu.dc.html",
+  "Satinal-bekliyor.dc.html",
+  "Satinal-olmadi.dc.html",
+  "Geri-yukle.dc.html",
+  "Efekt-1.dc.html",
+  "Efekt-2.dc.html",
+  "Efekt-3.dc.html",
+  "Efekt-4.dc.html",
+  "Efekt-5.dc.html",
+  "Efekt-6.dc.html",
+  "Efekt-7.dc.html",
+  "Efekt-8.dc.html",
+  "Stil-karakter.dc.html",
+  "Stil-renk.dc.html",
+  "Stil-parca.dc.html",
+  "Ikon.dc.html",
+  "Ikon-telefon.dc.html",
+  "Ikon-ekran.dc.html",
+  "Ikon-fikir.dc.html",
+  "Logo.dc.html",
+  "Acilis-karesi.dc.html",
+  "Simge-arayuz.dc.html",
+  "Simge-konu.dc.html",
+  "Simge-rozet.dc.html",
+  "Simge-nesne.dc.html",
+  "Simge-yuz.dc.html",
+  "Vitrin-tr-1.dc.html",
+  "Vitrin-tr-2.dc.html",
+  "Vitrin-tr-3.dc.html",
+  "Vitrin-tr-4.dc.html",
+  "Vitrin-tr-5.dc.html",
+  "Vitrin-tr-6.dc.html",
+  "Yazi-tr.dc.html",
+  "Vitrin-en-1.dc.html",
+  "Vitrin-en-2.dc.html",
+  "Vitrin-en-3.dc.html",
+  "Vitrin-en-4.dc.html",
+  "Vitrin-en-5.dc.html",
+  "Vitrin-en-6.dc.html",
+  "Yazi-en.dc.html",
+  "Vitrin-es-1.dc.html",
+  "Vitrin-es-2.dc.html",
+  "Vitrin-es-3.dc.html",
+  "Vitrin-es-4.dc.html",
+  "Vitrin-es-5.dc.html",
+  "Vitrin-es-6.dc.html",
+  "Yazi-es.dc.html",
+  "Vitrin-ar-1.dc.html",
+  "Vitrin-ar-2.dc.html",
+  "Vitrin-ar-3.dc.html",
+  "Vitrin-ar-4.dc.html",
+  "Vitrin-ar-5.dc.html",
+  "Vitrin-ar-6.dc.html",
+  "Yazi-ar.dc.html",
+  "Tanitim-tr.dc.html",
+  "Tanitim-en.dc.html",
+  "Tamsurum-gorsel.dc.html",
+  "Tanitim-es.dc.html",
+  "Tanitim-ar.dc.html"
+ ],
+ "notes": {
+  "a0": {
+   "x": 0,
+   "y": -236,
+   "text": "Giriş: uyuyan ada bir kaplumbağa çıkar",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "akis"
+  },
+  "a1": {
+   "x": 0,
+   "y": 968,
+   "text": "Oyun: haritadan dükkâna",
+   "kind": "title1",
+   "maxW": 2740,
+   "page": "akis"
+  },
+  "a2": {
+   "x": 0,
+   "y": 2172,
+   "text": "Öğrenme ve ödül",
+   "kind": "title1",
+   "maxW": 2270,
+   "page": "akis"
+  },
+  "a3": {
+   "x": 0,
+   "y": 3376,
+   "text": "Veli tarafı",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "akis"
+  },
+  "den": {
+   "x": 0,
+   "y": -236,
+   "text": "İngilizce",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "dil"
+  },
+  "des": {
+   "x": 0,
+   "y": 968,
+   "text": "İspanyolca",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "dil"
+  },
+  "dar": {
+   "x": 0,
+   "y": 2172,
+   "text": "Arapça: düzen, harita ve işlem sağdan sola",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "dil"
+  },
+  "v0": {
+   "x": 0,
+   "y": -236,
+   "text": "Manav: Toplama (7 seviyenin hepsi ücretsiz)",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "seviye"
+  },
+  "n11": {
+   "x": 470,
+   "y": 880,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 3 armut, 5 elma, 7 muz, 8 elma\nPüf noktası: Son söylediğin sayı, kaç tane olduğudur.\nYakaladığı hata: Bir meyveyi iki kez saymak"
+  },
+  "n12": {
+   "x": 940,
+   "y": 880,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 2 + 3, 1 + 2, 3 + 1, 4 + 1\nPüf noktası: Büyük sayıdan başla, küçüğü üstüne say.\nYakaladığı hata: Baştan 1, 2, 3 diye yeniden saymak"
+  },
+  "n13": {
+   "x": 1410,
+   "y": 880,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 4 + 5, 3 + 4, 6 + 2, 5 + 5\nPüf noktası: Önce 5 yap, kalanı ekle.\nYakaladığı hata: Bir eksik ya da bir fazla saymak"
+  },
+  "n14": {
+   "x": 1880,
+   "y": 880,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 7, 4, 9 ve 6’yı 10’a tamamla\nPüf noktası: 10’un arkadaşları: 9 ve 1, 8 ve 2, 7 ve 3.\nYakaladığı hata: Eklediği yerine toplamı söylemek"
+  },
+  "n15": {
+   "x": 2350,
+   "y": 880,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 8 + 5, 9 + 4, 7 + 6, 8 + 8\nPüf noktası: 8’e 2 ver, 10 olsun. Geriye 3 kalır: 13.\nYakaladığı hata: Onluğu unutup 3 demek"
+  },
+  "n16": {
+   "x": 2820,
+   "y": 880,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 3 + 4 + 2, 5 + 5 + 3, 2 + 6 + 4, 4 + 6 + 5\nPüf noktası: 10 yapan ikiliyi bul, önce onu topla.\nYakaladığı hata: Üç sayıdan birini atlamak"
+  },
+  "n17": {
+   "x": 3290,
+   "y": 880,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nSorular: 5 armut, 6 + 3, 8 + ? = 10, 9 + 6, 4 + 3 + 6\nPüf noktası: 4 ile 6 arkadaştır: 10. Üstüne 3.\nKural: En fazla 2 hata"
+  },
+  "v1": {
+   "x": 0,
+   "y": 1324,
+   "text": "Kasa: Çıkarma (1. seviye ücretsiz)",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "seviye"
+  },
+  "n21": {
+   "x": 470,
+   "y": 2440,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 10 − 7, 10 − 5, 10 − 9, 10 − 6\nPüf noktası: Fiyattan verilen paraya kadar say.\nYakaladığı hata: Para üstü yerine fiyatı geri vermek"
+  },
+  "n22": {
+   "x": 940,
+   "y": 2440,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 10 − 3, 10 − 1, 10 − 8, 10 − 4\nPüf noktası: Çıkarma, iki sayı arasındaki adımdır.\nYakaladığı hata: 5 lira yerine beş tane 1 aramak"
+  },
+  "n23": {
+   "x": 1410,
+   "y": 2440,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 20 − 14, 20 − 17, 20 − 11, 20 − 18\nPüf noktası: 14’e 1 ekle 15, 5 daha 20.\nYakaladığı hata: Onluğu karıştırıp 16 vermek"
+  },
+  "n24": {
+   "x": 1880,
+   "y": 2440,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 20 − 6, 20 − 9, 20 − 3, 20 − 10\nPüf noktası: Önce 10’a git, sonra 10 daha ekle.\nYakaladığı hata: 10 lirayı vermeyi unutmak"
+  },
+  "n25": {
+   "x": 2350,
+   "y": 2440,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 20 − (6 + 7), 20 − (5 + 4), 20 − (8 + 3), 20 − (9 + 9)\nPüf noktası: Önce iki fiyatı topla, sonra çıkar.\nYakaladığı hata: İkinci ürünü hesaba katmamak"
+  },
+  "n26": {
+   "x": 2820,
+   "y": 2440,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 50 − 32, 50 − 45, 50 − 18, 50 − 27\nPüf noktası: Önce en yakın onluğa çık: 32, 40, 50.\nYakaladığı hata: 8 ile 10’u toplarken şaşırmak"
+  },
+  "n27": {
+   "x": 3290,
+   "y": 2440,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nSorular: 10 − 6, 20 − 16, 20 − 7, 20 − (4 + 8), 50 − 35\nPüf noktası: Fişi topla, sonra 20’ye kadar say.\nKural: En fazla 2 hata"
+  },
+  "v2": {
+   "x": 0,
+   "y": 2884,
+   "text": "Yumurta deposu: Çarpma (1. seviye ücretsiz)",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "seviye"
+  },
+  "n31": {
+   "x": 470,
+   "y": 4000,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 3 × 2, 5 × 2, 2 × 2, 4 × 2\nPüf noktası: 3 × 2, üç tane 2 demektir: 2 + 2 + 2.\nYakaladığı hata: 3 ile 2’yi toplayıp 5 demek"
+  },
+  "n32": {
+   "x": 940,
+   "y": 4000,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 4 × 5, 2 × 5, 5 × 5, 3 × 5\nPüf noktası: Beşer say, saate bakar gibi.\nYakaladığı hata: Sıra sayısı ile sıradaki yumurtayı karıştırmak"
+  },
+  "n33": {
+   "x": 1410,
+   "y": 4000,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 3 × 10, 5 × 10, 2 × 10, 4 × 10\nPüf noktası: Onar say. Sonunda hep 0 vardır.\nYakaladığı hata: 3 ile 10’u toplayıp 13 demek"
+  },
+  "n34": {
+   "x": 1880,
+   "y": 4000,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 4 × 3, 2 × 3, 5 × 3, 3 × 3\nPüf noktası: Üçer say: 3, 6, 9, 12.\nYakaladığı hata: Son sırayı saymayı unutmak"
+  },
+  "n35": {
+   "x": 2350,
+   "y": 4000,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 5 × 4, 3 × 4, 2 × 4, 4 × 4\nPüf noktası: 4 kere, 2 kerenin iki katıdır.\nYakaladığı hata: İki katını almayı unutup 10 demek"
+  },
+  "n36": {
+   "x": 2820,
+   "y": 4000,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 5 × 6, 4 × 3, 3 × 6, 5 × 5\nPüf noktası: 5 × 6 ile 6 × 5 aynıdır. Bildiğin taraftan say.\nYakaladığı hata: Çarpmak yerine toplamak: 5 + 6 = 11"
+  },
+  "n37": {
+   "x": 3290,
+   "y": 4000,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nSorular: 4 × 2, 3 × 5, 4 × 10, 5 × 3, 4 × 6\nPüf noktası: 4 × 5 = 20. Bir 4 daha ekle.\nKural: En fazla 2 hata"
+  },
+  "v3": {
+   "x": 0,
+   "y": 4444,
+   "text": "Kurabiye köşesi: Bölme (1. seviye ücretsiz)",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "seviye"
+  },
+  "n41": {
+   "x": 470,
+   "y": 5560,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 8 ÷ 2, 6 ÷ 2, 10 ÷ 2, 12 ÷ 2\nPüf noktası: Sırayla birer birer dağıt.\nYakaladığı hata: Tabakları eşit yapmadan vermek"
+  },
+  "n42": {
+   "x": 940,
+   "y": 5560,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 12 ÷ 3, 9 ÷ 3, 6 ÷ 3, 15 ÷ 3\nPüf noktası: Çarpmayla kontrol et: 3 × 4 = 12.\nYakaladığı hata: 12’den 3 çıkarıp 9 demek"
+  },
+  "n43": {
+   "x": 1410,
+   "y": 5560,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 12 ÷ 4, 8 ÷ 4, 16 ÷ 4, 20 ÷ 4\nPüf noktası: Önce ikiye böl, sonra bir daha ikiye.\nYakaladığı hata: İlk yarıda durup 6 demek"
+  },
+  "n44": {
+   "x": 1880,
+   "y": 5560,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 20 ÷ 5, 10 ÷ 5, 15 ÷ 5, 25 ÷ 5\nPüf noktası: Beşer say: 20’ye kaç adımda vardın?\nYakaladığı hata: Tabak sayısını cevap sanmak"
+  },
+  "n45": {
+   "x": 2350,
+   "y": 5560,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 15 ÷ 3, 16 ÷ 4, 14 ÷ 2, 20 ÷ 5\nPüf noktası: “3 kere kaç 15 eder?” diye sor.\nYakaladığı hata: Bölmek yerine çıkarmak: 15 − 3 = 12"
+  },
+  "n46": {
+   "x": 2820,
+   "y": 5560,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 7 ÷ 2, 10 ÷ 3, 11 ÷ 4, 9 ÷ 2\nPüf noktası: Artan, tabak sayısından hep küçüktür.\nYakaladığı hata: Artan yerine tabaktakini söylemek"
+  },
+  "n47": {
+   "x": 3290,
+   "y": 5560,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nSorular: 12 ÷ 2, 9 ÷ 3, 16 ÷ 4, 15 ÷ 5, 13 ÷ 4\nPüf noktası: Tabağa girmeyenleri say.\nKural: En fazla 2 hata"
+  },
+  "v4": {
+   "x": 0,
+   "y": 6004,
+   "text": "Pizza fırını: Kesirler (1. seviye ücretsiz)",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "seviye"
+  },
+  "n51": {
+   "x": 470,
+   "y": 7120,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 1/4, 1/2, 1/6, 1/3\nPüf noktası: Alttaki sayı kaç eş dilim olduğunu söyler.\nYakaladığı hata: 1/4’e bakıp 4 dilim vermek"
+  },
+  "n52": {
+   "x": 940,
+   "y": 7120,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 3/4, 2/3, 2/5, 4/5\nPüf noktası: Üstteki sayı kaç dilim vereceğini söyler.\nYakaladığı hata: Kalan dilimi vermek"
+  },
+  "n53": {
+   "x": 1410,
+   "y": 7120,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 5/8, 4/6, 3/7, 7/8\nPüf noktası: Önce alttaki sayıya bak, acele etme.\nYakaladığı hata: Çok dilimde sayıyı şaşırmak"
+  },
+  "n54": {
+   "x": 1880,
+   "y": 7120,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 1 − 3/8, 1 − 1/4, 1 − 2/6, 1 − 4/5\nPüf noktası: Pizzanın tamamı 8/8’dir.\nYakaladığı hata: Kalan yerine yeneni söylemek"
+  },
+  "n55": {
+   "x": 2350,
+   "y": 7120,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 1/3 ve 1/5, 1/2 ve 1/4, 1/4 ve 1/6, 1/5 ve 1/8\nPüf noktası: Çok kişiye bölünen pizzada dilim küçülür.\nYakaladığı hata: 5, 3’ten büyük diye 1/5’i seçmek"
+  },
+  "n56": {
+   "x": 2820,
+   "y": 7120,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 1/2 = 2/4, 1/2 = 4/8, 1/3 = 2/6, 3/4 = 6/8\nPüf noktası: Yarım pizza, 4 dilimde 2 dilimdir.\nYakaladığı hata: Dilim sayısına bakıp 1 dilim vermek"
+  },
+  "n57": {
+   "x": 3290,
+   "y": 7120,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nSorular: 1/6, 3/5, 1 − 5/8, 1/3 ve 1/7, 2/3 = 4/6\nPüf noktası: Her dilimi ikiye böl: 2 dilim 4 olur.\nKural: En fazla 2 hata"
+  },
+  "v5": {
+   "x": 0,
+   "y": 7564,
+   "text": "Saat kulesi: Saat okuma (1. seviye ücretsiz)",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "seviye"
+  },
+  "n61": {
+   "x": 470,
+   "y": 8680,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: 3:00, 7:00, 10:00, 1:00\nPüf noktası: Uzun kol 12’deyse saat tamdır.\nYakaladığı hata: Kısa kol ile uzun kolu karıştırmak"
+  },
+  "n62": {
+   "x": 940,
+   "y": 8680,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 7:30, 2:30, 11:30, 5:30\nPüf noktası: Buçukta kısa kol iki sayının ortasındadır.\nYakaladığı hata: Kısa kolu tam 7’de bırakmak"
+  },
+  "n63": {
+   "x": 1410,
+   "y": 8680,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 5:15, 9:15, 12:15, 4:15\nPüf noktası: Çeyrek 15 dakikadır, saatin dörtte biri.\nYakaladığı hata: Uzun kol 3’te diye 3 dakika demek"
+  },
+  "n64": {
+   "x": 1880,
+   "y": 8680,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 3:45, 8:45, 10:45, 6:45\nPüf noktası: 4 olmasına 15 dakika var: 3:45.\nYakaladığı hata: Saati 4:45 kurmak"
+  },
+  "n65": {
+   "x": 2350,
+   "y": 8680,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 4:25, 1:50, 8:05, 10:40\nPüf noktası: Uzun kol her sayıda 5 dakika ilerler.\nYakaladığı hata: 5’i gösteren kola 5 dakika demek"
+  },
+  "n66": {
+   "x": 2820,
+   "y": 8680,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 2:15 + 30 dk, 4:00 + 45 dk, 6:30 + 15 dk, 3:45 + 30 dk\nPüf noktası: 60 dakika dolunca saat bir artar.\nYakaladığı hata: 3:75 gibi olmayan bir saat söylemek"
+  },
+  "n67": {
+   "x": 3290,
+   "y": 8680,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nSorular: 8:00, 4:30, 6:15, 1:45, 5:20 + 30 dk\nPüf noktası: Uzun kol 6 sayı ilerler.\nKural: En fazla 2 hata"
+  },
+  "v6": {
+   "x": 0,
+   "y": 9124,
+   "text": "Vitrin: Örüntü ve şekil (1. seviye ücretsiz)",
+   "kind": "title1",
+   "maxW": 3680,
+   "page": "seviye"
+  },
+  "n71": {
+   "x": 470,
+   "y": 10240,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "green",
+   "text": "Ücretsiz\nMüşteriler: elma muz, armut elma, muz armut, armut muz\nPüf noktası: Sesli oku, kulağın sıradakini bulur.\nYakaladığı hata: Son gördüğünü tekrarlamak"
+  },
+  "n72": {
+   "x": 940,
+   "y": 10240,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: elma elma armut, armut muz muz, elma armut muz, muz muz elma\nPüf noktası: Tekrar eden parçayı bul, baştan başlat.\nYakaladığı hata: İkili örüntü sanmak"
+  },
+  "n73": {
+   "x": 1410,
+   "y": 10240,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 3, 6, 9, 12 / 2, 4, 6, 8 / 4, 8, 12, 16 / 5, 7, 9, 11\nPüf noktası: İki komşu sayının farkına bak.\nYakaladığı hata: Hep 1 artıyor sanmak"
+  },
+  "n74": {
+   "x": 1880,
+   "y": 10240,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 15, 20, 25, 30 / 20, 30, 40, 50 / 45, 50, 55, 60 / 10, 20, 30, 40\nPüf noktası: 5’erde son rakam 5 ya da 0 olur.\nYakaladığı hata: 5’er yerine 10’ar atlamak"
+  },
+  "n75": {
+   "x": 2350,
+   "y": 10240,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: 20, 18, 16, 14 / 30, 25, 20, 15 / 21, 18, 15, 12 / 40, 35, 30, 25\nPüf noktası: Ne kadar azaldığını bul, bir kere daha çıkar.\nYakaladığı hata: Artıyor sanıp 16 demek"
+  },
+  "n76": {
+   "x": 2820,
+   "y": 10240,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nMüşteriler: üçgen 3, kare 4, beşgen 5, altıgen 6\nPüf noktası: Bir köşeden başla, parmağınla dolaş.\nYakaladığı hata: Başladığı köşeyi iki kez saymak"
+  },
+  "n77": {
+   "x": 3290,
+   "y": 10240,
+   "w": 390,
+   "size": "m",
+   "page": "seviye",
+   "fill": "orange",
+   "text": "Tam sürüm\nSorular: muz armut muz, elma elma muz, 6, 9, 12, 25, 20, 15, 21, 18, 15\nPüf noktası: Azalıyor. Kaçar kaçar?\nKural: En fazla 2 hata"
+  },
+  "o0": {
+   "x": 0,
+   "y": -236,
+   "text": "Çocuk tarafı: fiyat yok, büyüğünü çağırır",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "odeme"
+  },
+  "o1": {
+   "x": 0,
+   "y": 968,
+   "text": "Büyük tarafı: tek seferlik ödeme",
+   "kind": "title1",
+   "maxW": 1800,
+   "page": "odeme"
+  },
+  "o2": {
+   "x": 0,
+   "y": 2172,
+   "text": "Beklenmedik durumlar",
+   "kind": "title1",
+   "maxW": 1330,
+   "page": "odeme"
+  },
+  "e0": {
+   "x": 0,
+   "y": -236,
+   "text": "Efektler ve hareket",
+   "kind": "title1",
+   "maxW": 1840,
+   "page": "efekt"
+  },
+  "s0": {
+   "x": 0,
+   "y": -236,
+   "text": "Tasarım dili",
+   "kind": "title1",
+   "maxW": 1880,
+   "page": "stil"
+  },
+  "k0": {
+   "x": 0,
+   "y": -236,
+   "text": "Uygulama ikonu",
+   "kind": "title1",
+   "maxW": 2262,
+   "page": "ikon"
+  },
+  "k1": {
+   "x": 0,
+   "y": 1144,
+   "text": "Logo ve yükleme anı",
+   "kind": "title1",
+   "maxW": 1670,
+   "page": "ikon"
+  },
+  "k2": {
+   "x": 0,
+   "y": 2348,
+   "text": "Oyun içindeki simgeler",
+   "kind": "title1",
+   "maxW": 2480,
+   "page": "ikon"
+  },
+  "mtr": {
+   "x": 0,
+   "y": -236,
+   "text": "Türkçe: mağaza ekran görüntüleri ve yazıları",
+   "kind": "title1",
+   "maxW": 3800,
+   "page": "magaza"
+  },
+  "men": {
+   "x": 0,
+   "y": 1080,
+   "text": "İngilizce: mağaza ekran görüntüleri ve yazıları",
+   "kind": "title1",
+   "maxW": 3800,
+   "page": "magaza"
+  },
+  "mes": {
+   "x": 0,
+   "y": 2396,
+   "text": "İspanyolca: mağaza ekran görüntüleri ve yazıları",
+   "kind": "title1",
+   "maxW": 3800,
+   "page": "magaza"
+  },
+  "mar": {
+   "x": 0,
+   "y": 3712,
+   "text": "Arapça: mağaza ekran görüntüleri ve yazıları",
+   "kind": "title1",
+   "maxW": 3800,
+   "page": "magaza"
+  },
+  "mt": {
+   "x": 0,
+   "y": 5028,
+   "text": "Google Play tanıtım görselleri ve tam sürüm görseli",
+   "kind": "title1",
+   "maxW": 2800,
+   "page": "magaza"
+  }
+ },
+ "designSystems": []
+}

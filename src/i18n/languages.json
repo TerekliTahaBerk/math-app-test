@@ -1,0 +1,14 @@
+[
+ {"k":"tr","n":"Türkçe","hello":"Merhaba!","pick":"Dilini seç","ok":"Devam"},
+ {"k":"en","n":"English","hello":"Hello!","pick":"Choose your language","ok":"Continue"},
+ {"k":"es","n":"Español","hello":"¡Hola!","pick":"Elige tu idioma","ok":"Continuar"},
+ {"k":"ar","n":"العربية","hello":"مرحبًا!","pick":"اختر لغتك","ok":"متابعة"},
+ {"k":"fr","n":"Français","hello":"Bonjour !","pick":"Choisis ta langue","ok":"Continuer"},
+ {"k":"de","n":"Deutsch","hello":"Hallo!","pick":"Wähle deine Sprache","ok":"Weiter"},
+ {"k":"it","n":"Italiano","hello":"Ciao!","pick":"Scegli la lingua","ok":"Continua"},
+ {"k":"pt-BR","n":"Português","hello":"Olá!","pick":"Escolha seu idioma","ok":"Continuar"},
+ {"k":"nl","n":"Nederlands","hello":"Hallo!","pick":"Kies je taal","ok":"Verder"},
+ {"k":"pl","n":"Polski","hello":"Cześć!","pick":"Wybierz język","ok":"Dalej"},
+ {"k":"id","n":"Indonesia","hello":"Halo!","pick":"Pilih bahasamu","ok":"Lanjut"},
+ {"k":"vi","n":"Tiếng Việt","hello":"Xin chào!","pick":"Chọn ngôn ngữ","ok":"Tiếp tục"}
+]
