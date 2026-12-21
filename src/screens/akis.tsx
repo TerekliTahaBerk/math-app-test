@@ -205,7 +205,7 @@ export function Kabuk({ r }: { r: number }) {
       <div style={s('position: absolute; left: 20px; right: 20px; top: 470px; text-align: center; color: #ffffff')}><H1 fs={36} lines={2} h={52}>{title}</H1><P fs={19} lines={2} style={{ marginTop: 6 }}>{t('shell.text', { done: n })}</P></div>
       <div style={s('position: absolute; left: 20px; right: 20px; top: 588px; background: #ffffff; border-radius: 30px; padding: 12px 18px; box-sizing: border-box; display: flex; align-items: center; gap: 14px; min-height: 118px')}>
         <span style={s('display: block; flex: none; width: 92px; height: 92px; border-radius: 26px; background: #ffe7c0; overflow: hidden')}><Raw html={f ? bust(f, 92, 's') : S('-104 -112 208 216', 92, 92, FULL())} /></span>
-        <div style={{ flex: 1, minWidth: 0 }}><Fit fs={17} style={{ color: '#0a6570' }}>{t(f ? 'shell.friend' : 'shell.badge')}</Fit><H1 fs={30}>{f ? t(`who.${f}`) : t('shell.fullName')}</H1><P fs={17} lines={2}>{f ? t('shell.friendText') : t('shell.badgeName', { topic: t(`region.${r + 1}.topic`) })}</P></div>
+        <div style={{ flex: 1, minWidth: 0 }}><Fit fs={17} style={{ color: '#0a6570' }}>{t(f ? 'shell.friend' : 'shell.badge')}</Fit><H1 fs={30}>{f ? t(`who.${f}`) : t('shell.fullName')}</H1><P fs={17} lines={2}>{f ? t('shell.friendText') : t(`badge.${r + 1}`)}</P></div>
       </div>
       <div aria-hidden="true" style={s('position: absolute; right: 22px; top: 336px')}><Raw html={S('-76 -92 152 200', 62, 82, BADGE(r))} /></div>
       <Btn id="haritaya" w={320} h={80} fs={29} label={t('ui.backToMap')} onClick={() => go({ n: 'harita' })} style={{ position: 'absolute', left: 35, bottom: 26 }} />

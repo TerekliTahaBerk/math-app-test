@@ -28,6 +28,7 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 ## Teknik
 - Capacitor 9 + Vite 8 + React 19 + TypeScript 6. Üçüncü taraf analiz, reklam, satın alma ya da çökme paketi yok.
 - Sesleri `scripts/ses-uret.mjs` hesaplayarak üretir. Seslendirme kapalı (`VOICE_ENABLED=false`), düğmeleri görünmez.
+- Ayarlardaki rakam düğmesi tasarımda "٣٢١" (321) görünüyordu; doğrusu "١٢٣" yazıldı.
 - Yeni ekran göründüğü an dokunuş kabul edilir; geçiş süsü dokunuşu yutmaz.
 - Dokunma testleri Chromium'da koşar. Playwright'ın bu sürümdeki WebKit paketi bozuk iniyor; WebKit denetimi iOS simülatöründe yapılır.
 - Test derlemesi ayrıdır (`dist-test`); testin kullandığı `window.__tosbi` kapısı yayın derlemesinde yoktur.

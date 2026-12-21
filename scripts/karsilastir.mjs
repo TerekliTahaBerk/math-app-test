@@ -2,7 +2,7 @@
 import { chromium } from 'playwright';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { sahneler } from './sahneler.mjs';
-const url = process.env.TOSBI_URL ?? 'http://127.0.0.1:5199/', want = process.argv.slice(2), out = 'cikti/karsilastir';
+const url = process.env.TOSBI_URL ?? 'http://127.0.0.1:5199/', want = process.argv.slice(2), dil = process.env.DIL, out = dil ? `cikti/dil/${dil}` : 'cikti/karsilastir';
 mkdirSync(out, { recursive: true });
 const b = await chromium.launch(), err = [], list = sahneler.filter((x) => !want.length || want.some((w) => x.ad === w || (w.endsWith('*') && x.ad.startsWith(w.slice(0, -1)))));
 const cek = async (s) => {
@@ -11,7 +11,7 @@ const cek = async (s) => {
   if (s.magaza) await p.addInitScript(s.magaza);
   try {
     await p.goto(url); await p.waitForFunction(() => window.__tosbi && document.querySelector('main'));
-    await p.evaluate(async ([set, show, lang]) => { if (lang) await window.__tosbi.lang(lang[0], lang[1]); window.__tosbi.set({ langChosen: true, whoChosen: true, storySeen: true, full: false, ...set }); if (show) window.__tosbi.show(show); await document.fonts.ready; }, [s.set ?? {}, s.show, s.lang]);
+    await p.evaluate(async ([set, show, lang]) => { if (lang) await window.__tosbi.lang(lang[0], lang[1]); window.__tosbi.set({ langChosen: true, whoChosen: true, storySeen: true, full: false, ...set }); if (show) window.__tosbi.show(show); await document.fonts.ready; }, [s.set ?? {}, s.show, dil ? [dil, dil === 'ar'] : s.lang]);
     await p.waitForTimeout(500);
     if (s.yap) await s.yap(p);
     await p.waitForTimeout(s.bekle ?? 350);

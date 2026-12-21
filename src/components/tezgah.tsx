@@ -93,7 +93,7 @@ function Fruits({ p }: { p: BenchProps }) {
         <Cap glow={cap.glow}>{cap.text}</Cap>
         <div onClick={(e) => del(nearest(e))} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>{body}</div>
       </Masa>
-      <Tools>{(one ? [(o as { nesne: Fruit }).nesne] : order3).map((f) => <Tool key={f} id={`kasa-${f}`} w={one ? 240 : 112} art={<Kasa k={f} />} label={t(`fruitName.${f}`)} aria={t('ui.put', { name: t(`fruitName.${f}`) })} glow={need === f} onClick={() => add(f)} />)}</Tools>
+      <Tools>{(one ? [(o as { nesne: Fruit }).nesne] : order3).map((f) => <Tool key={f} id={`kasa-${f}`} w={one ? 240 : 112} art={<Kasa k={f} />} label={t(`fruitBox.${f}`)} aria={t('ui.put', { name: t(`fruitName.${f}`) })} glow={need === f} onClick={() => add(f)} />)}</Tools>
       <Go p={p} label={t('go.bell')} />
     </>
   );
