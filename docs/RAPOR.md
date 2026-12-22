@@ -65,8 +65,8 @@ Hepsi `docs/KARARLAR.md` içinde. Öne çıkanlar:
 - Gmail adresin herkese açık hiçbir yerde yok; mağazada ve sitede destek adresi yazıyor.
 
 ## Senin yapman gerekenler
-1. Terminalde şunu çalıştır; imza kilidini açar, yükler, işlenmesini bekler ve derlemeyi sürüme bağlar:
-   `security unlock-keychain -p "$(cat ~/.appstoreconnect/signing/kc.pass)" ~/Library/Keychains/mathkids-build.keychain-db && cd ~/Documents/GitHub/math-app-test && scripts/testflight.sh`
+1. Terminalde şunu çalıştır; imza aracına anahtarı kullanma iznini bir kez verir, sonra yükler, işlenmesini bekler ve derlemeyi sürüme bağlar:
+   `(P="$(cat ~/.appstoreconnect/signing/kc.pass)"; K=~/Library/Keychains/mathkids-build.keychain-db; security unlock-keychain -p "$P" "$K" && security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$P" "$K" >/dev/null && cd ~/Documents/GitHub/math-app-test && scripts/testflight.sh)`
 2. `TELEFON="+90 …" node scripts/magaza-yukle.mjs inceleme` komutunu kendi numaranla çalıştır; ad, e-posta ve not da birlikte girilir.
 3. Derleme gelince sürüm sayfasında "In-App Purchases and Subscriptions" bölümünden **Tosbi Full Version**'ı seçip kaydet.
 4. App Compliance sayfasında AB satıcı (DSA) beyanını ver. Bu beyan olmadan uygulama AB'nin 27 ülkesinde satılmaz.
