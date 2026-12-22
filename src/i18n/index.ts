@@ -30,6 +30,8 @@ export const loadLang = async (l: Lang, arabDigits: boolean) => {
 };
 export const currentLang = () => lang;
 export const has = (key: string) => key in table;
+/** Cümlede geçen değişken adları. */
+export const uses = (key: string, name: string) => new RegExp(`\\{${name}[,}]`).test(table[key] ?? '');
 /** Çeviri. Çoğullar ICU kurallarıyla, rakamlar seçilen biçimle yazılır. */
 export const t = (key: string, args?: Args): string => {
   const raw = table[key];

@@ -16,7 +16,7 @@ import { D } from '../i18n/digits';
 import { buzz } from '../platform/haptics';
 import { buy, getPrice, openLink, restore } from '../platform/shop';
 import { play } from '../platform/sound';
-import { VOICE_ENABLED } from '../platform/voice';
+import { VOICE_ENABLED, useSay } from '../platform/voice';
 import { go } from '../state/nav';
 import type { Screen } from '../state/nav';
 import { LIMITS, dayKey, playedToday, regionPassed, resetProgress, setSave, useSave, week } from '../state/save';
@@ -32,6 +32,7 @@ const leaveBuy = (): Screen => (road ? { n: 'harita' } : { n: 'veli' });
 export function Buyuk({ r, no }: { r: number; no: number }) {
   const v = useSave(), { pad } = useStage(), art = useMemo(() => callBg(v.who), [v.who]);
   useState(() => { road = { r, no }; return 0; });
+  useSay(`cagri.${r + 1}-${no}`);
   return (
     <div data-ekran="buyuk"><Bg html={art} />
       <div style={s('position: absolute; left: 22px; right: 22px; top: 46px; text-align: center; color: #ffffff')}><H1 fs={42} lines={3}>{t(pad ? 'call.titlePad' : 'call.title')}</H1></div>
@@ -182,5 +183,6 @@ export function Oldu() {
 const sleepArt = () => S('-130 -130 260 270', 280, 290, `<circle r="112" fill="#0e6f78"/><g fill="#ffe58a">${[[-70, -58], [64, -72], [84, -18], [-88, 6], [20, -92]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${3 + (i % 3)}"/>`).join('')}</g><g transform="translate(0 22) scale(.700)">${head('s').replace(/<g class="kirp"[\s\S]*?<\/g><\/g>/, `<path d="M-64 4q21 18 42 0M22 4q21 18 42 0" stroke="${INK}" stroke-width="8" stroke-linecap="round" fill="none"/>`)}</g>`);
 export function Uyku() {
   const art = useMemo(sleepArt, []);
+  useSay('metin.sleep.text');
   return <State name="uyku" art={art} title={t('sleep.title')} text={t('sleep.text')} btn={t('sleep.home')} onBtn={() => go({ n: 'harita' })} link={t('sleep.add')} onLink={() => go({ n: 'kapi', to: 'sure' })} />;
 }

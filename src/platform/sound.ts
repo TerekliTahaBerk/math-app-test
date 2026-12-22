@@ -9,7 +9,9 @@ const load = async () => {
   await Promise.all(NAMES.map(async (n) => { try { const r = await fetch(`./ses/${n}.m4a`); buf.set(n, await ctx!.decodeAudioData(await r.arrayBuffer())); } catch { /* ses yoksa sessiz devam */ } }));
 };
 /** İlk dokunuşta ses motorunu açar. */
-export const wakeAudio = () => { if (!ctx) { try { ctx = new AudioContext(); void load(); } catch { ctx = null; } } if (ctx && ctx.state !== 'running') void ctx.resume().catch(() => undefined); };
+/** iOS'ta oyunun sesi sessiz anahtarına uyar ve çalan müziği kesmez. */
+const ambient = () => { const a = (navigator as { audioSession?: { type: string } }).audioSession; if (a) a.type = 'ambient'; };
+export const wakeAudio = () => { if (!ctx) { try { ambient(); ctx = new AudioContext(); void load(); } catch { ctx = null; } } if (ctx && ctx.state !== 'running') void ctx.resume().catch(() => undefined); };
 export const sleepAudio = () => { if (ctx?.state === 'running') void ctx.suspend().catch(() => undefined); };
 export const play = (n: Sfx, delay = 0) => {
   if (!getSave().sfx || !ctx) return;

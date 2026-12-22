@@ -7,20 +7,20 @@ import { Tezgah } from '../components/tezgah';
 import { Gorsel, Ifade } from '../components/pieces';
 import { Bg, Btn, Bub, Fit, H1, Hx, Lnk, P, Pill, Raw, Rich, ScaleBox, Shade, Sheet, WH, coinSvg, starSvg } from '../components/ui';
 import { s } from '../components/css';
-import { caught, check, diagnose, isEmpty } from '../engine/check';
+import { check, diagnose, isEmpty } from '../engine/check';
 import { choices, isChoice } from '../engine/choices';
 import { level, levelId, levelNo, regionOf } from '../engine/data';
 import { generateLevel, topicLevel } from '../engine/generate';
+import { wrongAnswers } from '../engine/wrong';
 import { makeRng } from '../engine/rng';
 import type { Rng } from '../engine/rng';
-import { right } from '../engine/solve';
 import type { Answer, Diagnosis, Order } from '../engine/types';
 import { look, queue } from '../game/people';
 import { lesson, speech } from '../game/words';
 import { cap1, seq, t } from '../i18n';
 import { buzz } from '../platform/haptics';
 import { play } from '../platform/sound';
-import { VOICE_ENABLED, say, stopVoice } from '../platform/voice';
+import { VOICE_ENABLED, diagKey, say, stopVoice, useSay } from '../platform/voice';
 import { go } from '../state/nav';
 import { addDiag, addSeconds, canPlay, dayKey, examStars, getSave, limitLeft, needsPay, setSave, starsFor, useSave } from '../state/save';
 
@@ -62,7 +62,9 @@ export function Oyun({ id }: { id: string }) {
   useEffect(() => { ref.current = ses; }, [ses]);
   // Ön planda geçen süre: veli panelindeki dakika ve günlük sınır bundan sayılır.
   useEffect(() => { const h = setInterval(() => { if (document.visibilityState === 'visible') addSeconds(1); }, 1000); return () => { clearInterval(h); stopVoice(); }; }, []);
-  useEffect(() => { if (ses.phase === 'siparis') say(`siparis.${id}.${ses.i + 1}`); }, [id, ses.i, ses.phase]);
+  // Tekrar oyununda sayılar değişir; sipariş ve ders sesi yalnız ilk oyunun sabit siparişlerinde çalar.
+  const sesli = ses.first ? `${id}.${ses.i + 1}` : null;
+  useEffect(() => { if (sesli && ses.phase === 'siparis') say(`siparis.${sesli}`); else if (ses.phase === 'hata' && ses.last) say(diagKey(ses.last.d)); }, [sesli, ses.phase, ses.last]);
   const patch = (p: Partial<Session>) => setSes((x) => ({ ...x, ...p }));
 
   const finish = (x: Session) => {
@@ -97,17 +99,7 @@ export function Oyun({ id }: { id: string }) {
   };
   // Dil testlerinin kapısı: her siparişin her tanısını ve ders adımını tek tek açar; uygulama paketinde yoktur.
   if (import.meta.env.MODE !== 'production') {
-    const top = topicLevel(id, o), wrong = () => {
-      const d = right(o), c = caught(o, top), n = Number(o.cevap), a: Answer[] = c ? [c.a] : [];
-      if (isChoice(o)) a.push(...ses.opts[ses.i].map((v): Answer => ({ k: 'secim', v })));
-      else if (d.k === 'meyve') for (const [k, v] of Object.entries(d.sayi)) a.push(...[1, -1, 3].map((x): Answer => ({ ...d, sayi: { ...d.sayi, [k]: v + x } })), { ...d, sayi: { [k]: v } }, { ...d, sayi: { ...d.sayi, elma: 1, armut: 1, muz: 1 } });
-      else if (d.k === 'para') a.push(...[1, 5, 10, -10].map((x): Answer => ({ k: 'para', p: x > 0 ? [...d.p, x] : Array.from({ length: Math.max(1, n + x) }, () => 1) })), ...('urunler' in o ? o.urunler.map((u): Answer => ({ k: 'para', p: [o.verilen - u.fiyat] })) : []));
-      else if (d.k === 'tabak') a.push({ ...d, t: d.t.map((x) => x - 1), kalan: d.t.length }, { ...d, t: d.t.map((x, i) => (i === 0 ? x + 1 : i === 1 ? x - 1 : x)) });
-      else if (d.k === 'saat') a.push({ ...d, dk: (d.dk + 5) % 60 }, { ...d, kisa: (d.kisa + 6) % 12 }, { ...d, kisa: (d.kisa + 6) % 12, dk: (d.dk + 25) % 60 });
-      else if ('n' in d) a.push(...[1, -1, 2, 5].map((x): Answer => ({ ...d, n: Math.max(1, d.n + x) })));
-      const seen = new Set<string>();
-      return a.filter((x) => !isEmpty(x) && !check(o, x)).filter((x) => { const k = diagnose(o, x, top).id; return !seen.has(k) && !!seen.add(k); });
-    };
+    const top = topicLevel(id, o), wrong = () => wrongAnswers(o, top, ses.opts[ses.i]);
     window.__oyun = {
       git: (k) => { setAns(null); setStep(0); patch({ i: k, tries: 0, hint: false, last: null, phase: 'siparis' }); },
       yanlislar: () => wrong().length,
@@ -137,7 +129,7 @@ export function Oyun({ id }: { id: string }) {
   if (ses.phase === 'dogru') body = <Dogru o={o} a={ses.last!.a} r={r} hero={save.who} cu={cu} streak={ses.streak} />;
   else if (ses.phase === 'son') body = <Son ses={ses} r={r} n={n} cu={cu} />;
   else if (ses.phase === 'azkaldi') body = <AzKaldi ses={ses} r={r} cu={cu} />;
-  else if (ses.phase === 'ders') body = <Ders o={o} r={r} step={step} setStep={setStep} onDone={() => back(ses.tries >= 2)} />;
+  else if (ses.phase === 'ders') body = <Ders o={o} r={r} sesli={sesli} step={step} setStep={setStep} onDone={() => back(ses.tries >= 2)} />;
   else if (ses.phase === 'hata') {
     const l = ses.last!, choice = isChoice(o);
     body = (
@@ -199,6 +191,7 @@ function Dogru({ o, a, r, hero, cu, streak }: { o: Order; a: Answer; r: number; 
 
 /** Seviye sonu: Doğru ekranının düzeninde yıldızlar, püf noktası ve yönler. */
 function Son({ ses, r, n, cu }: { ses: Session; r: number; n: number; cu: Parameters<typeof customer>[0] }) {
+  useSay(ses.errors === 0 ? 'metin.cheer.noMistake' : 'metin.cheer.passed');
   const save = useSave(), exam = n === 7, bg = useMemo(() => cheerBg(r) + confetti(30), [r]), nextId = n < 7 ? levelId(r, n + 1) : null, lit = save.lit.includes(r);
   const forward = () => {
     if (exam) { if (!lit) { setSave((v) => ({ lit: [...v.lit, r] })); go({ n: 'kabuk', r }); } else go({ n: 'yol', r }); return; }
@@ -220,6 +213,7 @@ function Son({ ses, r, n, cu }: { ses: Session; r: number; n: number; cu: Parame
 
 /** Usta sınavında üçüncü hata: Hata düzeninden türer, çalışılacak seviyeyi önerir. */
 function AzKaldi({ ses, r, cu }: { ses: Session; r: number; cu: Parameters<typeof customer>[0] }) {
+  useSay('metin.exam.almostText');
   const top = Number(Object.entries(ses.wrong).sort((a, b) => b[1] - a[1] || Number(b[0]) - Number(a[0]))[0]?.[0] ?? 1), id = levelId(r, top), c = DC[r];
   return (
     <>
@@ -234,16 +228,17 @@ function AzKaldi({ ses, r, cu }: { ses: Session; r: number; cu: Parameters<typeo
   );
 }
 
-export function Ders({ o, r, step, setStep, onDone }: { o: Order; r: number; step: number; setStep: (n: number) => void; onDone: () => void }) {
+export function Ders({ o, r, sesli, step, setStep, onDone }: { o: Order; r: number; sesli: string | null; step: number; setStep: (n: number) => void; onDone: () => void }) {
   const l = lesson(o), last = step >= l.steps.length - 1, st = l.steps[Math.min(step, l.steps.length - 1)], rtl = rtlNow();
   const bg = useMemo(() => lessonBg() + lessonBoard(), []);
+  useSay(sesli && `ders.${sesli}.${step + 1}`);
   return (
     <>
       <Bg html={bg} />
       <div style={s('position: absolute; left: 16px; right: 16px; top: 18px; display: flex; justify-content: space-between; align-items: center')}>
         <Hx id="ders-kapat" size={52} icon="x" label={t('ui.closeLesson')} onClick={onDone} />
         <span role="img" aria-label={t('ui.step', { m: l.steps.length, n: step + 1 })} style={{ display: 'flex', gap: 8 }}>{l.steps.map((_, k) => { const c = k <= step ? GOLD : '#2d7d85'; return <Raw key={k} html={S('-12 -12 24 24', 24, 24, `<path d="${hexP(0, 0, 9)}" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/>`)} />; })}</span>
-        {VOICE_ENABLED ? <Hx size={52} icon="snd" label={t('ui.listen')} onClick={() => say(`ders.${o.tip}.${step + 1}`)} /> : <span style={{ width: 52 }} />}
+        {VOICE_ENABLED && sesli ? <Hx size={52} icon="snd" label={t('ui.listen')} onClick={() => say(`ders.${sesli}.${step + 1}`)} /> : <span style={{ width: 52 }} />}
       </div>
       <div style={s('position: absolute; left: 46px; right: 46px; top: 142px; text-align: center; color: #ffffff')}><H1 fs={44}>{l.title}</H1></div>
       <div style={s('position: absolute; left: 40px; right: 40px; top: 202px; height: 254px; color: #ffffff')} key={step}><ScaleBox w={310} h={254}><Tahta o={o} step={step} r={r} /></ScaleBox></div>

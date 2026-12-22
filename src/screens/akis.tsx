@@ -16,6 +16,7 @@ import { D } from '../i18n/digits';
 import type { Lang } from '../i18n';
 import { play } from '../platform/sound';
 import { buzz } from '../platform/haptics';
+import { useSay } from '../platform/voice';
 import { go } from '../state/nav';
 import type { Screen } from '../state/nav';
 import { DECOR_PRICE, canPlay, getSave, limitLeft, needsPay, nextIn, nextLevel, reached, regionDone, regionStars, setSave, starsOf, totalStars, useSave } from '../state/save';
@@ -25,6 +26,7 @@ import { levelNo, regionOf } from '../engine/data';
 // ---------- hikâye ----------
 export function Hikaye() {
   const [i, setI] = useState(0), art = useMemo(() => [story1(), story2(), story3()], []);
+  useSay(i === 2 ? 'metin.story.wake' : null);
   const next = () => { play('ruzgar'); if (i < 2) setI(i + 1); else { setSave({ storySeen: true }); go({ n: 'acilis' }); } };
   return (
     <button type="button" className="dugme hikaye" data-ekran="hikaye" data-id="hikaye" data-kare={i + 1} aria-label={t('story.next')} onClick={next} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
@@ -136,6 +138,7 @@ export function Yol({ r, card, lock }: { r: number; card?: number; lock?: boolea
   const art = useMemo(() => roadSvg(r, { rtl, who: v.who, now, stars: ids.map((id) => starsOf(v, id)), open, paidLock: pay }), [r, rtl, v, now]); // eslint-disable-line react-hooks/exhaustive-deps
   const tap = (i: number) => { buzz.light(); if (pay[i]) { play('tik'); setShut(true); } else if (reached(v, ids[i])) { play('tik'); setSel(i + 1); } else { play('himm'); setSel(nx); } };
   const id = sel ? ids[sel - 1] : '', got = sel ? starsOf(v, id) : 0, exam = sel === 7, ed = `color-mix(in srgb, ${DC[r]} 70%, #06262f)`;
+  useSay(shut ? `metin.road.${starsOf(v, ids[0]) ? 'textFirst' : 'text'}` : null);
   return (
     <div data-ekran="yol" data-bolge={r + 1}><Bg html={art} />
       {roadPos(r, rtl).map(([x, y], i) => <button key={i} type="button" className="dugme nesne" data-id={`seviye-${ids[i]}`} data-kilit={pay[i] ? 'odeme' : open[i] ? 'acik' : 'sira'} aria-label={`${t('ui.levelN', { n: i + 1 })}, ${pay[i] ? t('ui.locked') : t('ui.stars', { n: starsOf(v, ids[i]) })}`} onClick={() => tap(i)} style={{ position: 'absolute', left: x - (i === 6 ? 46 : 38), top: y - (i === 6 ? 42 : 36), width: i === 6 ? 92 : 76, height: i === 6 ? 90 : 78, borderRadius: 30 }} />)}
@@ -173,7 +176,7 @@ export function Dukkan({ r, id }: { r: number; id: string }) {
   const v = useSave(), cu = greeter[r], rtl = rtlNow();
   const art = useMemo(() => shopBg(r) + `<g transform="translate(${rtl ? 206 : 18} 286) scale(1.04)">${person(PEOPLE[v.who], 's', 'idle')}</g><g transform="translate(${rtl ? 10 : 208} 276) scale(1.080)">${person(PEOPLE[cu], 'h', 'wave')}</g>`, [r, rtl, v.who, cu]);
   const enter = () => { setSave((x) => ({ visited: [...x.visited, r] })); go({ n: 'oyun', id }); }, [how, setHow] = useState(false), [step, setStep] = useState(0);
-  if (how) return <div data-ekran="dukkan"><Ders o={level(levelId(r, 1)).ilk_oyun[0]} r={r} step={step} setStep={setStep} onDone={enter} /></div>;
+  if (how) return <div data-ekran="dukkan"><Ders o={level(levelId(r, 1)).ilk_oyun[0]} r={r} sesli={`${levelId(r, 1)}.1`} step={step} setStep={setStep} onDone={enter} /></div>;
   return (
     <div data-ekran="dukkan"><Bg html={art} />
       <div style={s('position: absolute; left: 16px; right: 16px; top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px')}><Hx id="geri" size={52} icon="back" flip label={t('ui.back')} onClick={() => go({ n: 'yol', r })} /><Pill icon={coinSvg()} label={t('ui.coins', { n: v.coins })}>{D(v.coins)}</Pill></div>
@@ -190,6 +193,7 @@ export function Kabuk({ r }: { r: number }) {
   const v = useSave(), free = !v.full && r === 0, y0 = free ? 268 : 318, f = friend[r], n = v.lit.length;
   const art = useMemo(() => nightRays(free ? 250 : 300) + shellLight(r, y0, free ? 1.6 : 1.75, `${DC[r]}`) + starRow(195, y0 - (free ? 154 : 172), free ? 82 : 86, free ? 1.25 : 1.35, free ? 1.55 : 1.7) + confetti(20, free ? 380 : 440), [r, free, y0]);
   useState(() => { play('akor', 500); setTimeout(() => buzz.strong(), 900); return 0; });
+  useSay(`kabuk.${r + 1}`);
   const title = t('shell.lit', { region: t(`region.${r + 1}.name`) });
   if (free) return (
     <div data-ekran="kabuk" data-tur="ucretsiz"><Bg html={art} />

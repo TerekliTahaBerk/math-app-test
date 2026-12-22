@@ -49,3 +49,10 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - iPad görselinde iPad'in kendi ekranı var, telefon görüntüsü büyütülmedi.
 - Site betiksiz ve çerezsiz düz HTML'dir; dili yalnız tarayıcının dil başlığından seçer, erişim kaydı tutmaz.
 - Uygulama yayına girene kadar sitede "Yakında App Store'da" yazar (`uygulama.json` içine `"yayinda": true` konunca bağlantıya döner).
+- Site herkese açık depodan yayınlanıyor; GitHub uygulamasına yeni erişim verilmedi. Depo gizliye alınırsa Coolify'daki kaynağa erişim tanımlanmalı. Güncelleme elle: Coolify'da `tosbi-site` > Deploy.
+- `yula.co` adresi çözülmediği için Coolify sunucusunun `sslip.io` adresi kullanıldı. Kendi alan adınız gelince `uygulama.json` içindeki `site` değişir, uygulama yeniden derlenir.
+
+## Cila
+- Ses dosyaları cümleye göre adlandırılır; tekrar oyununda sayılar rastgele olduğu için sipariş ve ders sesi yalnız ilk oyundaki 203 siparişte çalar.
+- iPad'de pencere en az 320x667 olur; daha küçüğünde düğmeler 56 puntonun altına inerdi.
+- Oyun sesi sessiz anahtarına uyar ve çalan müziği kesmez.

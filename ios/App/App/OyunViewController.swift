@@ -15,6 +15,12 @@ class OyunViewController: CAPBridgeViewController {
         #endif
     }
 
+    /// iPad'de serbest boyutlu pencere, düğmelerin 56 puntonun altına ineceği kadar küçülmez.
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        view.window?.windowScene?.sizeRestrictions?.minimumSize = CGSize(width: 320, height: 667)
+    }
+
     override var prefersStatusBarHidden: Bool { true }
     override var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { .bottom }
 }

@@ -7,8 +7,8 @@
 | 2 49 seviye ve bütün ekranlar | bitti | 98 dokunma testi: her seviye hatasız ve her siparişte yanlışla oynandı |
 | 3 Ödeme ve veli | bitti | 12 sahte mağaza testi; simülatörde gerçek StoreKit ile satın alma, vazgeçme, bekleyen onay, hata, geri yükleme, iade: 6/6 |
 | 4 12 dil | bitti | 12 dil x 3 boy x bütün ekranlar: taşma ve eksik çeviri 0; Arapça 91 ekrana gözle bakıldı, iki kusur düzeltildi; mağaza ve site metinleri 12 dilde |
-| 5 Cila | sesler üretildi | |
-| 6 Site | | |
+| 5 Cila | bitti | VoiceOver adları 12 dilde (12 test), iPad yatay/bölünmüş 9 pencere x 3 dil (27 test), açılış 1,5-2,0 sn (Debug, simülatör), uygulama sürecinin ağ bağlantısı yok, `ses/satirlar.csv` 796 cümle x 12 dil |
+| 6 Site | bitti | https://tosbi.91.99.118.96.sslip.io : 48 sayfa 200, HTTPS dışarıdan doğrulandı |
 | 7 TestFlight | | |
 | 8 Mağaza sayfası | | |
 | 9 Bağımsız denetim | | |
@@ -18,6 +18,9 @@
 - `npm test`: 203 sipariş ve 42 üretecin 5.000'er denemesi
 - `npm run test:e2e`: gerçek dokunuşlarla 49 seviye, akış, kilitler, ödeme, süre sınırı, uçak modu
 - `npx playwright test tests/e2e/dil.spec.ts`: 12 dilde taşma (`DILLER=tr,de` ile daralt, `KARE=1` ile görüntü al)
+- `npx playwright test tests/e2e/pencere.spec.ts tests/e2e/erisim.spec.ts`: iPad pencereleri ve VoiceOver adları
+- `node scripts/ses-satirlari.mjs`: seslendirilecek cümleleri uygulamanın kodundan üretir
+- `python3 scripts/ios-acilis.py <Tosbi.app> <ad=simülatör>`: açılış süresi ve ağ bağlantısı
 - `scripts/ios-test.sh <simülatör> <test…>`: gerçek StoreKit testleri (önce `build-for-testing`, sonra `scripts/ios-test-kosucu.py`)
 - `node scripts/karsilastir.mjs`: ekranları tasarımla yan yana koyar (`cikti/`)
 - `node scripts/magaza-denetle.mjs`: mağaza ve site metinlerinin sınırları
