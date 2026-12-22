@@ -8,23 +8,33 @@ import type { Lang } from '../i18n';
 import { readKey, writeKey } from '../platform/storage';
 
 export type Hero = Extract<PersonKey, 'deniz' | 'kaan' | 'ada'>;
-export type Decor = 'kedi' | 'saksi' | 'balon' | 'lamba' | 'tabela' | 'hali';
-export const DECOR_PRICE: Record<Decor, number> = { kedi: 0, saksi: 0, balon: 80, lamba: 60, tabela: 120, hali: 150 };
+export type Decor = 'kedi' | 'saksi' | 'balon' | 'lamba' | 'tabela' | 'hali' | 'kaktus' | 'top' | 'ucurtma' | 'ayicik' | 'akvaryum' | 'bayrak';
+/** İlk altısı tasarımdan. Hepsinin toplamı 1.010: 203 siparişin kazandırdığı 1.015 altın bütün süslere yeter. */
+export const DECOR_PRICE: Record<Decor, number> = { kedi: 0, saksi: 0, balon: 80, lamba: 60, tabela: 120, hali: 150, kaktus: 40, top: 50, ucurtma: 90, ayicik: 120, akvaryum: 130, bayrak: 170 };
 export const LIMITS = [0, 10, 20, 30, 45] as const;
+/** Yarıda kalan seviye. Siparişler ve seçenekler `seed` ile aynen yeniden kurulur; uygulama kapansa da çocuk kaldığı siparişten sürer. */
+export interface Half { id: string; seed: number; first: boolean; i: number; errors: number; tries: number; hint: boolean; streak: number; won: number; wrong: Record<number, number> }
 export interface Save {
   v: 1; lang: Lang; langChosen: boolean; arabDigits: boolean; who: Hero; whoChosen: boolean; storySeen: boolean;
   stars: Record<string, number>; plays: Record<string, number>; coins: number; owned: Decor[]; placed: Decor[]; visited: number[]; lit: number[];
   sfx: boolean; haptics: boolean; reduce: boolean; limit: number;
-  days: Record<string, { s: number; n: number }>; extra: { d: string; m: number }; diags: { d: string; id: DiagId }[]; full: boolean;
+  days: Record<string, { s: number; n: number }>; extra: { d: string; m: number }; diags: { d: string; id: DiagId }[]; full: boolean; half: Half | null;
 }
 const KEY = 'tosbi.kayit';
 export const fresh = (): Save => {
   const lang = deviceLang();
-  return { v: 1, lang, langChosen: false, arabDigits: lang === 'ar', who: 'deniz', whoChosen: false, storySeen: false, stars: {}, plays: {}, coins: 0, owned: ['kedi', 'saksi'], placed: ['kedi', 'saksi'], visited: [], lit: [], sfx: true, haptics: true, reduce: false, limit: 0, days: {}, extra: { d: '', m: 0 }, diags: [], full: false };
+  return { v: 1, lang, langChosen: false, arabDigits: lang === 'ar', who: 'deniz', whoChosen: false, storySeen: false, stars: {}, plays: {}, coins: 0, owned: ['kedi', 'saksi'], placed: ['kedi', 'saksi'], visited: [], lit: [], sfx: true, haptics: true, reduce: false, limit: 0, days: {}, extra: { d: '', m: 0 }, diags: [], full: false, half: null };
 };
 const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const num = (x: unknown, d = 0) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : d);
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
+/** Yarım seviye bütünüyle sağlamsa kalır, bir alanı bile bozuksa atılır: seviye baştan başlar, ilerleme etkilenmez. */
+const repairHalf = (x: unknown): Half | null => {
+  if (!isObj(x) || !LEVELS.some((l) => l.id === x.id) || !Number.isInteger(x.seed) || typeof x.first !== 'boolean' || typeof x.hint !== 'boolean' || !isObj(x.wrong)) return null;
+  const count = (n: unknown) => Number.isInteger(n) && (n as number) >= 0;
+  if (![x.i, x.errors, x.tries, x.streak, x.won, ...Object.values(x.wrong)].every(count)) return null;
+  return { id: x.id as string, seed: x.seed as number, first: x.first, i: x.i as number, errors: x.errors as number, tries: x.tries as number, hint: x.hint, streak: x.streak as number, won: x.won as number, wrong: x.wrong as Record<number, number> };
+};
 /** Kayıttaki her alanı tek tek denetler: bozuk alan başlangıç değerine döner, sağlam olanlar kalır. */
 export const repair = (o: Record<string, unknown>): Save => {
   const f = fresh(), bool = (k: keyof Save) => (typeof o[k] === 'boolean' ? (o[k] as boolean) : (f[k] as boolean));
@@ -42,7 +52,7 @@ export const repair = (o: Record<string, unknown>): Save => {
     days: isObj(o.days) ? Object.fromEntries(Object.entries(o.days).filter(([k, x]) => DAY.test(k) && isObj(x)).map(([k, x]) => [k, { s: num((x as Record<string, unknown>).s), n: num((x as Record<string, unknown>).n) }])) : {},
     extra: isObj(o.extra) && typeof o.extra.d === 'string' ? { d: o.extra.d, m: num(o.extra.m) } : f.extra,
     diags: Array.isArray(o.diags) ? (o.diags as unknown[]).filter((x): x is Save['diags'][number] => isObj(x) && typeof x.d === 'string' && (DIAG_IDS as readonly unknown[]).includes(x.id)).slice(-500) : [],
-    full: o.full === true,
+    full: o.full === true, half: repairHalf(o.half),
   };
 };
 let save: Save = fresh();
@@ -88,12 +98,15 @@ export const nextIn = (s: Save, r: number) => {
   for (let n = 7; n >= 1; n--) if (starsOf(s, levelId(r, n)) < starsOf(s, levelId(r, best))) best = n;
   return best;
 };
-/** Haritadaki "Devam et" seviyesi: başlanmış bölge, yoksa sıradaki oynanabilir bölge. */
+/** Haritadaki "Devam et" seviyesi: başlanmış bölge, yoksa sıradaki oynanabilir bölge. Bütün bölgeler bittiyse en az yıldızlı, eşitse en az oynanan seviye. */
 export const nextLevel = (s: Save): string => {
   for (let r = 0; r < 7; r++) { if (regionDone(s, r)) continue; const id = levelId(r, nextIn(s, r)); if (canPlay(s, id)) return id; }
   for (let r = 0; r < 7; r++) if (!regionDone(s, r)) return levelId(r, nextIn(s, r));
-  return levelId(0, nextIn(s, 0));
+  const rank = (id: string) => starsOf(s, id) * 1e7 + (s.plays[id] ?? 0);
+  return LEVELS.map((l) => l.id).filter((id) => canPlay(s, id)).reduce((a, b) => (rank(b) < rank(a) ? b : a));
 };
+/** "Devam et": yarıda kalan seviye varsa önce o. */
+export const resumeLevel = (s: Save): string => (s.half && canPlay(s, s.half.id) ? s.half.id : nextLevel(s));
 export const starsFor = (errors: number) => (errors === 0 ? 3 : errors <= 2 ? 2 : 1);
 export const examStars = (errors: number) => Math.max(1, 3 - errors);
 
@@ -112,4 +125,4 @@ export const week = (s: Save): Week => {
   return { days: played, min: sec ? Math.max(1, Math.round(sec / 60)) : 0, top: top ? { id: top[0], n: top[1] } : null };
 };
 /** İlerlemeyi sıfırla: ayarlar, dil, karakter ve satın alma kalır. */
-export const resetProgress = () => { const f = fresh(); setSave({ stars: {}, plays: {}, coins: 0, owned: f.owned, placed: f.placed, visited: [], lit: [], days: {}, extra: f.extra, diags: [] }); };
+export const resetProgress = () => { const f = fresh(); setSave({ stars: {}, plays: {}, coins: 0, owned: f.owned, placed: f.placed, visited: [], lit: [], days: {}, extra: f.extra, diags: [], half: null }); };

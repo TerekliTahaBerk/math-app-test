@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react';
 import { DC, GOLD, GOLDD, INK, P as PEOPLE, S, bust, hex, hexP, hexTile, ic, man, person, T } from '../art/art';
 import { BADGE, FULL } from '../art/icons';
 import { characterBg, confetti, mapPos, mapSvg, nightRays, roadPos, roadSvg, shellLight, shopBg, splashSvg, starRow, story1, story2, story3 } from '../art/scenes';
-import { DECOR as DECOR_ART, clockArt, cookieArt, coinArt, fruit, pieIcon } from '../art/bench';
+import { DECOR as DECOR_ART, clockArt, cookieArt, coinArt, flags, fruit, pieIcon } from '../art/bench';
 import { LZ, seaBg } from '../art/ui';
 import { head } from '../art/art';
-import { Bg, Btn, Bub, Fit, Frac, H1, Hx, Lnk, P, Pill, Raw, Shade, Sheet, WH, coinSvg, starSvg } from '../components/ui';
+import { Bg, Btn, Bub, Fit, Frac, H1, Hx, Lnk, PALE, P, Pill, Raw, Shade, Sheet, WH, coinSvg, starSvg } from '../components/ui';
 import { s } from '../components/css';
 import { rtlNow } from '../components/tahta';
 import { levelId, level } from '../engine/data';
@@ -20,7 +20,7 @@ import { useSay } from '../platform/voice';
 import { hold } from '../state/bekle';
 import { go } from '../state/nav';
 import type { Screen } from '../state/nav';
-import { DECOR_PRICE, canPlay, getSave, limitLeft, needsPay, nextIn, nextLevel, reached, regionDone, regionStars, setSave, starsOf, totalStars, useSave } from '../state/save';
+import { DECOR_PRICE, canPlay, getSave, limitLeft, needsPay, nextIn, reached, regionDone, regionStars, resumeLevel, setSave, starsOf, totalStars, useSave } from '../state/save';
 import type { Decor, Hero } from '../state/save';
 import { levelNo, regionOf } from '../engine/data';
 
@@ -88,7 +88,7 @@ export const enterLevel = (id: string) => {
 };
 const roadOf = (r: number): Screen => ({ n: 'yol', r });
 export function Harita() {
-  const v = useSave(), rtl = rtlNow(), id = nextLevel(v), now = regionOf(id), all = v.lit.length === 7;
+  const v = useSave(), rtl = rtlNow(), id = resumeLevel(v), now = regionOf(id), all = v.lit.length === 7;
   const art = useMemo(() => mapSvg({ rtl, who: v.who, now, done: [0, 1, 2, 3, 4, 5, 6].map((r) => regionDone(v, r)), paid: [0, 1, 2, 3, 4, 5, 6].map((r) => v.full || r === 0) }), [rtl, v, now]);
   const locked = needsPay(v, id), side = (icon: string, key: 'ui.myShop' | 'ui.parents', did: string, to: Screen) => <div style={s('width: 76px; display: flex; flex-direction: column; align-items: center; gap: 2px')}><Hx id={did} size={62} label={t(key)} onClick={() => go(to)}><Raw html={ic(icon, 32)} /></Hx><Fit fs={14} style={{ color: '#ffffff', width: 76, textAlign: 'center' }}>{t(key)}</Fit></div>;
   return (
@@ -219,13 +219,20 @@ export function Kabuk({ r }: { r: number }) {
   );
 }
 // ---------- dükkânım ----------
-const ITEMS: Decor[] = ['kedi', 'saksi', 'balon', 'lamba', 'tabela', 'hali'];
-const PLACE: Record<Decor, [number, number, number]> = { kedi: [306, 366, 1.15], saksi: [222, 350, 1.2], balon: [70, 142, 1.25], lamba: [286, 116, 1.1], tabela: [180, 82, 1.35], hali: [200, 404, 1.5] };
+const PAGE = 6;
+const ITEMS: Decor[] = ['kedi', 'saksi', 'balon', 'lamba', 'tabela', 'hali', 'kaktus', 'top', 'ucurtma', 'ayicik', 'akvaryum', 'bayrak'];
+/** Süsün dükkândaki yeri: x, y, büyüklük, varsa ayrı dikey büyüklük. Panel y 412'de başlar; hiçbir süs onun altına inmez. */
+const PLACE: Record<Decor, [number, number, number, number?]> = { kedi: [306, 366, 1.15], saksi: [222, 350, 1.2], balon: [70, 142, 1.25], lamba: [286, 116, 1.1], tabela: [180, 82, 1.35], hali: [262, 394, 2.7, 0.55], kaktus: [262, 162, 0.72], top: [112, 384, 0.72], ucurtma: [140, 162, 0.95], ayicik: [48, 370, 1.05], akvaryum: [166, 380, 0.78], bayrak: [0, 0, 1] };
+/** Alınmamış süsün yerini gösteren kesik çizgi. Verilmeyenlerde 52'lik çember. */
+const RING: Partial<Record<Decor, string>> = { hali: '<ellipse cx="0" cy="2" rx="100" ry="14"/>', kaktus: '<circle cy="-2" r="36"/>', top: '<circle cy="4" r="28"/>', ucurtma: '<circle cy="-4" r="46"/>', ayicik: '<circle cy="-2" r="46"/>', akvaryum: '<circle cy="3" r="32"/>', bayrak: '<rect x="6" y="74" width="378" height="68" rx="26"/>' };
+/** Arkadan öne. */
+const ORDER: Decor[] = ['bayrak', 'hali', 'tabela', 'lamba', 'kaktus', 'ucurtma', 'balon', 'ayicik', 'akvaryum', 'top', 'saksi', 'kedi'];
 export function Dukkanim() {
-  const v = useSave(), [sel, setSel] = useState<Decor>(() => ITEMS.find((k) => !getSave().owned.includes(k)) ?? 'kedi'), have = v.owned.includes(sel), on = v.placed.includes(sel), price = DECOR_PRICE[sel], short = price - v.coins;
+  const first = (xs: Decor[]) => xs.find((k) => !getSave().owned.includes(k)) ?? xs[0];
+  const v = useSave(), [sel, setSel] = useState<Decor>(() => first(ITEMS)), page = Math.floor(ITEMS.indexOf(sel) / PAGE), have = v.owned.includes(sel), on = v.placed.includes(sel), price = DECOR_PRICE[sel], short = price - v.coins;
   const show = ITEMS.filter((k) => v.placed.includes(k)), prev = !have ? sel : null;
   const art = useMemo(() => { const last = v.visited[v.visited.length - 1] ?? 0; return `<g transform="translate(0 -40)">${shopBg(last)}</g>`; }, [v.visited]);
-  const decor = (['hali', 'tabela', 'lamba', 'balon', 'saksi', 'kedi'] as Decor[]).filter((k) => show.includes(k) || k === prev).map((k) => { const [x, y, z] = PLACE[k], g = T(0, 0, z, DECOR_ART[k]()); return `<g transform="translate(${x} ${y})">${k === prev ? `<g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round"><circle cy="-4" r="52"/></g><g class="yuz" opacity=".85">${g}</g>` : g}</g>`; }).join('');
+  const decor = ORDER.filter((k) => show.includes(k) || k === prev).map((k) => { const [x, y, z, zy = z] = PLACE[k], g = k === 'bayrak' ? flags(14, 376, 86, 52, 13, 22) : `<g transform="scale(${z} ${zy})">${DECOR_ART[k]()}</g>`; return `<g data-sus="${k}" transform="translate(${x} ${y})">${k === prev ? `<g fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12" stroke-linecap="round">${RING[k] ?? '<circle cy="-4" r="52"/>'}</g><g class="yuz" opacity=".85">${g}</g>` : g}</g>`; }).join('');
   const act = () => {
     if (have) { setSave({ placed: on ? v.placed.filter((k) => k !== sel) : [...v.placed, sel] }); return; }
     if (short > 0) return;
@@ -234,12 +241,14 @@ export function Dukkanim() {
   return (
     <div data-ekran="dukkanim"><Bg html={art} /><Bg html={decor} />
       <div style={s('position: absolute; left: 16px; right: 16px; top: 18px; display: flex; align-items: center; justify-content: space-between')}><Hx id="geri" size={52} icon="back" flip label={t('ui.backToMap')} onClick={() => go({ n: 'harita' })} /><Pill icon={coinSvg()} label={t('ui.coins', { n: v.coins })} id="altin">{D(v.coins)}</Pill></div>
-      <div style={{ ...s('position: absolute; background: #ffffff; border-radius: 36px 36px 0 0; box-sizing: border-box'), top: 412, insetInline: 'calc(var(--ex) * -1px)', bottom: 'calc(var(--eb) * -1px)', padding: '22px calc(18px + var(--ex) * 1px) 0' }}>
-        <H1 fs={34}>{t('ui.myShop')}</H1>
+      <div data-id="sus-panel" style={{ ...s('position: absolute; background: #ffffff; border-radius: 36px 36px 0 0; box-sizing: border-box'), top: 412, insetInline: 'calc(var(--ex) * -1px)', bottom: 'calc(var(--eb) * -1px)', padding: '22px calc(18px + var(--ex) * 1px) 0' }}>
+        <H1 fs={34} style={{ paddingInlineEnd: 64 }}>{t('ui.myShop')}</H1>
+        <div style={{ position: 'absolute', top: 10, insetInlineEnd: 'calc(18px + var(--ex) * 1px)' }}><Hx id="sus-sayfa" size={52} label={t('decor.more')} c="#cfeae5" e="#8dbdb6" onClick={() => setSel(first(ITEMS.slice(page ? 0 : PAGE, page ? PAGE : undefined)))}><span style={{ display: 'flex', transform: page ? undefined : 'scaleX(-1)' }}><Raw className="ayna" html={ic('back', 26)} /></span></Hx></div>
         <div style={s('display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; width: 354px')}>
-          {ITEMS.map((k) => { const own = v.owned.includes(k), cur = k === sel; return <button key={k} type="button" className="dugme nesne" data-id={`sus-${k}`} aria-pressed={cur} aria-label={own ? `${t(`decor.${k}`)}, ${t('decor.have')}` : t('decor.price', { name: t(`decor.${k}`), n: DECOR_PRICE[k] })} onClick={() => { play('tik'); buzz.light(); setSel(k); }} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, height: 116, padding: '8px 4px 0', boxSizing: 'border-box', border: `4px solid ${cur ? GOLDD : 'transparent'}`, borderRadius: 24, background: cur ? '#fff0c2' : '#e6f5f2', fontWeight: 800, fontSize: 17, lineHeight: 1 }}><Raw html={S('-50 -46 100 92', 66, 60, DECOR_ART[k]())} /><span style={s('display: flex; align-items: center; gap: 5px; max-width: 100%')}>{own ? <Raw html={ic('ok', 20, '#1d7a4a', 7)} /> : <Raw html={coinSvg(20)} />}<Fit fs={17}>{own ? t('decor.have') : D(DECOR_PRICE[k])}</Fit></span></button>; })}
+          {ITEMS.slice(page * PAGE, (page + 1) * PAGE).map((k) => { const own = v.owned.includes(k), cur = k === sel; return <button key={k} type="button" className="dugme nesne" data-id={`sus-${k}`} aria-pressed={cur} aria-label={own ? `${t(`decor.${k}`)}, ${t('decor.have')}` : t('decor.price', { name: t(`decor.${k}`), n: DECOR_PRICE[k] })} onClick={() => { play('tik'); buzz.light(); setSel(k); }} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4, height: 116, padding: '8px 4px 0', boxSizing: 'border-box', border: `4px solid ${cur ? GOLDD : 'transparent'}`, borderRadius: 24, background: cur ? '#fff0c2' : '#e6f5f2', fontWeight: 800, fontSize: 17, lineHeight: 1 }}><Raw html={S('-50 -46 100 92', 66, 60, DECOR_ART[k]())} /><span style={s('display: flex; align-items: center; gap: 5px; max-width: 100%')}>{own ? <Raw html={ic('ok', 20, '#1d7a4a', 7)} /> : <Raw html={coinSvg(20)} />}<Fit fs={17}>{own ? t('decor.have') : D(DECOR_PRICE[k])}</Fit></span></button>; })}
         </div>
-        <Btn id="sus-al" w={320} h={72} fs={24} disabled={!have && short > 0} label={have ? t(on ? 'decor.hide' : 'decor.place') : short > 0 ? t('decor.need', { n: short }) : t(`decor.buy.${sel}`, { n: price })} onClick={act} tone={have ? WH : undefined} style={{ margin: '16px auto 0' }} />
+        {/* Sayı ile para adı arasındaki boşluk ayrılmaz: düğme iki satıra inerse fiyat bütün kalır. */}
+        <Btn id="sus-al" w={320} h={72} fs={24} disabled={!have && short > 0} label={have ? t(on ? 'decor.hide' : 'decor.place') : short > 0 ? t('decor.need', { n: short }) : t(`decor.buy.${sel}`, { n: price }).replace(/(\p{Nd}) /u, '$1\u00a0')} onClick={act} tone={have ? PALE : undefined} style={{ margin: '16px auto 0' }} />
       </div>
     </div>
   );

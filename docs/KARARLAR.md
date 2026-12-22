@@ -72,3 +72,16 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Dağıtım Çin dışında 174 ülke; Çin'in istediği yayın belgeleri yok, belge çıkarsa ülke yeniden açılır. AB için gereken satıcı (DSA) beyanı kullanıcıya bırakıldı.
 - İnceleme iletişimi e-postası olarak destek adresi kullanılır; telefon depoya yazılmaz.
 - İncelemeye gönderme: ilk talimattaki yasağı kullanıcı 22 Aralık'ta kaldırdı. Tarayıcı oturumu düştüğü için `tosbi_full` taslağa API ile eklendi ve gönderim API ile yapıldı. AB satıcı beyanı hukuki olduğu için kullanıcıya bırakıldı; aynı gün kendisi verdi.
+
+## 1.0.1 hazırlığı
+Bunlar 1.0.0 gönderildikten sonra yapıldı; incelemedeki 1.0.0 (1) içinde yoktur.
+- Yarıda kalan seviye kayda yazılır: uygulama kapansa da çocuk aynı sayılarla kaldığı siparişten sürer, hataları ve altını korunur. "Devam et" önce o seviyeye götürür.
+- Çocuk duraklatma menüsünden kendi çıkarsa ya da sınavı kaybederse seviye eskisi gibi baştan başlar.
+- Çizilemeyen bir ekrandan haritaya dönülünce yarım seviye bırakılır; yoksa "Devam et" aynı bozuk ekrana geri götürebilirdi.
+- Bütün bölgeler bitince "Devam et" en az yıldızlı seviyeyi, hepsi eşitse en az oynananı açar.
+- Dükkânım'a ikinci sayfa ve altı süs eklendi: Kaktüs 40, Top 50, Uçurtma 90, Oyuncak ayı 120, Akvaryum 130, Bayraklar 170. Tasarımdaki altı süsün fiyatı değişmedi. On ikisinin toplamı 1.010 altın; oyunun tamamı ilk geçişte 1.015 kazandırıyor.
+- Halı kedinin ve saksının altına yayıldı; eski yerinde yarısı panelin altında kalıyordu.
+- Beyaz panel üstündeki ikinci düğmeler ("Dükkândan kaldır", duraklatmadaki "Haritaya dön") açık yeşil oldu.
+- Süs alma düğmesi iki satıra inerse sayı ile para adı birlikte iner; İspanyolca, Fransızca, İtalyanca, Portekizce ve Felemenkçede "80" üstte, "monedas" altta kalıyordu.
+- Dil testi süslere yanlış adla baktığı için o adımı sessizce atlıyordu; şimdi 12 süsün hepsine dokunuyor ve bulamazsa düşüyor.
+- Sürüm numarası değiştirilmedi: 1.0.0 reddedilirse aynı sürümün 2. derlemesi, onaylanırsa 1.0.1 olarak yüklenir.

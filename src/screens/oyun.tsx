@@ -5,7 +5,7 @@ import { DEEP, cheerBg, cheerHex, confetti, counter, customer, examBg, lessonBg,
 import { Tahta, rtlNow } from '../components/tahta';
 import { Tezgah } from '../components/tezgah';
 import { Gorsel, Ifade } from '../components/pieces';
-import { Bg, Btn, Bub, Fit, H1, Hx, Lnk, P, Pill, Raw, Rich, ScaleBox, Shade, Sheet, WH, coinSvg, starSvg } from '../components/ui';
+import { Bg, Btn, Bub, Fit, H1, Hx, Lnk, PALE, P, Pill, Raw, Rich, ScaleBox, Shade, Sheet, WH, coinSvg, starSvg } from '../components/ui';
 import { s } from '../components/css';
 import { check, diagnose, isEmpty } from '../engine/check';
 import { choices, isChoice } from '../engine/choices';
@@ -26,20 +26,20 @@ import { go } from '../state/nav';
 import { addDiag, addSeconds, canPlay, dayKey, examStars, getSave, limitLeft, needsPay, setSave, starsFor, useSave } from '../state/save';
 
 type Phase = 'siparis' | 'hata' | 'ders' | 'dogru' | 'son' | 'azkaldi';
-interface Session { id: string; orders: Order[]; opts: (string | number)[][]; i: number; errors: number; tries: number; streak: number; wrong: Record<number, number>; hint: boolean; phase: Phase; last: { a: Answer; d: Diagnosis } | null; stars: number; won: number; first: boolean }
-/** Süre sınırı araya girince yarım kalan seviye; süre eklenirse kaldığı yerden sürer. */
-let paused: Session | null = null;
-export const forgetSession = () => { paused = null; };
-export const pausedLevel = () => paused?.id ?? null;
+interface Session { id: string; seed: number; orders: Order[]; opts: (string | number)[][]; i: number; errors: number; tries: number; streak: number; wrong: Record<number, number>; hint: boolean; phase: Phase; last: { a: Answer; d: Diagnosis } | null; stars: number; won: number; first: boolean }
+/** Yarıda kalan seviye kayıtta durur: süre dolunca da uygulama kapanınca da kaldığı siparişten sürer. */
+const keepHalf = ({ id, seed, first, i, errors, tries, hint, streak, won, wrong }: Session) => setSave({ half: { id, seed, first, i, errors, tries, hint, streak, won, wrong } });
+/** Seviye bitti, sınav kaybedildi ya da çocuk kendi çıktı. Başka bir seviyenin yarım kaydına dokunulmaz. */
+const dropHalf = (id: string) => { if (getSave().half?.id === id) setSave({ half: null }); };
+export const pausedLevel = () => getSave().half?.id ?? null;
 /** Seviyeye giren her düğme buradan geçer: günlük süre dolduysa oyun yerine uyku ekranı açılır. */
 export const playLevel = (id: string) => go(limitLeft(getSave()) <= 0 ? { n: 'uyku' } : { n: 'oyun', id });
 declare global { interface Window { __tohum?: number; __oyun?: { git: (k: number) => void; yanlislar: () => number; hata: (k: number) => string; ders: (k: number) => number } } }
 const seed = () => window.__tohum ?? (Date.now() ^ Math.floor(Math.random() * 1e9));
 const start = (id: string): Session => {
-  if (paused?.id === id) { const p = paused; paused = null; return p; }
-  paused = null;
-  const r: Rng = makeRng(seed()), first = !getSave().plays[id], orders = first ? level(id).ilk_oyun : generateLevel(id, r);
-  return { id, orders, opts: orders.map((o) => (isChoice(o) ? choices(o, topicLevel(id, o), r) : [])), i: 0, errors: 0, tries: 0, streak: 0, wrong: {}, hint: false, phase: 'siparis', last: null, stars: 0, won: 0, first };
+  const v = getSave(), h = v.half?.id === id ? v.half : null, sd = h ? h.seed : seed(), r: Rng = makeRng(sd), first = h ? h.first : !v.plays[id], orders = first ? level(id).ilk_oyun : generateLevel(id, r);
+  const x: Session = { id, seed: sd, orders, opts: orders.map((o) => (isChoice(o) ? choices(o, topicLevel(id, o), r) : [])), i: 0, errors: 0, tries: 0, streak: 0, wrong: {}, hint: false, phase: 'siparis', last: null, stars: 0, won: 0, first };
+  return h && h.i < orders.length ? { ...x, i: h.i, errors: h.errors, tries: h.tries, hint: h.hint, streak: h.streak, won: h.won, wrong: h.wrong } : x;
 };
 
 function Face({ k, w, edge, bg }: { k: Parameters<typeof bust>[0]; w: number; edge: string; bg: string }) {
@@ -75,7 +75,7 @@ export function Oyun({ id }: { id: string }) {
   const finish = (x: Session) => {
     const stars = exam ? examStars(x.errors) : starsFor(x.errors), d = dayKey();
     setSave((v) => ({ stars: { ...v.stars, [id]: Math.max(v.stars[id] ?? 0, stars) }, plays: { ...v.plays, [id]: (v.plays[id] ?? 0) + 1 }, days: { ...v.days, [d]: { s: v.days[d]?.s ?? 0, n: (v.days[d]?.n ?? 0) + 1 } } }));
-    play('yildiz', 200);
+    dropHalf(id); play('yildiz', 200);
     setSes({ ...x, stars, phase: 'son' });
   };
   const next = () => {
@@ -83,7 +83,7 @@ export function Oyun({ id }: { id: string }) {
     if (x.i + 1 >= x.orders.length) { finish(x); return; }
     const y: Session = { ...x, i: x.i + 1, tries: 0, hint: false, last: null, phase: 'siparis' };
     setAns(null);
-    if (limitLeft(getSave()) <= 0) { paused = y; go({ n: 'uyku' }); return; }
+    if (limitLeft(getSave()) <= 0) { go({ n: 'uyku' }); return; }
     setSes(y);
   };
   const submit = (a: Answer | null) => {
@@ -94,6 +94,8 @@ export function Oyun({ id }: { id: string }) {
       setSave((v) => ({ coins: v.coins + 5 }));
       const y: Session = { ...x, streak: x.tries === 0 ? x.streak + 1 : 0, won: x.won + 5, phase: 'dogru', last: { a, d: { id: 'genel_sayma', p: {} } } };
       ref.current = y; setSes(y);
+      // Kutlama sürerken kapansa da çocuk bitirdiği siparişi yeniden çözmez.
+      if (y.i + 1 < y.orders.length) keepHalf({ ...y, i: y.i + 1, tries: 0, hint: false });
       setTimeout(next, 900);
       return;
     }
@@ -101,6 +103,7 @@ export function Oyun({ id }: { id: string }) {
     addDiag(d.id); play('himm');
     const y: Session = { ...x, errors, tries, streak: 0, wrong: { ...x.wrong, [top]: (x.wrong[top] ?? 0) + 1 }, last: { a, d }, phase: exam && errors >= 3 ? 'azkaldi' : tries % 2 === 0 ? 'ders' : 'hata' };
     ref.current = y; setStep(0); setSes(y);
+    if (y.phase === 'azkaldi') dropHalf(id); else keepHalf(y);
   };
   // Dil testlerinin kapısı: her siparişin her tanısını ve ders adımını tek tek açar; uygulama paketinde yoktur.
   if (import.meta.env.MODE !== 'production') {
@@ -114,7 +117,7 @@ export function Oyun({ id }: { id: string }) {
   }
   const openLesson = () => { setStep(0); patch({ phase: 'ders' }); };
   const back = (hint: boolean) => { setAns(null); patch({ phase: 'siparis', hint: ses.hint || hint }); };
-  const quit = () => go({ n: 'yol', r });
+  const quit = () => { dropHalf(id); go({ n: 'yol', r }); };
 
   const bar = exam ? (
     <div style={s('position: absolute; left: 16px; right: 16px; top: 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px')}>
@@ -174,7 +177,7 @@ export function Oyun({ id }: { id: string }) {
   return (
     <div data-ekran="oyun" data-seviye={id} data-asama={ses.phase} data-sira={ses.i} data-hata={ses.errors} data-siparis={import.meta.env.MODE === 'production' ? undefined : JSON.stringify(o)} style={{ position: 'absolute', inset: 0 }}>
       {body}
-      {menu && <><Shade /><Sheet style={{ gap: 14, paddingTop: 26 }}><H1 fs={34}>{exam ? t('exam.title') : t(`lv.${id}.name`)}</H1><Btn id="surdur" w={320} h={76} fs={27} label={t('ui.continue')} onClick={() => setMenu(false)} /><Btn id="cik" w={320} h={66} fs={22} tone={WH} label={t('ui.backToMap')} onClick={() => { setMenu(false); quit(); }} /></Sheet></>}
+      {menu && <><Shade /><Sheet style={{ gap: 14, paddingTop: 26 }}><H1 fs={34}>{exam ? t('exam.title') : t(`lv.${id}.name`)}</H1><Btn id="surdur" w={320} h={76} fs={27} label={t('ui.continue')} onClick={() => setMenu(false)} /><Btn id="cik" w={320} h={66} fs={22} tone={PALE} label={t('ui.backToMap')} onClick={() => { setMenu(false); quit(); }} /></Sheet></>}
     </div>
   );
 }
@@ -211,7 +214,7 @@ function Son({ ses, r, n, cu }: { ses: Session; r: number; n: number; cu: Parame
       <div style={s('position: absolute; left: 8px; right: 8px; top: 276px; display: flex; justify-content: center; gap: 10px')}><Pill icon={coinSvg()} label={t('ui.coins', { n: ses.won })}>{t('cheer.plus', { n: ses.won })}</Pill>{ses.errors === 0 && <Pill icon={starSvg()} label={t('cheer.noMistake')} style={{ minWidth: 0, flex: '0 1 auto' }}><Fit fs={18}>{t('cheer.noMistake')}</Fit></Pill>}</div>
       <Bg html={`<g transform="translate(30 420) scale(.94)">${person(PEOPLE[save.who], 'h', 'cheer')}</g><g transform="translate(206 412) scale(.97)">${person(PEOPLE[cu], 'h', 'cheer')}</g>`} />
       <div style={s('position: absolute; left: 18px; right: 18px; top: 336px; background: #ffffff; border-radius: 28px; padding: 10px 16px; box-sizing: border-box; display: flex; align-items: center; gap: 12px')}><span style={s('display: block; flex: none; width: 62px; height: 62px; border-radius: 20px; background: #d6f2e4; overflow: hidden')}><Raw html={S('-112 -100 224 212', 62, 60, head('h'))} /></span><div style={{ flex: 1, minWidth: 0 }}><Fit fs={16} style={{ color: '#0a6570', fontWeight: 800 }}>{t('cheer.tip')}</Fit><Fit as="p" fs={19} lines={2} lh={1.2}>{t(`lv.${ses.id}.tip`)}</Fit></div></div>
-      <div style={{ ...s('position: absolute; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px'), background: 'none' }}><Btn id="ileri" w={330} h={80} fs={28} label={t(exam ? 'ui.continue' : 'ui.nextLevel')} onClick={forward} /><Btn id="bir-daha" w={280} h={58} fs={20} tone={WH} label={t('ui.again')} onClick={() => { forgetSession(); playLevel(ses.id); }} style={{ marginTop: 8 }} /></div>
+      <div style={{ ...s('position: absolute; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px'), background: 'none' }}><Btn id="ileri" w={330} h={80} fs={28} label={t(exam ? 'ui.continue' : 'ui.nextLevel')} onClick={forward} /><Btn id="bir-daha" w={280} h={58} fs={20} tone={WH} label={t('ui.again')} onClick={() => playLevel(ses.id)} style={{ marginTop: 8 }} /></div>
     </>
   );
 }
@@ -228,7 +231,7 @@ function AzKaldi({ ses, r, cu }: { ses: Session; r: number; cu: Parameters<typeo
         <P fs={21} lines={4} style={{ fontWeight: 800, width: '100%' }}>{t('exam.almostText')}</P>
         <div style={{ ...s('width: 100%; display: flex; align-items: center; gap: 14px; border-radius: 28px; padding: 12px 16px; box-sizing: border-box; text-align: start'), background: DEEP(r), border: `5px solid ${GOLD}` }}><Raw html={S('-44 -44 88 92', 76, 80, `<path d="${hexP(0, 6, 34)}" fill="${mix(c, INK, 0.3)}" stroke="${mix(c, INK, 0.3)}" stroke-width="12" stroke-linejoin="round"/><path d="${hexP(0, 0, 34)}" fill="${c}" stroke="${c}" stroke-width="12" stroke-linejoin="round"/>`)} /><span aria-hidden="true" style={{ ...s('position: absolute; left: 21px; width: 76px; text-align: center; font-size: 46px; line-height: 1'), fontFamily: 'Lalezar', fontWeight: 400 }}>{seq([top])}</span><div style={{ flex: 1, minWidth: 0 }}><H1 fs={30} lines={2}>{t(`lv.${id}.name`)}</H1><P fs={17} lines={3} lh={1.2}>{t(`lv.${id}.desc`)}</P></div></div>
       </div>
-      <div style={s('position: absolute; left: 14px; right: 14px; bottom: 16px; background: #ffffff; border-radius: 30px; padding: 16px 16px 8px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px')}><Btn id="calis" w={326} h={72} fs={24} label={t('exam.practice')} onClick={() => { forgetSession(); playLevel(id); }} /><Lnk id="yeniden" onClick={() => { forgetSession(); playLevel(ses.id); }}>{t('exam.retry')}</Lnk></div>
+      <div style={s('position: absolute; left: 14px; right: 14px; bottom: 16px; background: #ffffff; border-radius: 30px; padding: 16px 16px 8px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px')}><Btn id="calis" w={326} h={72} fs={24} label={t('exam.practice')} onClick={() => playLevel(id)} /><Lnk id="yeniden" onClick={() => playLevel(ses.id)}>{t('exam.retry')}</Lnk></div>
     </>
   );
 }

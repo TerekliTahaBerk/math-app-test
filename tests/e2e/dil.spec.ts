@@ -10,7 +10,7 @@ import { tara } from './tasma';
 const DILLER = (process.env.DILLER ?? 'tr,en,es,ar,fr,de,it,pt-BR,nl,pl,id,vi').split(',');
 const BOYLAR = { kucuk: [375, 667], buyuk: [440, 956], ipad: [1032, 1376] } as const;
 const tanilar = [...new Set(Object.keys(JSON.parse(readFileSync('src/i18n/locales/tr.json', 'utf8')) as object).filter((k) => /^diag\..*\.parent$/.test(k)).map((k) => k.split('.')[1]))];
-const kare = process.env.KARE === '1';
+const kare = process.env.KARE === '1', SUSLER = ['kedi', 'saksi', 'balon', 'lamba', 'tabela', 'hali', 'kaktus', 'top', 'ucurtma', 'ayicik', 'akvaryum', 'bayrak'];
 const hazir = { full: false, stars: {}, plays: {}, coins: 0, owned: ['kedi', 'saksi'], placed: ['kedi', 'saksi'], visited: [0, 1, 2, 3, 4, 5, 6], lit: [], days: {}, extra: { d: '', m: 0 }, diags: [], limit: 0, reduce: true, sfx: false, langChosen: true, whoChosen: true, storySeen: true };
 const ac = async (p: Page, l: string) => {
   await p.addInitScript("window.__sahteMagaza={urun:async()=>({fiyat:'1.299,99 US$'}),durum:async()=>({acik:!!window.__tosbi?.get().full})}");
@@ -45,7 +45,7 @@ for (const l of DILLER) {
     for (let r = 0; r < 7; r++) { await bak(`dükkân ${r + 1}`, { full: true }, { n: 'dukkan', r, id: `${r + 1}-1` }); await bak(`kabuk ${r + 1}`, { full: true, lit: Array.from({ length: r + 1 }, (_, i) => i) }, { n: 'kabuk', r }, 60); await bak(`büyük ${r + 1}`, {}, { n: 'buyuk', r, no: 2 }); }
     for (const who of ['deniz', 'kaan', 'ada']) { await bak(`oldu ${who}`, { who, full: true }, { n: 'oldu' }); await bak(`veli ${who}`, { who }, { n: 'veli' }); await bak(`karakter ${who}`, { who }, { n: 'karakter' }); }
     for (const [ad, sc] of [['geri yükleme ağ', { n: 'geriyukle', fail: true }], ['kapı süre', { n: 'kapi', to: 'sure' }], ['dil', { n: 'dil', from: 'ayarlar' }]] as const) await bak(ad, {}, sc);
-    for (const k of ['balon', 'lamba', 'tabela', 'hali', 'kedi', 'saksi']) for (const coins of [0, 500]) { await goster(p, { coins }, { n: 'dukkanim' }); const b = p.locator(`[data-id="dekor-${k}"]`); if (await b.count()) await b.tap(); hata.push(...(await p.evaluate(tara)).map((x) => `dekor ${k} ${coins}: ${x}`)); }
+    for (const k of SUSLER) for (const [coins, owned] of [[0, ['kedi', 'saksi']], [500, ['kedi', 'saksi']], [500, SUSLER]] as const) { await goster(p, { coins, owned }, { n: 'dukkanim' }); const b = p.locator(`[data-id="sus-${k}"]`); if (!(await b.count())) { await dokunulur(p); await p.locator('[data-id="sus-sayfa"]').tap(); } await dokunulur(p); await b.tap(); await expect(b).toHaveAttribute('aria-pressed', 'true'); hata.push(...(await p.evaluate(tara)).map((x) => `dekor ${k} ${coins}: ${x}`)); }
     const gun = await p.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
     for (const id of tanilar) await bak(`veli ${id}`, { full: true, days: { [gun]: { s: 3180, n: 40 } }, diags: Array.from({ length: 12 }, () => ({ d: gun, id })) }, { n: 'veli' });
     await goster(p, { limit: 45 }, { n: 'ayarlar' }); const sf = p.locator('[data-id="sifirla"]'); if (await sf.count()) { await sf.scrollIntoViewIfNeeded(); await dokunulur(p); await sf.tap(); await p.waitForTimeout(80); hata.push(...(await p.evaluate(tara)).map((x) => `sıfırla: ${x}`)); }

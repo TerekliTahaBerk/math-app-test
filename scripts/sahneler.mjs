@@ -18,6 +18,7 @@ const liste = [
   { ad: 'Seviye', tasarim: '1_akis/Seviye', set: { full: true, stars: yildiz({ 1: [3, 2, 3, 1] }), coins: 135 }, show: { n: 'yol', r: 0, card: 5 } },
   { ad: 'Dukkan', tasarim: '1_akis/Dukkan', set: { coins: 135 }, show: { n: 'dukkan', r: 0, id: '1-1' } },
   { ad: 'Dukkanim', tasarim: '1_akis/Dukkanim', set: { coins: 135, visited: [0] }, show: { n: 'dukkanim' } },
+  { ad: 'Dukkanim-2', set: { coins: 135, visited: [0] }, show: { n: 'dukkanim' }, yap: (p) => dok(p, 'sus-sayfa') },
   { ad: 'VeliKapisi', tasarim: '1_akis/VeliKapisi', show: { n: 'kapi', to: 'veli' } },
   { ad: 'Veli', tasarim: '1_akis/Veli', set: { full: true, stars: yol }, show: { n: 'veli' }, yap: async (p) => { await p.evaluate(() => { const d = new Date(), k = (i) => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() - i); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, '0')}-${String(x.getDate()).padStart(2, '0')}`; }; window.__tosbi.set({ days: Object.fromEntries([0, 1, 2, 3, 4].map((i) => [k(i), { s: 640, n: 3 }])), diags: Array.from({ length: 4 }, () => ({ d: k(0), id: 'onlugu_unuttu' })) }); }); } },
   { ad: 'Ayarlar', tasarim: '1_akis/Ayarlar', set: { full: true }, show: { n: 'ayarlar' } },

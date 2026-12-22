@@ -3,7 +3,7 @@
 **Durum:** Tosbi 1.0.0 (1) ve `tosbi_full` ürünü 22 Aralık 2026 09.04'te Apple incelemesine gönderildi, inceleme bekliyor.
 
 ## Bağlantılar
-- TestFlight: **1.0.0, derleme 1** (22 Aralık 2026'da işlendi, 21 Mart 2027'ye kadar geçerli). "Ic test" grubunda yayında; telefonunda TestFlight davetini kabul etmen yeterli.
+- TestFlight: **1.0.0, derleme 1** (22 Aralık 2026'da işlendi, 21 Mart 2027'ye kadar geçerli). "Ic test" grubunda yayında; telefonuna kuruldu.
 - App Store Connect: https://appstoreconnect.apple.com/apps/6850413981/distribution/ios/version/inflight
 - Site: https://tosbi.digiones.com (gizlilik: `/tr/privacy/`, destek: `/tr/support/`)
 
@@ -29,6 +29,18 @@ Açılış süresi simülatörde 1,5-2,0 saniye. Uygulama sürecinin ağ bağlan
 
 StoreKit testlerinden ikisi (hata, geri yükleme) Mac çok yüklüyken takıldı: simülatörün mağaza hizmeti isteği ödemeye geçirmedi. Simülatör yeniden açılınca altısı da geçti.
 
+## Sonraki sürüm için hazır olanlar (1.0.1)
+Aşağıdakiler kodda düzeltildi ama **incelemedeki 1.0.0 (1) içinde yok**; yeni yükleme gerekir.
+- Uygulama seviye ortasında kapanınca çocuk kaldığı siparişten sürüyor.
+- Bütün bölgeler bitince "Devam et" yıldızı eksik seviyeye götürüyor.
+- Dükkânım'daki halı bütünüyle görünüyor.
+- "Dükkândan kaldır" ve duraklatmadaki "Haritaya dön" düğmeleri beyaz panelde seçiliyor.
+- Artan altın için ikinci sayfada altı yeni süs var (12 dilde).
+- Süs alma düğmesinde sayı ile para adı artık ayrı satırlara düşmüyor.
+- Simülatörde (iOS 26.5) denendi: eski kayıt yeni sürümde açıldı, seviye ortasında zorla kapatılan uygulama aynı siparişten sürdü.
+
+Testler bu kodla: 258 dokunma, 287 birim, 0 hata. Simülatördeki gerçek StoreKit testleri yeniden koşulmadı; ödeme kodu değişmedi. Yüklemeden önce bir kez daha koşulmalı.
+
 ## Bağımsız denetim
 Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane daha çıktı. Sekizi de düzeltildi:
 - Çocuğun hızlı ikinci dokunuşu açıklamayı atlatıyor ya da alttaki seçeneği cevap sayıyordu.
@@ -52,7 +64,7 @@ Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane 
 `mathkids-build` anahtar zincirinin parolası bilinmediği için, senin izninle `~/.appstoreconnect/signing/dist.key` ile geçici bir zincir kuruldu ve yükleme bitince kaldırıldı. Yeni sertifika açılmadı. Sonraki yüklemede de aynı yol gerekir. Nisan 2027'den sonraki yüklemeler Xcode 27 istiyor.
 
 ## Bilinen eksikler
-- Fiziksel iPhone'da denenmedi; titreşim ve sessiz anahtarı yalnız gerçek cihazda anlaşılır.
+- Fiziksel iPhone'da denenmedi; titreşim ve sessiz anahtarı yalnız gerçek cihazda anlaşılır. iOS 27'de de denenmedi, simülatör testleri iOS 26.5'te yapıldı.
 - Seslendirme yok (kapsam dışıydı). Altyapı ve `ses/satirlar.csv` (799 cümle x 12 dil) hazır.
 - Çeviriler ana dili o dil olan birine okutulmadı. Arapçada özellikle "Kaan" adının yazımı (كاآن) sorulmalı.
 - Site güncellemesi elle: Coolify'da `tosbi-site` > Redeploy. Depo gizliye alınırsa Coolify'a erişim tanımlamak gerekir.

@@ -56,6 +56,8 @@ export function ScaleBox({ w, h, children, gap = 12, style }: { w: number; h: nu
 const press = (f?: () => void, silent?: boolean) => () => { if (!f) return; if (!silent) { play('tik'); buzz.light(); } f(); };
 export interface Tone { c?: string; e?: string; hi?: string; fg?: string }
 export const WH: Tone = { c: '#ffffff', e: '#9fc9c6', hi: '' };
+/** Beyaz panelin üstündeki ikinci düğme: beyaz yüz orada kaybolur. */
+export const PALE: Tone = { c: '#cfeae5', e: '#8dbdb6', hi: '' };
 export const DKB: Tone = { c: '#0b4a57', e: '#062f38', hi: '#2a7684', fg: '#ffffff' };
 /** Uzatılmış altıgen düğme. */
 export function Btn({ w, h, label, onClick, tone = {}, fs = 26, sub, style, disabled, aria, id, pad, lines = 2, glow, silent }: { w: number; h: number; label: ReactNode; onClick?: () => void; tone?: Tone; fs?: number; sub?: ReactNode; style?: CSSProperties; disabled?: boolean; aria?: string; id?: string; pad?: number; lines?: number; glow?: boolean; silent?: boolean }) {

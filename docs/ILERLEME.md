@@ -12,6 +12,7 @@
 | 7 TestFlight | bitti | 1.0.0 (1) yüklendi, VALID, iç test grubunda yayında ve sürüme bağlı |
 | 8 Mağaza sayfası | gönderildi | 1.0.0 (1) ve `tosbi_full` WAITING_FOR_REVIEW; AB beyanı verildi, 174 ülke hazır |
 | 9 Bağımsız denetim | bitti | Denetçinin bulduğu 7 kusur ve son kontrolde çıkan 1 kusur düzeltildi, her biri için test yazıldı; bütün testler son kodla yeniden koşuldu (246 dokunma testi, 268 birim testi) |
+| 10 Sonraki sürüm (1.0.1) | kodda hazır, yüklenmedi | Gönderimden sonra bulunan 6 kusur düzeltildi, her biri için önce düşen test yazıldı; 258 dokunma testi, 287 birim testi; simülatörde zorla kapatıp açma denendi |
 
 ## Test komutları
 - `npm run tip`, `npm run lint`
@@ -19,6 +20,7 @@
 - `npm run test:e2e`: gerçek dokunuşlarla 49 seviye, akış, kilitler, ödeme, süre sınırı, uçak modu
 - `npx playwright test tests/e2e/dil.spec.ts`: 12 dilde taşma (`DILLER=tr,de` ile daralt, `KARE=1` ile görüntü al)
 - `npx playwright test tests/e2e/denetim.spec.ts`: çift dokunuş, süre sınırı, dil kapısı, bozuk kayıt, kurtarma ekranı
+- `npx playwright test tests/e2e/kusur.spec.ts tests/e2e/dugme.spec.ts`: yarıda kalan seviye, süslerin görünürlüğü, ikinci sayfa, düğme renkleri ve fiyat satırı
 - `npx playwright test tests/e2e/pencere.spec.ts tests/e2e/erisim.spec.ts`: iPad pencereleri ve VoiceOver adları
 - `node scripts/ses-satirlari.mjs`: seslendirilecek cümleleri uygulamanın kodundan üretir
 - `python3 scripts/ios-acilis.py <Tosbi.app> <ad=simülatör>`: açılış süresi ve ağ bağlantısı
