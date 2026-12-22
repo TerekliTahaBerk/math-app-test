@@ -65,7 +65,7 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Oyun sesi sessiz anahtarına uyar ve çalan müziği kesmez.
 
 ## TestFlight ve mağaza sayfası
-- İmza, macOS'un onay penceresinde durdu. `~/.appstoreconnect` içindeki parola ve anahtar dosyalarıyla bu pencere atlatılmadı; izin yalnız API anahtarı içindi.
+- İmza önce macOS'un parola penceresinde durdu. Kullanıcı 22 Aralık'ta açıkça izin verince `dist.key` ile geçici bir anahtar zinciri kuruldu, yükleme bitince kaldırıldı.
 - Yalnız Tosbi için "Tosbi App Store" imza profili ve "Ic test" iç test grubu açıldı; gruba yalnız hesap sahibi eklendi.
 - Fransızca mağaza adında dar boşluk yerine normal boşluk var: Apple ötekini kabul etmiyor.
 - Yaş yanıtlarının hepsi "yok": şiddet, reklam, sohbet, kullanıcı içeriği, serbest web erişimi bulunmuyor. Veli kapısı "ebeveyn denetimi" sayılmadı.
