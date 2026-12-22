@@ -1,6 +1,6 @@
 # Tosbi raporu (22 Aralık 2026)
 
-**Durum:** Tosbi 1.0.0 (1) ve `tosbi_full` ürünü 22 Aralık 2026 09.04'te Apple incelemesine gönderildi, inceleme bekliyor.
+**Durum:** Tosbi 1.0.0 (1) ve `tosbi_full` ürünü 22 Aralık 2026 09.04'te Apple incelemesine gönderildi. Apple 10.05'te sürümü "Rejected" yapıp çocuk kategorisi için otomatik dört soru sordu (analitik, reklam, veri paylaşımı, veri toplama); hata bildirmedi. Yanıt 10.46'da gönderildi. Sayfada durum hâlâ "Unresolved Issues"; Apple'ın dönüşü bekleniyor.
 
 ## Bağlantılar
 - TestFlight: **1.0.0, derleme 1** (22 Aralık 2026'da işlendi, 21 Mart 2027'ye kadar geçerli). "Ic test" grubunda yayında; telefonuna kuruldu.

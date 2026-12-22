@@ -85,3 +85,5 @@ Bunlar 1.0.0 gönderildikten sonra yapıldı; incelemedeki 1.0.0 (1) içinde yok
 - Süs alma düğmesi iki satıra inerse sayı ile para adı birlikte iner; İspanyolca, Fransızca, İtalyanca, Portekizce ve Felemenkçede "80" üstte, "monedas" altta kalıyordu.
 - Dil testi süslere yanlış adla baktığı için o adımı sessizce atlıyordu; şimdi 12 süsün hepsine dokunuyor ve bulamazsa düşüyor.
 - Sürüm numarası değiştirilmedi: 1.0.0 reddedilirse aynı sürümün 2. derlemesi, onaylanırsa 1.0.1 olarak yüklenir.
+- Apple'ın 22 Aralık'taki reddi yalnız bilgi istiyordu. Kullanıcı yeni derleme yerine yanıt göndermeyi seçti; düzeltmeler 1.0.1'e kaldı.
+- Yanıtlar yüklenen arşivden doğrulandı: yalnız Apple kitaplıkları ve açık kaynak Capacitor var. İnceleme notundaki "no third-party SDK" cümlesi sonraki gönderimde Capacitor'ı da anacak biçimde düzeltilmeli.

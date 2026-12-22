@@ -10,7 +10,7 @@
 | 5 Cila | bitti | VoiceOver adları 12 dilde (12 test), iPad yatay/bölünmüş 9 pencere x 3 dil (27 test), açılış 1,5-2,0 sn (Debug, simülatör), uygulama sürecinin ağ bağlantısı yok, `ses/satirlar.csv` 799 cümle x 12 dil |
 | 6 Site | bitti | https://tosbi.digiones.com : 48 sayfa 200, HTTPS dışarıdan doğrulandı |
 | 7 TestFlight | bitti | 1.0.0 (1) yüklendi, VALID, iç test grubunda yayında ve sürüme bağlı |
-| 8 Mağaza sayfası | gönderildi | 1.0.0 (1) ve `tosbi_full` WAITING_FOR_REVIEW; AB beyanı verildi, 174 ülke hazır |
+| 8 Mağaza sayfası | gönderildi | 1.0.0 (1) için Apple dört gizlilik sorusu sordu (REJECTED, 22 Aralık 10.05), yanıt 10.46'da gitti, dönüş bekleniyor; `tosbi_full` ürününe itiraz yok; AB beyanı verildi, 174 ülke hazır |
 | 9 Bağımsız denetim | bitti | Denetçinin bulduğu 7 kusur ve son kontrolde çıkan 1 kusur düzeltildi, her biri için test yazıldı; bütün testler son kodla yeniden koşuldu (246 dokunma testi, 268 birim testi) |
 | 10 Sonraki sürüm (1.0.1) | kodda hazır, yüklenmedi | Gönderimden sonra bulunan 6 kusur düzeltildi, her biri için önce düşen test yazıldı; 258 dokunma testi, 287 birim testi; simülatörde zorla kapatıp açma denendi |
 
