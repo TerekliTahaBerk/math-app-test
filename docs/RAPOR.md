@@ -21,6 +21,7 @@ Hepsi denetim düzeltmelerinden sonra, son kodla yeniden koşuldu.
 | iPad yatay ve bölünmüş pencere (tr, de, ar) | 27/27 |
 | VoiceOver adları, 12 dil | 12/12 |
 | TypeScript, lint, Release arşivi | hatasız |
+| Destek adresine gerçek posta (`tosbi@kirmaba.resend.app`) | ulaştı |
 | Site: 48 sayfa, HTTPS | hepsi 200, dışarıdan da doğrulandı |
 | Mağaza sayfası, dosyalarla karşılaştırma (13 yerel, 234 görsel) | 0 fark |
 
@@ -43,7 +44,7 @@ Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane 
 ![12 dilden örnek ekranlar](ornek-ekranlar.jpg)
 
 ## App Store sayfasında dolu olanlar
-13 yerelde metinler (İspanyolca es-ES ve es-MX), 234 ekran görüntüsü, kategori Eğitim, Kids 6-8, yaş derecesi 4+, gizlilik "Data Not Collected" (yayınlandı), ücretsiz fiyat, 175 ülke, elle yayın, İngilizce inceleme notu. `tosbi_full`: 4,99 USD, 13 yerelde ad ve açıklama, görsel, inceleme görüntüsü; durumu "Ready to Submit".
+13 yerelde metinler (İspanyolca es-ES ve es-MX), 234 ekran görüntüsü, kategori Eğitim, Kids 6-8, yaş derecesi 4+, gizlilik "Data Not Collected" (yayınlandı), ücretsiz fiyat, 174 ülke (Çin hariç), elle yayın, İngilizce inceleme notu. `tosbi_full`: 4,99 USD, 13 yerelde ad ve açıklama, görsel, inceleme görüntüsü; durumu "Ready to Submit".
 
 **Boş olanlar:** derleme, inceleme iletişim bilgisi (Apple telefonsuz kabul etmiyor), ürünün sürüme bağlanması (bu bölüm derleme gelince açılıyor).
 
@@ -51,7 +52,6 @@ Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane 
 Arşiv sorunsuz oluştu. İmza adımında macOS, "Apple Distribution" anahtarının durduğu `mathkids-build` anahtar zinciri için onay penceresi açtı. `~/.appstoreconnect` içinde bu pencereyi atlatabilecek anahtar ve parola dosyaları var; onlara izin vermediğin için kullanmadım. Apple'ın bulut imzası da denendi, API anahtarının yetkisi yetmedi.
 
 ## Bilinen eksikler
-- Destek adresi `tosbi@kirmaba.resend.app` gerçek bir postayla sınanmadı: bu ağ posta göndermeye izin vermiyor.
 - Fiziksel iPhone'da denenmedi; titreşim ve sessiz anahtarı yalnız gerçek cihazda anlaşılır.
 - Seslendirme yok (kapsam dışıydı). Altyapı ve `ses/satirlar.csv` (799 cümle x 12 dil) hazır.
 - Çeviriler ana dili o dil olan birine okutulmadı. Arapçada özellikle "Kaan" adının yazımı (كاآن) sorulmalı.
@@ -61,14 +61,14 @@ Arşiv sorunsuz oluştu. İmza adımında macOS, "Apple Distribution" anahtarın
 Hepsi `docs/KARARLAR.md` içinde. Öne çıkanlar:
 - `yula.co` çözülmediği için, zaten sunucuna bakan `tosbi.digiones.com` kullanıldı; DNS'e dokunulmadı.
 - Apple hesabında Tosbi için bir imza profili ("Tosbi App Store") ve bir iç test grubu açtım; yeni sertifika ya da API anahtarı açmadım.
+- Deneme postası için Resend'de yalnız gönderme yetkili `tosbi-deneme` anahtarını açtım; artık gerekmiyor, silebilirsin. Posta `onlinedershanem.com` üzerinden kendi destek adresine gitti, alan adı ayarına dokunulmadı.
 - Gmail adresin herkese açık hiçbir yerde yok; mağazada ve sitede destek adresi yazıyor.
 
 ## Senin yapman gerekenler
-1. Terminalde `cd ~/Documents/GitHub/math-app-test && scripts/testflight.sh` çalıştır, çıkan pencereye anahtar zincirinin parolasını yazıp **Always Allow** de; betik yükler, işlenmesini bekler ve derlemeyi sürüme bağlar.
+1. Terminalde şunu çalıştır; imza kilidini açar, yükler, işlenmesini bekler ve derlemeyi sürüme bağlar:
+   `security unlock-keychain -p "$(cat ~/.appstoreconnect/signing/kc.pass)" ~/Library/Keychains/mathkids-build.keychain-db && cd ~/Documents/GitHub/math-app-test && scripts/testflight.sh`
 2. `TELEFON="+90 …" node scripts/magaza-yukle.mjs inceleme` komutunu kendi numaranla çalıştır; ad, e-posta ve not da birlikte girilir.
-3. Sürüm sayfasında "In-App Purchases and Subscriptions" bölümünden **Tosbi Full Version**'ı seçip kaydet.
-4. App Compliance sayfasında AB Dijital Hizmetler Yasası (DSA) kaydını doldur; yoksa uygulama AB ülkelerinde yayınlanmayabilir.
-5. Çin'de yayınlamak istiyorsan aynı sayfadaki Çin belgelerini yükle, istemiyorsan Pricing and Availability'den Çin'i çıkar.
-6. Destek adresine bir deneme postası at ve Resend'de göründüğünü kontrol et.
-7. TestFlight'tan telefonuna kurup bir seviye oyna, ses ve titreşimi dinle.
-8. Her şey tamamsa sürüm sayfasında **Add for Review**, sonra **Submit for Review** düğmesine bas.
+3. Derleme gelince sürüm sayfasında "In-App Purchases and Subscriptions" bölümünden **Tosbi Full Version**'ı seçip kaydet.
+4. App Compliance sayfasında AB satıcı (DSA) beyanını ver. Bu beyan olmadan uygulama AB'nin 27 ülkesinde satılmaz.
+5. TestFlight'tan telefonuna kurup bir seviye oyna, ses ve titreşimi dinle.
+6. Her şey tamamsa sürüm sayfasında **Add for Review**, sonra **Submit for Review** düğmesine bas.

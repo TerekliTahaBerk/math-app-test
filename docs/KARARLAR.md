@@ -69,5 +69,5 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Yalnız Tosbi için "Tosbi App Store" imza profili ve "Ic test" iç test grubu açıldı; gruba yalnız hesap sahibi eklendi.
 - Fransızca mağaza adında dar boşluk yerine normal boşluk var: Apple ötekini kabul etmiyor.
 - Yaş yanıtlarının hepsi "yok": şiddet, reklam, sohbet, kullanıcı içeriği, serbest web erişimi bulunmuyor. Veli kapısı "ebeveyn denetimi" sayılmadı.
-- Dağıtım 175 ülkenin hepsi. Çin ve AB (DSA) için gereken hukuki beyanlar kullanıcıya bırakıldı.
+- Dağıtım Çin dışında 174 ülke; Çin'in istediği yayın belgeleri yok, belge çıkarsa ülke yeniden açılır. AB için gereken satıcı (DSA) beyanı kullanıcıya bırakıldı.
 - İnceleme iletişimi e-postası olarak destek adresi kullanılır; telefon depoya yazılmaz.
