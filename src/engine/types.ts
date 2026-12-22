@@ -48,7 +48,7 @@ export const DIAG_IDS = [
   'alttaki_kadar_verdi', 'kalani_verdi', 'dilimde_sasti', 'yeneni_soyledi', 'buyuk_sayi_sandi', 'dilim_sayisi_ayni',
   'kollar_karisti', 'bucukta_kisa_kol', 'sayiyi_dakika_sandi', 'bir_saat_ileri', 'saat_artmadi', 'sureyi_eklemedi', 'kisa_kol_baska', 'uzun_kol_baska',
   'son_gordugu', 'ikili_sandi', 'bir_artti_sandi', 'fazla_zipladi', 'artiyor_sandi', 'koseyi_iki_kez',
-  'genel_sayma', 'genel_para', 'genel_koli', 'genel_tabak', 'genel_dilim', 'genel_kesir', 'genel_saat', 'genel_oruntu', 'genel_dizi', 'genel_kose',
+  'genel_sayma', 'genel_para', 'genel_koli', 'genel_tabak', 'genel_artan', 'genel_dilim', 'genel_kesir', 'genel_saat', 'genel_saat_sor', 'genel_oruntu', 'genel_dizi', 'genel_kose',
 ] as const;
 export type DiagId = (typeof DIAG_IDS)[number];
 export interface Diagnosis { id: DiagId; p: Record<string, string | number> }

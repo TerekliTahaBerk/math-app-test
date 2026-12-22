@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react';
 import { mountDefs } from './art/art';
 import { markTap } from './components/fly';
+import { Kalkan } from './components/kalkan';
 import { Stage } from './components/stage';
 import { Acilis, Dil, Dukkan, Dukkanim, Harita, Hikaye, Kabuk, Karakter, Yol } from './screens/akis';
 import { Oyun } from './screens/oyun';
 import { Ayarlar, Bekliyor, Buyuk, GeriYukle, Kapi, Oldu, Olmadi, Satinal, Uyku, Veli } from './screens/veli';
+import { guardClicks } from './state/bekle';
 import { calm } from './state/calm';
 import { setPoint, useScreen, useWipe, visitNo } from './state/nav';
 import type { Screen } from './state/nav';
@@ -35,6 +37,7 @@ const view = (x: Screen) => {
     case 'uyku': return <Uyku />;
   }
 };
+const Ekran = ({ sc }: { sc: Screen }) => view(sc);
 /** Dokunuşa bakan gözler ve uzun beklemede el sallama. */
 const look = (x: number, y: number) => document.querySelectorAll<SVGGElement>('.bebek').forEach((e) => { const b = e.getBoundingClientRect(), dx = x - b.left - b.width / 2, dy = y - b.top - b.height / 2, d = Math.hypot(dx, dy) || 1; e.style.transform = `translate(${(dx / d) * 6}px, ${(dy / d) * 6}px)`; });
 const rest = () => document.querySelectorAll<SVGGElement>('.bebek').forEach((e) => { e.style.transform = ''; });
@@ -42,6 +45,7 @@ const rest = () => document.querySelectorAll<SVGGElement>('.bebek').forEach((e) 
 export function App() {
   const sc = useScreen(), wipe = useWipe(), v = useSave(), defs = useRef<SVGDefsElement>(null), box = useRef<HTMLDivElement>(null);
   useEffect(() => { mountDefs(defs.current); return () => mountDefs(null); }, []);
+  useEffect(guardClicks, []);
   useEffect(() => { document.body.classList.toggle('sakin', calm()); }, [v.reduce]);
   useEffect(() => {
     let idle = 0, back = 0;
@@ -56,7 +60,7 @@ export function App() {
   return (
     <div ref={box} style={{ position: 'absolute', inset: 0, overflow: 'hidden' }}>
       <svg width="0" height="0" aria-hidden="true" style={{ position: 'absolute' }}><defs ref={defs} /></svg>
-      <Stage><main key={visitNo()} data-dil={v.lang}>{view(sc)}</main></Stage>
+      <Stage><Kalkan key={visitNo()}><main data-dil={v.lang}><Ekran sc={sc} /></main></Kalkan></Stage>
       {wipe && <div key={`${wipe.key}${wipe.phase}`} className={`gecis ${wipe.phase}`} style={{ left: wipe.x, top: wipe.y }} />}
     </div>
   );

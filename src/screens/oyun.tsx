@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 import { DC, GOLD, INK, P as PEOPLE, S, bust, head, hexP, ic, mix, person, tosbi } from '../art/art';
 import { DEEP, cheerBg, cheerHex, confetti, counter, customer, examBg, lessonBg, lessonBoard, starRow, wall } from '../art/scenes';
@@ -21,6 +21,7 @@ import { cap1, seq, t } from '../i18n';
 import { buzz } from '../platform/haptics';
 import { play } from '../platform/sound';
 import { VOICE_ENABLED, diagKey, say, stopVoice, useSay } from '../platform/voice';
+import { hold } from '../state/bekle';
 import { go } from '../state/nav';
 import { addDiag, addSeconds, canPlay, dayKey, examStars, getSave, limitLeft, needsPay, setSave, starsFor, useSave } from '../state/save';
 
@@ -30,6 +31,8 @@ interface Session { id: string; orders: Order[]; opts: (string | number)[][]; i:
 let paused: Session | null = null;
 export const forgetSession = () => { paused = null; };
 export const pausedLevel = () => paused?.id ?? null;
+/** Seviyeye giren her düğme buradan geçer: günlük süre dolduysa oyun yerine uyku ekranı açılır. */
+export const playLevel = (id: string) => go(limitLeft(getSave()) <= 0 ? { n: 'uyku' } : { n: 'oyun', id });
 declare global { interface Window { __tohum?: number; __oyun?: { git: (k: number) => void; yanlislar: () => number; hata: (k: number) => string; ders: (k: number) => number } } }
 const seed = () => window.__tohum ?? (Date.now() ^ Math.floor(Math.random() * 1e9));
 const start = (id: string): Session => {
@@ -60,6 +63,8 @@ export function Oyun({ id }: { id: string }) {
   const lv = level(id), exam = !!lv.sinav, r = regionOf(id), who = useMemo(() => queue(id), [id]), o = ses.orders[ses.i], cu = who[ses.i % who.length], [mood, pose] = look(id, cu), rtl = rtlNow(), n = levelNo(id);
   const ref = useRef(ses);
   useEffect(() => { ref.current = ses; }, [ses]);
+  // Açıklama, ders ve yeni sipariş çift dokunuşla geçilmesin.
+  useLayoutEffect(hold, [ses.phase, ses.i]);
   // Ön planda geçen süre: veli panelindeki dakika ve günlük sınır bundan sayılır.
   useEffect(() => { const h = setInterval(() => { if (document.visibilityState === 'visible') addSeconds(1); }, 1000); return () => { clearInterval(h); stopVoice(); }; }, []);
   // Tekrar oyununda sayılar değişir; sipariş ve ders sesi yalnız ilk oyunun sabit siparişlerinde çalar.
@@ -206,7 +211,7 @@ function Son({ ses, r, n, cu }: { ses: Session; r: number; n: number; cu: Parame
       <div style={s('position: absolute; left: 8px; right: 8px; top: 276px; display: flex; justify-content: center; gap: 10px')}><Pill icon={coinSvg()} label={t('ui.coins', { n: ses.won })}>{t('cheer.plus', { n: ses.won })}</Pill>{ses.errors === 0 && <Pill icon={starSvg()} label={t('cheer.noMistake')} style={{ minWidth: 0, flex: '0 1 auto' }}><Fit fs={18}>{t('cheer.noMistake')}</Fit></Pill>}</div>
       <Bg html={`<g transform="translate(30 420) scale(.94)">${person(PEOPLE[save.who], 'h', 'cheer')}</g><g transform="translate(206 412) scale(.97)">${person(PEOPLE[cu], 'h', 'cheer')}</g>`} />
       <div style={s('position: absolute; left: 18px; right: 18px; top: 336px; background: #ffffff; border-radius: 28px; padding: 10px 16px; box-sizing: border-box; display: flex; align-items: center; gap: 12px')}><span style={s('display: block; flex: none; width: 62px; height: 62px; border-radius: 20px; background: #d6f2e4; overflow: hidden')}><Raw html={S('-112 -100 224 212', 62, 60, head('h'))} /></span><div style={{ flex: 1, minWidth: 0 }}><Fit fs={16} style={{ color: '#0a6570', fontWeight: 800 }}>{t('cheer.tip')}</Fit><Fit as="p" fs={19} lines={2} lh={1.2}>{t(`lv.${ses.id}.tip`)}</Fit></div></div>
-      <div style={{ ...s('position: absolute; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px'), background: 'none' }}><Btn id="ileri" w={330} h={80} fs={28} label={t(exam ? 'ui.continue' : 'ui.nextLevel')} onClick={forward} /><Btn id="bir-daha" w={280} h={58} fs={20} tone={WH} label={t('ui.again')} onClick={() => { forgetSession(); go({ n: 'oyun', id: ses.id }); }} style={{ marginTop: 8 }} /></div>
+      <div style={{ ...s('position: absolute; left: 0; right: 0; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 4px'), background: 'none' }}><Btn id="ileri" w={330} h={80} fs={28} label={t(exam ? 'ui.continue' : 'ui.nextLevel')} onClick={forward} /><Btn id="bir-daha" w={280} h={58} fs={20} tone={WH} label={t('ui.again')} onClick={() => { forgetSession(); playLevel(ses.id); }} style={{ marginTop: 8 }} /></div>
     </>
   );
 }
@@ -223,7 +228,7 @@ function AzKaldi({ ses, r, cu }: { ses: Session; r: number; cu: Parameters<typeo
         <P fs={21} lines={4} style={{ fontWeight: 800, width: '100%' }}>{t('exam.almostText')}</P>
         <div style={{ ...s('width: 100%; display: flex; align-items: center; gap: 14px; border-radius: 28px; padding: 12px 16px; box-sizing: border-box; text-align: start'), background: DEEP(r), border: `5px solid ${GOLD}` }}><Raw html={S('-44 -44 88 92', 76, 80, `<path d="${hexP(0, 6, 34)}" fill="${mix(c, INK, 0.3)}" stroke="${mix(c, INK, 0.3)}" stroke-width="12" stroke-linejoin="round"/><path d="${hexP(0, 0, 34)}" fill="${c}" stroke="${c}" stroke-width="12" stroke-linejoin="round"/>`)} /><span aria-hidden="true" style={{ ...s('position: absolute; left: 21px; width: 76px; text-align: center; font-size: 46px; line-height: 1'), fontFamily: 'Lalezar', fontWeight: 400 }}>{seq([top])}</span><div style={{ flex: 1, minWidth: 0 }}><H1 fs={30} lines={2}>{t(`lv.${id}.name`)}</H1><P fs={17} lines={3} lh={1.2}>{t(`lv.${id}.desc`)}</P></div></div>
       </div>
-      <div style={s('position: absolute; left: 14px; right: 14px; bottom: 16px; background: #ffffff; border-radius: 30px; padding: 16px 16px 8px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px')}><Btn id="calis" w={326} h={72} fs={24} label={t('exam.practice')} onClick={() => go({ n: 'oyun', id })} /><Lnk id="yeniden" onClick={() => { forgetSession(); go({ n: 'oyun', id: ses.id }); }}>{t('exam.retry')}</Lnk></div>
+      <div style={s('position: absolute; left: 14px; right: 14px; bottom: 16px; background: #ffffff; border-radius: 30px; padding: 16px 16px 8px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px')}><Btn id="calis" w={326} h={72} fs={24} label={t('exam.practice')} onClick={() => { forgetSession(); playLevel(id); }} /><Lnk id="yeniden" onClick={() => { forgetSession(); playLevel(ses.id); }}>{t('exam.retry')}</Lnk></div>
     </>
   );
 }
@@ -232,6 +237,7 @@ export function Ders({ o, r, sesli, step, setStep, onDone }: { o: Order; r: numb
   const l = lesson(o), last = step >= l.steps.length - 1, st = l.steps[Math.min(step, l.steps.length - 1)], rtl = rtlNow();
   const bg = useMemo(() => lessonBg() + lessonBoard(), []);
   useSay(sesli && `ders.${sesli}.${step + 1}`);
+  useLayoutEffect(hold, [step]);
   return (
     <>
       <Bg html={bg} />

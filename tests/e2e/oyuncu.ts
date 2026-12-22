@@ -14,7 +14,9 @@ export const ac = async (p: Page, set: Ayar = {}, show?: Ayar) => {
 };
 export const goster = (p: Page, show: Ayar) => p.evaluate((x) => (window as any).__tosbi.show(x), show);
 export const kayit = (p: Page) => p.evaluate(() => (window as any).__tosbi.get());
-export const dok = async (p: Page, id: string, kez = 1) => { for (let i = 0; i < kez; i++) await p.locator(`[data-id="${id}"]`).first().tap(); };
+/** Ekran değişince uygulama 400 ms dokunuş almaz (çift dokunuş koruması); oyuncu yeni ekranı gördükten sonra dokunur. */
+export const dokunulur = (p: Page) => p.waitForFunction(() => (window as any).__tosbi.holdLeft() === 0, undefined, { polling: 20 });
+export const dok = async (p: Page, id: string, kez = 1) => { const b = p.locator(`[data-id="${id}"]`).first(); for (let i = 0; i < kez; i++) { await b.waitFor(); await dokunulur(p); await b.tap(); } };
 
 const u = (m: number) => (m === 0 ? 1 : 0.5);
 /** Saati düğmelerle kurar. bas: başlangıçtaki kısa ve uzun kol. */

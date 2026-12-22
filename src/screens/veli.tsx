@@ -17,7 +17,7 @@ import { buzz } from '../platform/haptics';
 import { buy, getPrice, openLink, restore } from '../platform/shop';
 import { play } from '../platform/sound';
 import { VOICE_ENABLED, useSay } from '../platform/voice';
-import { go } from '../state/nav';
+import { go, stay } from '../state/nav';
 import type { Screen } from '../state/nav';
 import { LIMITS, dayKey, playedToday, regionPassed, resetProgress, setSave, useSave, week } from '../state/save';
 import { pausedLevel } from './oyun';
@@ -66,7 +66,7 @@ export function Kapi({ to }: { to: 'veli' | 'satinal' | 'sure' }) {
   );
 }
 // ---------- veli paneli ----------
-const ACT: [RegExp, string][] = [[/^(onlugu|bastan|bir_|toplami|birini|sayilar|baska_)/, 'topla'], [/^(iki_kez|genel_sayma)/, 'say'], [/^(fiyati|besligi|on_|ikinci|onlukta|genel_para)/, 'para'], [/^(carpma|sirayla|son_sirayi|yarisini|genel_koli)/, 'koli'], [/^(esit|disarida|bolme|yarida|tabak|genel_tabak)/, 'tabak'], [/^(alttaki|kalani|dilim|yeneni|buyuk|genel_dilim|genel_kesir)/, 'kesir'], [/^(kollar|bucukta|sayiyi|bir_saat|saat_|sureyi|kisa_|uzun_|genel_saat)/, 'saat'], [/^(son_gordugu|ikili|bir_artti|fazla|artiyor|genel_oruntu|genel_dizi)/, 'oruntu'], [/^(koseyi|genel_kose)/, 'kose']];
+const ACT: [RegExp, string][] = [[/^(onlugu|bastan|bir_|toplami|birini|sayilar|baska_)/, 'topla'], [/^(iki_kez|genel_sayma)/, 'say'], [/^(fiyati|besligi|on_|ikinci|onlukta|genel_para)/, 'para'], [/^(carpma|sirayla|son_sirayi|yarisini|genel_koli)/, 'koli'], [/^(esit|disarida|bolme|yarida|tabak|genel_tabak|genel_artan)/, 'tabak'], [/^(alttaki|kalani|dilim|yeneni|buyuk|genel_dilim|genel_kesir)/, 'kesir'], [/^(kollar|bucukta|sayiyi|bir_saat|saat_|sureyi|kisa_|uzun_|genel_saat)/, 'saat'], [/^(son_gordugu|ikili|bir_artti|fazla|artiyor|genel_oruntu|genel_dizi)/, 'oruntu'], [/^(koseyi|genel_kose)/, 'kose']];
 const ACT_BY: Partial<Record<DiagId, string>> = { bir_saat_ileri: 'saat', bir_artti_sandi: 'oruntu', on_fazla: 'para', on_lirayi_unuttu: 'para' };
 export const actOf = (id: DiagId) => ACT_BY[id] ?? ACT.find(([re]) => re.test(id))![1];
 const REGION_OF_ACT: Record<string, number> = { say: 0, topla: 0, para: 1, koli: 2, tabak: 3, kesir: 4, saat: 5, oruntu: 6, kose: 6 };
@@ -96,7 +96,7 @@ const Row = ({ id, icon, label, value, onClick, danger }: { id: string; icon?: s
 const Toggle = ({ id, label, on, set }: { id: string; label: string; on: boolean; set: (v: boolean) => void }) => <button type="button" role="switch" className="dugme nesne" data-id={id} aria-checked={on} onClick={() => { set(!on); play('tik'); buzz.light(); }} style={s('display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; padding: 0; font-size: 19px; text-align: start')}><Fit fs={19} lines={2} lh={1.15} style={{ flex: 1, fontWeight: 700 }}>{label}</Fit><span style={{ display: 'flex', flex: 'none', width: 62, height: 36, borderRadius: 18, padding: 4, boxSizing: 'border-box', justifyContent: on ? 'flex-end' : 'flex-start', background: on ? '#1d7a4a' : '#7d9ba0' }}><span style={{ width: 28, height: 28, borderRadius: 14, background: '#ffffff' }} /></span></button>;
 export function Ayarlar() {
   const v = useSave(), [ask, setAsk] = useState(false), [busy, setBusy] = useState(false), digits = async (a: boolean) => { await loadLang(v.lang, a); setSave({ arabDigits: a }); };
-  const doRestore = async () => { if (busy) return; setBusy(true); const r = await restore(); setBusy(false); if (r === 'iptal') return; road = null; go(r ? { n: 'oldu' } : { n: 'geriyukle', fail: r === null }); };
+  const doRestore = async () => { if (busy) return; const here = stay(); setBusy(true); const r = await restore(); setBusy(false); if (r === 'iptal' || !here()) return; road = null; go(r ? { n: 'oldu' } : { n: 'geriyukle', fail: r === null }); };
   const seg = (on: boolean) => ({ height: 52, borderRadius: 16, background: on ? GOLD : '#e6f5f2', fontFamily: LZ, fontWeight: 400, fontSize: 28 });
   return (
     <div data-ekran="ayarlar" className="veli"><Paper />
@@ -123,8 +123,8 @@ export function Satinal() {
   const load = () => { setPrice(undefined); void getPrice().then(setPrice); };
   useEffect(() => { void getPrice().then(setPrice); }, []);
   useEffect(() => { if (v.full && !busy) go({ n: 'oldu' }, { quiet: true }); }, [v.full, busy]);
-  const pay = async () => { if (busy) return; setBusy('al'); const r = await buy(); if (r === 'tamam') go({ n: 'oldu' }); else { setBusy(''); if (r === 'bekliyor') go({ n: 'bekliyor' }); else if (r === 'olmadi') go({ n: 'olmadi' }); } };
-  const again = async () => { if (busy) return; setBusy('yukle'); const r = await restore(); if (r === 'iptal') setBusy(''); else if (r) go({ n: 'oldu' }); else { setBusy(''); go({ n: 'geriyukle', fail: r === null }); } };
+  const pay = async () => { if (busy) return; const here = stay(); setBusy('al'); const r = await buy(); if (!here()) return; if (r === 'tamam') go({ n: 'oldu' }); else { setBusy(''); if (r === 'bekliyor') go({ n: 'bekliyor' }); else if (r === 'olmadi') go({ n: 'olmadi' }); } };
+  const again = async () => { if (busy) return; const here = stay(); setBusy('yukle'); const r = await restore(); if (!here()) return; if (r === 'iptal') setBusy(''); else if (r) go({ n: 'oldu' }); else { setBusy(''); go({ n: 'geriyukle', fail: r === null }); } };
   const lg = (f: string, e: string, x: string) => <div style={s('display: flex; align-items: center; gap: 8px; text-align: start')}><Raw html={S('-14 -14 28 28', 26, 26, `<path d="${hexP(0, 0, 9)}" fill="${f}" stroke="${e}" stroke-width="4" stroke-linejoin="round"/>`)} /><Fit fs={18} lines={3} lh={1.2} style={{ fontWeight: 800, flex: 1 }}>{x}</Fit></div>;
   return (
     <div data-ekran="satinal" data-fiyat={price ?? ''} className="veli"><Bg html={art} />
@@ -165,17 +165,17 @@ export function GeriYukle({ fail }: { fail?: boolean }) {
   const v = useSave(), [ilk] = useState(v.full), [busy, setBusy] = useState(false), art = useMemo(() => S('-130 -120 260 250', 270, 260, `<g transform="translate(-14 6) scale(.820)">${head('l')}</g><g transform="translate(74 60)"><circle r="40" fill="#bdeaf2" fill-opacity=".7" stroke="${INK}" stroke-width="11"/><path d="M29 29l30 30" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M-18-12q6-12 18-13" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>`), []);
   // Bu ekran açıkken başka cihazdaki satın alma ya da aile onayı gelirse kendiliğinden açılır.
   useEffect(() => { if (v.full && !ilk && !busy) go({ n: 'oldu' }, { quiet: true }); }, [v.full, ilk, busy]);
-  const search = async () => { if (busy) return; setBusy(true); const r = await restore(); setBusy(false); if (r === 'iptal') return; if (r) go({ n: 'oldu' }); else go({ n: 'geriyukle', fail: r === null }, { quiet: true }); };
+  const search = async () => { if (busy) return; const here = stay(); setBusy(true); const r = await restore(); setBusy(false); if (r === 'iptal' || !here()) return; if (r) go({ n: 'oldu' }); else go({ n: 'geriyukle', fail: r === null }, { quiet: true }); };
   return <State name="geriyukle" art={art} title={t(fail ? 'buy.noStore' : 'buy.noneTitle')} text={t(fail ? 'buy.noStoreText' : 'buy.noneText')} btn={busy ? t('buy.working') : t('buy.search')} onBtn={() => void search()} link={v.full ? t('ui.backToMap') : t('buy.seeFull')} onLink={() => go(v.full ? { n: 'harita' } : { n: 'satinal' })} />;
 }
 export function Oldu() {
-  const v = useSave(), rtl = rtlNow(), art = useMemo(() => dayRays(300) + cluster(195, 300, 0.9) + confetti(26, 500), []);
+  const v = useSave(), { pad } = useStage(), rtl = rtlNow(), art = useMemo(() => dayRays(300) + cluster(195, 300, 0.9) + confetti(26, 500), []);
   useState(() => { play('akor', 200); buzz.strong(); return 0; });
   return (
     <div data-ekran="oldu" className="veli"><Bg html={art} />
       <div style={s('position: absolute; left: 20px; right: 20px; top: 40px; text-align: center; color: #ffffff')}><H1 fs={44} lines={2}>{t('buy.okTitle')}</H1></div>
       <div style={s('position: absolute; left: 24px; right: 24px; top: 520px; background: #ffffff; border-radius: 30px; padding: 16px 20px; box-sizing: border-box; display: flex; align-items: center; gap: 16px')}><Raw html={dots(104, true, rtl)} /><div style={{ flex: 1, minWidth: 0 }}><H1 as="h2" fs={28} lines={2}>{t('buy.okCount')}</H1><P fs={18} lines={5} h={112} style={{ marginTop: 2 }}>{t(`buy.okText.${v.who}`)}</P></div></div>
-      <Btn id="cocuga-ver" w={320} h={82} fs={26} label={t(`buy.okGo.${v.who}`)} onClick={() => go(afterBuy())} style={{ position: 'absolute', left: 35, bottom: 34 }} />
+      <Btn id="cocuga-ver" w={320} h={82} fs={26} label={t(pad ? `buy.okGoPad.${v.who}` : `buy.okGo.${v.who}`)} onClick={() => go(afterBuy())} style={{ position: 'absolute', left: 35, bottom: 34 }} />
     </div>
   );
 }

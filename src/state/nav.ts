@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { play } from '../platform/sound';
+import { hold } from './bekle';
 import { calm } from './calm';
 
 export type Screen =
@@ -16,9 +17,10 @@ export const setPoint = (x: number, y: number) => { point = { x, y }; };
 const emit = () => subs.forEach((f) => f());
 let timer: ReturnType<typeof setTimeout> | undefined;
 export const show = (sc: Screen) => { clearTimeout(timer); cur = sc; visit++; wipe = null; busy = false; emit(); };
-/** Yeni ekrana geç. Dokunulan noktadan büyüyen altıgen ekranı kapatır, yeni ekran altından açılır. Yeni ekran göründüğü an dokunuş yeniden kabul edilir. */
+/** Yeni ekrana geç. Dokunulan noktadan büyüyen altıgen ekranı kapatır, yeni ekran altından açılır. Dokunuş, geçişi başlatan dokunuştan 400 ms sonra yeniden kabul edilir. */
 export const go = (sc: Screen, o: { quiet?: boolean } = {}) => {
   if (busy) return;
+  hold();
   if (calm() || o.quiet) { show(sc); return; }
   clearTimeout(timer);
   busy = true; const p = { ...point, key: ++seq };
@@ -32,3 +34,5 @@ export const useWipe = () => useSyncExternalStore(sub, () => wipe);
 export const currentScreen = () => cur;
 /** Her geçişte artar; aynı ekrana yeniden girilince ekran sıfırdan kurulsun diye anahtar olarak kullanılır. */
 export const visitNo = () => visit;
+/** Bekleyen işten önce çağrılır; dönen işlev, kişi hâlâ aynı ekrandaysa true verir. Mağazadan geç gelen sonuç çocuğun oyununu bölmesin. */
+export const stay = () => { const n = visit; return () => visit === n; };

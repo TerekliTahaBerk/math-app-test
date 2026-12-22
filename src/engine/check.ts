@@ -112,6 +112,8 @@ const params = (o: Order, v: string | number | null): Record<string, string | nu
 
 export const diagnose = (o: Order, a: Answer, lv: number): Diagnosis => {
   const v = valueOf(o, a), mk = (id: DiagId): Diagnosis => ({ id, p: params(o, v) }), c = caught(o, lv);
+  // 0) istenmeyen meyve: toplam başka bir hataya benzese de önce bu söylenir
+  if ((o.tip === 'say_ver' || o.tip === 'topla') && a.k === 'meyve') { const want: Fruit[] = o.tip === 'say_ver' ? [o.nesne] : o.parcalar.map((p) => p.nesne); if ((Object.keys(a.sayi) as Fruit[]).some((f) => (a.sayi[f] ?? 0) > 0 && !want.includes(f))) return mk('baska_meyve'); }
   // 1) seviyenin yakaladığı hata
   if (c) {
     if (c.a.k === 'deger' && v !== null && same(v, c.a.v)) return mk(c.id);
@@ -122,9 +124,7 @@ export const diagnose = (o: Order, a: Answer, lv: number): Diagnosis => {
   switch (o.tip) {
     case 'say_ver': case 'topla': {
       if (a.k === 'meyve') {
-        const want = (f: Fruit) => (o.tip === 'say_ver' ? (f === o.nesne ? o.adet : 0) : sum(o.parcalar.filter((p) => p.nesne === f).map((p) => p.adet)));
-        const fs = ['elma', 'armut', 'muz'] as Fruit[], got = (f: Fruit) => a.sayi[f] ?? 0;
-        if (fs.some((f) => !want(f) && got(f))) return mk('baska_meyve');
+        const got = (f: Fruit) => a.sayi[f] ?? 0;
         if (o.tip === 'topla') { const [x, y] = o.parcalar; if (got(x.nesne) === y.adet && got(y.nesne) === x.adet) return mk('sayilar_karisti'); if (!got(x.nesne) || !got(y.nesne)) return mk('birini_atladi'); }
       }
       if (v === o.cevap + 1) return mk('bir_fazla');
@@ -134,13 +134,14 @@ export const diagnose = (o: Order, a: Answer, lv: number): Diagnosis => {
     case 'ona_tamamla': return mk(v === o.cevap + 1 ? 'bir_fazla' : v === o.cevap - 1 ? 'bir_eksik' : 'genel_sayma');
     case 'topla_sor': { const [x, y, z] = o.parcalar.map((p) => p.adet); if (v !== null && [x + y, y + z, x + z].includes(+v)) return mk('birini_atladi'); return mk(v === o.cevap + 1 ? 'bir_fazla' : v === o.cevap - 1 ? 'bir_eksik' : 'genel_sayma'); }
     case 'para_ustu': case 'para_ustu_sor': {
-      if (lv === 2 && a.k === 'para' && a.p.length === o.cevap && a.p.some((x) => x > 1)) return mk('besligi_bir_saydi');
+      const five = a.k === 'para' && a.p.length === o.cevap && a.p.includes(5);
+      if (lv === 2 && five) return mk('besligi_bir_saydi');
       const total = sum(o.urunler.map((u) => u.fiyat)), n = v === null ? NaN : +v;
       if (o.urunler.length > 1 && o.urunler.some((u) => n === o.verilen - u.fiyat)) return mk('ikinci_urunu_unuttu');
       if (n === total) return mk('fiyati_verdi');
       if (n === o.cevap + 10) return mk(o.verilen === 50 ? 'onlukta_sasti' : 'on_fazla');
       if (n === o.cevap - 10) return mk(o.verilen === 50 ? 'onlukta_sasti' : 'on_lirayi_unuttu');
-      if (a.k === 'para' && a.p.length === o.cevap && a.p.some((x) => x > 1)) return mk('besligi_bir_saydi');
+      if (five) return mk('besligi_bir_saydi');
       return mk('genel_para');
     }
     case 'koli_diz': case 'koli_sor': {
@@ -163,7 +164,7 @@ export const diagnose = (o: Order, a: Answer, lv: number): Diagnosis => {
       return mk('genel_tabak');
     }
     case 'tabakta_kac': return mk(v === o.toplam - o.tabak ? 'bolme_yerine_cikardi' : v === o.tabak ? 'tabak_sayisini_soyledi' : 'genel_tabak');
-    case 'artan': return mk(v === o.tabakta ? 'tabaktakini_soyledi' : 'genel_tabak');
+    case 'artan': return mk(v === o.tabakta ? 'tabaktakini_soyledi' : 'genel_artan');
     case 'dilim_ver': {
       const n = v === null ? NaN : +v;
       if (n === o.payda) return mk('alttaki_kadar_verdi');
@@ -175,7 +176,7 @@ export const diagnose = (o: Order, a: Answer, lv: number): Diagnosis => {
     case 'buyuk_kesir': return mk('buyuk_sayi_sandi');
     case 'denk_ver': case 'denk_sor': return mk('genel_kesir');
     case 'saat_kur': case 'saat_sonra_kur': case 'saat_sonra_sor': {
-      const { h, m } = parse(o.cevap), exam = o.tip === 'saat_sonra_sor';
+      const { h, m } = parse(o.cevap);
       let kisa: number, dk: number;
       if (a.k === 'saat') { kisa = a.kisa; dk = a.dk; } else { const t = parse(String(v)); kisa = (t.h + Math.min(t.m, 59) / 60) % 12; dk = t.m; }
       if (o.tip !== 'saat_kur') {
@@ -187,7 +188,9 @@ export const diagnose = (o: Order, a: Answer, lv: number): Diagnosis => {
       if (m > 0 && a.k === 'saat' && gap(kisa, m / 5) < 0.01 && dk === (h * 5) % 60) return mk('kollar_karisti');
       if (m > 0 && dk === m / 5 && shortOk(kisa, h, dk)) return mk('sayiyi_dakika_sandi');
       if (m === 45 && dk === 45 && gap(kisa, h + 1.75) < 0.5) return mk('bir_saat_ileri');
-      const okS = exam ? gap(kisa, h + m / 60) < 0.5 : shortOk(kisa, h, m), okL = dk === m;
+      // Seçmeli soruda çocuk kolları çevirmez; kol cümlesi yerine süreyi saydır.
+      if (o.tip === 'saat_sonra_sor') return mk('genel_saat_sor');
+      const okS = shortOk(kisa, h, m), okL = dk === m;
       return mk(okL && !okS ? 'kisa_kol_baska' : !okL && okS ? 'uzun_kol_baska' : 'genel_saat');
     }
     case 'oruntu': return mk(v === o.gosterilen[o.gosterilen.length - 1] ? 'son_gordugu' : 'genel_oruntu');

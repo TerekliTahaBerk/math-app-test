@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { existsSync } from 'node:fs';
-import { ac, bekle, cevapla, dok, goster, kayit, oyna, seviyeler, siparis } from './oyuncu';
+import { ac, bekle, cevapla, dok, dokunulur, goster, kayit, oyna, seviyeler, siparis } from './oyuncu';
 
 const ekran = (p: Page, n: string) => expect(p.locator(`[data-ekran="${n}"]`)).toBeVisible();
 const hepsi = Object.fromEntries(seviyeler.map((l) => [l.id, 3]));
@@ -53,7 +53,7 @@ test('kilitler: ücretsiz sürümde 13 seviye oynanır, 36 seviye büyük çağ�
     await goster(page, { n: 'yol', r: Number(l.id[0]) - 1 });
     const b = page.locator(`[data-id="seviye-${l.id}"]`);
     await expect(b).toHaveAttribute('data-kilit', l.ucretsiz ? 'acik' : 'odeme');
-    await b.tap();
+    await dokunulur(page); await b.tap();
     if (l.ucretsiz) { await expect(page.locator('[data-id="gir"]')).toBeVisible(); acik++; } else { await expect(page.locator('[data-id="buyuk-cagir"]')).toBeVisible(); await expect(page.locator('[data-id="gir"]')).toHaveCount(0); kapali++; }
   }
   expect([acik, kapali]).toEqual([13, 36]);

@@ -21,12 +21,13 @@ import { loadLang, missing } from './i18n';
 import { refreshShop, startShop } from './platform/shop';
 import { sleepAudio, wakeAudio } from './platform/sound';
 import { stopVoice } from './platform/voice';
+import { holdLeft } from './state/bekle';
 import { show } from './state/nav';
 import type { Screen } from './state/nav';
 import { flushSave, getSave, loadSave, setSave } from './state/save';
 import type { Save } from './state/save';
 
-declare global { interface Window { __tosbi?: { show: (s: Screen) => void; set: (p: Partial<Save>) => void; get: () => Save; lang: typeof loadLang; missing: Set<string> } } }
+declare global { interface Window { __tosbi?: { show: (s: Screen) => void; set: (p: Partial<Save>) => void; get: () => Save; lang: typeof loadLang; missing: Set<string>; holdLeft: () => number } } }
 const boot = async () => {
   await loadSave();
   const v = getSave();
@@ -37,5 +38,5 @@ const boot = async () => {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { flushSave(); sleepAudio(); stopVoice(); } else { wakeAudio(); void refreshShop(); } });
 };
 // Otomatik testlerin ve ekran görüntülerinin kullandığı kapı; uygulama paketinde yoktur.
-if (import.meta.env.MODE !== 'production') window.__tosbi = { show, set: setSave, get: getSave, lang: loadLang, missing };
+if (import.meta.env.MODE !== 'production') window.__tosbi = { show, set: setSave, get: getSave, lang: loadLang, missing, holdLeft };
 void boot();

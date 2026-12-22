@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 // @ts-expect-error tür bildirimi olmayan betik
 import { sahneler } from '../../scripts/sahneler.mjs';
-import { seviyeler } from './oyuncu';
+import { dokunulur, seviyeler } from './oyuncu';
 import { tara } from './tasma';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -48,7 +48,7 @@ for (const l of DILLER) {
     for (const k of ['balon', 'lamba', 'tabela', 'hali', 'kedi', 'saksi']) for (const coins of [0, 500]) { await goster(p, { coins }, { n: 'dukkanim' }); const b = p.locator(`[data-id="dekor-${k}"]`); if (await b.count()) await b.tap(); hata.push(...(await p.evaluate(tara)).map((x) => `dekor ${k} ${coins}: ${x}`)); }
     const gun = await p.evaluate(() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; });
     for (const id of tanilar) await bak(`veli ${id}`, { full: true, days: { [gun]: { s: 3180, n: 40 } }, diags: Array.from({ length: 12 }, () => ({ d: gun, id })) }, { n: 'veli' });
-    await goster(p, { limit: 45 }, { n: 'ayarlar' }); const sf = p.locator('[data-id="sifirla"]'); if (await sf.count()) { await sf.scrollIntoViewIfNeeded(); await sf.tap(); await p.waitForTimeout(80); hata.push(...(await p.evaluate(tara)).map((x) => `sıfırla: ${x}`)); }
+    await goster(p, { limit: 45 }, { n: 'ayarlar' }); const sf = p.locator('[data-id="sifirla"]'); if (await sf.count()) { await sf.scrollIntoViewIfNeeded(); await dokunulur(p); await sf.tap(); await p.waitForTimeout(80); hata.push(...(await p.evaluate(tara)).map((x) => `sıfırla: ${x}`)); }
     await bitir(p, hata);
   });
   test(`${l}: 203 siparişin balonu, sorusu, açıklaması ve dersi sığar`, async ({ page: p }) => {

@@ -8,13 +8,16 @@
 - Site: https://tosbi.digiones.com (gizlilik: `/tr/privacy/`, destek: `/tr/support/`)
 
 ## Testler
+Hepsi denetim düzeltmelerinden sonra, son kodla yeniden koşuldu.
+
 | Ne | Sonuç |
 |---|---|
 | 49 seviye, gerçek dokunuşla baştan sona; ayrıca her siparişte yanlış cevap | 98/98 |
-| Akış, kilitler (13 ücretsiz, 36 ücretli), süre sınırı, uçak modu, sahte mağaza | 30/30 |
-| Birim: 203 sipariş, doğru ve yanlış cevaplar, üreteçler | 264/264 |
+| Akış, kilitler (13 ücretsiz, 36 ücretli), süre sınırı, uçak modu, sahte mağaza | 36/36 |
+| Denetimde bulunan kusurların testleri (çift dokunuş, bozuk kayıt, süre, dil kapısı) | 13/13 |
+| Birim: 203 sipariş, doğru ve yanlış cevaplar, üreteçler | 268/268 |
 | Simülatörde gerçek StoreKit: satın alma, vazgeçme, bekleyen onay, hata, geri yükleme, iade | 6/6 |
-| 12 dil x küçük iPhone, büyük iPhone, iPad: taşma ve eksik çeviri | 0 hata |
+| 12 dil x küçük iPhone, büyük iPhone, iPad: taşma ve eksik çeviri | 60/60, 0 hata |
 | iPad yatay ve bölünmüş pencere (tr, de, ar) | 27/27 |
 | VoiceOver adları, 12 dil | 12/12 |
 | TypeScript, lint, Release arşivi | hatasız |
@@ -22,6 +25,19 @@
 | Mağaza sayfası, dosyalarla karşılaştırma (13 yerel, 234 görsel) | 0 fark |
 
 Açılış süresi simülatörde 1,5-2,0 saniye. Uygulama sürecinin ağ bağlantısı yok.
+
+StoreKit testlerinden ikisi (hata, geri yükleme) Mac çok yüklüyken takıldı: simülatörün mağaza hizmeti isteği ödemeye geçirmedi. Simülatör yeniden açılınca altısı da geçti.
+
+## Bağımsız denetim
+Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane daha çıktı. Sekizi de düzeltildi:
+- Çocuğun hızlı ikinci dokunuşu açıklamayı atlatıyor ya da alttaki seçeneği cevap sayıyordu.
+- Günlük süre dolunca "bir daha" düğmesi yeni oyun açabiliyordu.
+- Haritadan karakter ekranına, oradan veli kapısı olmadan dil ekranına geçilebiliyordu.
+- Bozuk bir kayıt uygulamayı boş ekranda bırakabiliyordu.
+- Birkaç yanlış cevapta açıklama çocuğun yaptığı hataya uymuyordu.
+- Bazı dillerde ders yazısı ekrandaki sayılara uymuyordu.
+- iPad'de satın alma sonrası düğme "telefon" diyordu.
+- Mağaza yavaşken kapatılan satın almanın geç gelen sonucu çocuğu oyundan çıkarıyordu.
 
 ## 12 dilden örnekler
 ![12 dilden örnek ekranlar](ornek-ekranlar.jpg)
@@ -37,7 +53,7 @@ Arşiv sorunsuz oluştu. İmza adımında macOS, "Apple Distribution" anahtarın
 ## Bilinen eksikler
 - Destek adresi `tosbi@kirmaba.resend.app` gerçek bir postayla sınanmadı: bu ağ posta göndermeye izin vermiyor.
 - Fiziksel iPhone'da denenmedi; titreşim ve sessiz anahtarı yalnız gerçek cihazda anlaşılır.
-- Seslendirme yok (kapsam dışıydı). Altyapı ve `ses/satirlar.csv` (796 cümle x 12 dil) hazır.
+- Seslendirme yok (kapsam dışıydı). Altyapı ve `ses/satirlar.csv` (799 cümle x 12 dil) hazır.
 - Çeviriler ana dili o dil olan birine okutulmadı. Arapçada özellikle "Kaan" adının yazımı (كاآن) sorulmalı.
 - Site güncellemesi elle: Coolify'da `tosbi-site` > Redeploy. Depo gizliye alınırsa Coolify'a erişim tanımlamak gerekir.
 

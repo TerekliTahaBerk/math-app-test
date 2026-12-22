@@ -27,4 +27,4 @@ const yas = await al(`/v1/appInfos/${b.id}/ageRatingDeclaration`), kat = await a
 bak('kategori', kat?.id, 'EDUCATION'); bak('Kids', yas.attributes.kidsAgeBand, 'SIX_TO_EIGHT'); bak('ürün', iap.attributes.state, 'READY_TO_SUBMIT'); bak('aile paylaşımı', iap.attributes.familySharable, false);
 bak('inceleme görüntüsü', ek?.attributes.assetDeliveryState?.state, 'COMPLETE'); bak('ürün görseli', im.length, 1);
 console.log(`yaş derecesi: ${b.attributes.appStoreAgeRating}, sürüm ${s.attributes.versionString} ${s.attributes.appVersionState ?? s.attributes.appStoreState}, ürün ${iap.attributes.state}, görsel ${gorsel}/234`);
-console.log('inceleme iletişimi:', not ? 'dolu' : 'EKSİK (telefon)', '| derleme:', drl ? drl.attributes.version : 'EKSİK', '| fark:', hata);
+console.log('inceleme iletişimi:', not?.attributes?.contactPhone ? 'dolu' : 'EKSİK (telefon)', '| derleme:', drl ? drl.attributes.version : 'EKSİK', '| fark:', hata);

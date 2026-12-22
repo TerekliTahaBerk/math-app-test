@@ -1,6 +1,7 @@
 // App Store görselleri: gerçek uygulamanın ekranı, tasarım/ekranlar/8_magaza düzeninde.
 // node scripts/magaza-gorsel.mjs [dil…]   → cikti/magaza/<dil>/<boy>-<n>.jpg ve site/public/gorsel/<dil>-<n>.webp
 import { chromium } from 'playwright';
+import { dokun } from './sahneler.mjs';
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -10,7 +11,7 @@ const DILLER = ['tr', 'en', 'es', 'es-MX', 'ar', 'fr', 'de', 'it', 'pt-BR', 'nl'
 const BOY = { iphone69: { W: 440, H: 956, d: 3 }, iphone63: { W: 402, H: 874, d: 3 }, ipad13: { W: 1032, H: 1376, d: 2, pad: true } };
 const TH = [{ a: '#ff8a63', b: '#ffd08a' }, { a: lt(DC[0], .38), b: lt(DC[0], .72), t: 0 }, { a: lt(DC[4], .42), b: lt(DC[4], .74), t: 4 }, { a: lt(DC[5], .4), b: lt(DC[5], .74), t: 5 }, { a: '#ffc845', b: '#ffe9a8' }, { a: '#8fdc9a', b: '#d9f5cf' }];
 const st = (n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [`1-${i + 1}`, 3]));
-const dok = async (p, id, n = 1) => { for (let i = 0; i < n; i++) { await p.locator(`[data-id="${id}"]`).first().tap(); await p.waitForTimeout(60); } };
+const dok = async (p, id, n = 1) => { for (let i = 0; i < n; i++) { await dokun(p, p.locator(`[data-id="${id}"]`).first()); await p.waitForTimeout(60); } };
 /** Oyun ekranları yalnız ücretsiz seviyelerden (1-5, 5-1, 6-1). */
 const SAHNE = [
   { set: { stars: st(4), coins: 45, visited: [0] }, show: { n: 'harita' } },

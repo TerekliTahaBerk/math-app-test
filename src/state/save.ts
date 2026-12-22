@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import type { PersonKey } from '../art/art';
+import { DIAG_IDS } from '../engine/types';
 import type { DiagId } from '../engine/types';
 import { LEVELS, REGIONS, level, levelId, levelNo, regionOf } from '../engine/data';
-import { deviceLang } from '../i18n';
+import { LANGUAGES, deviceLang } from '../i18n';
 import type { Lang } from '../i18n';
 import { readKey, writeKey } from '../platform/storage';
 
@@ -21,6 +22,29 @@ export const fresh = (): Save => {
   const lang = deviceLang();
   return { v: 1, lang, langChosen: false, arabDigits: lang === 'ar', who: 'deniz', whoChosen: false, storySeen: false, stars: {}, plays: {}, coins: 0, owned: ['kedi', 'saksi'], placed: ['kedi', 'saksi'], visited: [], lit: [], sfx: true, haptics: true, reduce: false, limit: 0, days: {}, extra: { d: '', m: 0 }, diags: [], full: false };
 };
+const isObj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const num = (x: unknown, d = 0) => (typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : d);
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+/** Kayıttaki her alanı tek tek denetler: bozuk alan başlangıç değerine döner, sağlam olanlar kalır. */
+export const repair = (o: Record<string, unknown>): Save => {
+  const f = fresh(), bool = (k: keyof Save) => (typeof o[k] === 'boolean' ? (o[k] as boolean) : (f[k] as boolean));
+  const list = <T,>(x: unknown, ok: readonly T[]): T[] => (Array.isArray(x) ? ok.filter((k) => x.includes(k)) : []);
+  const counts = (x: unknown, max: number) => (isObj(x) ? Object.fromEntries(LEVELS.map((l) => [l.id, Math.min(max, Math.floor(num(x[l.id])))] as const).filter(([, n]) => n > 0)) : {});
+  const one = <T,>(x: unknown, ok: readonly T[], d: T): T => (ok.includes(x as T) ? (x as T) : d), items = Object.keys(DECOR_PRICE) as Decor[], regions = REGIONS.map((_, i) => i);
+  // Dükkânın arka planı son girilen bölgedir; ziyaret sırası korunur.
+  const visited = Array.isArray(o.visited) ? [...new Set(o.visited as number[])].filter((r) => regions.includes(r)) : [];
+  const owned = [...new Set([...f.owned, ...list(o.owned, items)])], lang = one(o.lang, LANGUAGES.map((l) => l.k), f.lang);
+  return {
+    v: 1, lang, langChosen: bool('langChosen') && lang === o.lang, arabDigits: typeof o.arabDigits === 'boolean' ? o.arabDigits : lang === 'ar',
+    who: one<Hero>(o.who, ['deniz', 'kaan', 'ada'], f.who), whoChosen: bool('whoChosen'), storySeen: bool('storySeen'),
+    stars: counts(o.stars, 3), plays: counts(o.plays, 1e6), coins: Math.floor(num(o.coins)), owned, placed: Array.isArray(o.placed) ? list(o.placed, owned) : f.placed, visited, lit: list(o.lit, regions),
+    sfx: bool('sfx'), haptics: bool('haptics'), reduce: bool('reduce'), limit: one<number>(o.limit, LIMITS, 0),
+    days: isObj(o.days) ? Object.fromEntries(Object.entries(o.days).filter(([k, x]) => DAY.test(k) && isObj(x)).map(([k, x]) => [k, { s: num((x as Record<string, unknown>).s), n: num((x as Record<string, unknown>).n) }])) : {},
+    extra: isObj(o.extra) && typeof o.extra.d === 'string' ? { d: o.extra.d, m: num(o.extra.m) } : f.extra,
+    diags: Array.isArray(o.diags) ? (o.diags as unknown[]).filter((x): x is Save['diags'][number] => isObj(x) && typeof x.d === 'string' && (DIAG_IDS as readonly unknown[]).includes(x.id)).slice(-500) : [],
+    full: o.full === true,
+  };
+};
 let save: Save = fresh();
 const subs = new Set<() => void>();
 let timer: ReturnType<typeof setTimeout> | undefined;
@@ -35,7 +59,7 @@ export const flushSave = () => { if (timer) { clearTimeout(timer); flush(); } };
 export const loadSave = async () => {
   try {
     const raw = await readKey(KEY);
-    if (raw) { const o = JSON.parse(raw) as Partial<Save>; if (o && o.v === 1) save = { ...fresh(), ...o }; }
+    if (raw) { const o: unknown = JSON.parse(raw); if (isObj(o) && o.v === 1) save = repair(o); }
   } catch { save = fresh(); }
   subs.forEach((f) => f());
 };

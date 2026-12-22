@@ -23,13 +23,17 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Aile Paylaşımı kapalı. Satın alma yalnız StoreKit 2 ile, uygulamanın kendi eklentisiyle.
 - Mağazaya ulaşılamazsa son bilinen hak geçerlidir; iade ya da onay gelince hemen güncellenir.
 - Destek, gizlilik ve şartlar bağlantıları yalnız veli kapısının arkasında.
+- İlk seçimden sonra dil yalnız veli kapısının arkasından değişir; haritadan açılan karakter ekranının geri düğmesi haritaya döner.
+- Mağaza yavaşken veli ekranı kapatırsa geç gelen sonuç ekranı değiştirmez; satın alınmışsa hak sessizce açılır.
+- Günlük süre dolunca "bir daha", "çalış" ve "yeniden dene" düğmeleri de uyku ekranını açar.
 - Ek süre, o gün tam 10 dakika kalacak kadar yazılır.
 
 ## Teknik
 - Capacitor 9 + Vite 8 + React 19 + TypeScript 6. Üçüncü taraf analiz, reklam, satın alma ya da çökme paketi yok.
 - Sesleri `scripts/ses-uret.mjs` hesaplayarak üretir. Seslendirme kapalı (`VOICE_ENABLED=false`), düğmeleri görünmez.
 - Ayarlardaki rakam düğmesi tasarımda "٣٢١" (321) görünüyordu; doğrusu "١٢٣" yazıldı.
-- Yeni ekran göründüğü an dokunuş kabul edilir; geçiş süsü dokunuşu yutmaz.
+- Ekran, levha, sipariş ya da ders adımı değişince 400 ms dokunuş alınmaz (`src/state/bekle.ts`). Çocuğun hızlı ikinci dokunuşu açıklamayı atlatıyor ya da alttaki seçeneği cevap sayıyordu.
+- Kayıt açılırken her alan ayrı denetlenir; bozuk alan başlangıç değerine döner, sağlam ilerleme kalır. Bir ekran çizilemezse boş sayfa yerine haritaya dönüş düğmesi çıkar.
 - Dokunma testleri Chromium'da koşar. Playwright'ın bu sürümdeki WebKit paketi bozuk iniyor; WebKit denetimi iOS simülatöründe yapılır.
 - Test derlemesi ayrıdır (`dist-test`); testin kullandığı `window.__tosbi` kapısı yayın derlemesinde yoktur.
 - Yerel mağaza testi iOS 26 simülatöründe uygulamayı "geliştirme için kurulu" saymıyor. Yalnız Debug simülatör derlemesine `get-task-allow` hakkı eklenir (`ios/App/Simulator.entitlements`, `scripts/ios-test-kosucu.py`); yayın derlemesine girmez.
@@ -38,6 +42,9 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 ## Diller
 - Tasarımdaki "Demir al!" geri sayarken söyleniyordu; geri sayımın sonunda gemi durduğu için "Demir at!" yapıldı.
 - Kalan (artan) sorusunda tabak sayısı söylenirse genel açıklama gösterilir; eski açıklama başka bir soruyu soruyordu.
+- Seçmeli kalan ve saat sorularının kendi genel açıklaması var (`genel_artan`, `genel_saat_sor`); çocuğun o soruda yapamayacağı bir iş (dağıt, kolu çevir) söylenmez.
+- Araya istenmeyen meyve karıştıysa, toplam başka bir hataya benzese de önce o söylenir.
+- Dijital saat her dilde 2:15 biçiminde yazılır; ekrandaki dijital saat de böyle görünür.
 - Arapçada Kaan "كاآن" yazıldı. Ana dili Arapça olan biri bir kez bakmalı.
 - "Lira" yalnız Türkçede geçer; diğer dillerde para adı "altın/coin" karşılığıdır.
 - Küçük iPhone'da dil ve saat düğmelerinin arası açıldı; her düğmeye 56 puntoluk dokunma alanı düşer. Uzun yazı altındaki düğmeleri aşağı iter.

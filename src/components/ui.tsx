@@ -5,6 +5,7 @@ import { LZ, btnPath } from '../art/ui';
 import { buzz } from '../platform/haptics';
 import { play } from '../platform/sound';
 import { D } from '../i18n/digits';
+import { hold } from '../state/bekle';
 import { s } from './css';
 
 /** Hazır SVG dizgisini basar. */
@@ -126,6 +127,7 @@ export function Lnk({ children, onClick, color = '#0a6570', style, id }: { child
 }
 /** Alttan açılan beyaz levha; ekran kenarlarına ve dibe kadar uzar. */
 export function Sheet({ children, style, className }: { children: ReactNode; style?: CSSProperties; className?: string }) {
+  useLayoutEffect(() => { hold(); return hold; }, []);
   return <div className={`levha ${className ?? ''}`} style={{ position: 'absolute', left: 'calc(var(--ex) * -1px)', right: 'calc(var(--ex) * -1px)', bottom: 'calc(var(--eb) * -1px)', background: '#ffffff', borderRadius: '38px 38px 0 0', paddingTop: 24, paddingBottom: 'calc(22px + var(--eb) * 1px)', paddingInline: 'calc(24px + var(--ex) * 1px)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center', ...style }}>{children}</div>;
 }
 export const Shade = ({ a = 'b3' }: { a?: string }) => <div className="perde" style={{ position: 'absolute', inset: 'calc(var(--et) * -1px) calc(var(--ex) * -1px) calc(var(--eb) * -1px)', background: `#07303a${a}` }} />;

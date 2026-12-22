@@ -10,13 +10,14 @@ import { s } from '../components/css';
 import { rtlNow } from '../components/tahta';
 import { levelId, level } from '../engine/data';
 import { friend, greeter } from '../game/people';
-import { Ders } from './oyun';
+import { Ders, playLevel } from './oyun';
 import { LANGUAGES, deviceLang, loadLang, t } from '../i18n';
 import { D } from '../i18n/digits';
 import type { Lang } from '../i18n';
 import { play } from '../platform/sound';
 import { buzz } from '../platform/haptics';
 import { useSay } from '../platform/voice';
+import { hold } from '../state/bekle';
 import { go } from '../state/nav';
 import type { Screen } from '../state/nav';
 import { DECOR_PRICE, canPlay, getSave, limitLeft, needsPay, nextIn, nextLevel, reached, regionDone, regionStars, setSave, starsOf, totalStars, useSave } from '../state/save';
@@ -27,7 +28,7 @@ import { levelNo, regionOf } from '../engine/data';
 export function Hikaye() {
   const [i, setI] = useState(0), art = useMemo(() => [story1(), story2(), story3()], []);
   useSay(i === 2 ? 'metin.story.wake' : null);
-  const next = () => { play('ruzgar'); if (i < 2) setI(i + 1); else { setSave({ storySeen: true }); go({ n: 'acilis' }); } };
+  const next = () => { play('ruzgar'); hold(); if (i < 2) setI(i + 1); else { setSave({ storySeen: true }); go({ n: 'acilis' }); } };
   return (
     <button type="button" className="dugme hikaye" data-ekran="hikaye" data-id="hikaye" data-kare={i + 1} aria-label={t('story.next')} onClick={next} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
       <Bg key={i} html={art[i]} className="kare" />
@@ -65,12 +66,13 @@ export function Dil({ from }: { from?: 'ayarlar' }) {
   );
 }
 // ---------- karakter ----------
+/** İlk açılışta geri düğmesi dile, haritadan gelince haritaya döner: dil ilk seçimden sonra yalnız veli kapısının arkasındadır. */
 export function Karakter() {
   const save = useSave(), [who, setWho] = useState<Hero>(save.who), bg = useMemo(() => characterBg(), []);
   const order: Hero[] = who === 'deniz' ? ['kaan', 'deniz', 'ada'] : who === 'kaan' ? ['deniz', 'kaan', 'ada'] : ['kaan', 'ada', 'deniz'];
   return (
     <div data-ekran="karakter"><Bg html={bg} />
-      <div style={s('position: absolute; left: 16px; top: 20px')}><Hx id="geri" size={52} icon="back" flip label={t('ui.back')} onClick={() => go({ n: 'dil' })} /></div>
+      <div style={s('position: absolute; left: 16px; top: 20px')}><Hx id="geri" size={52} icon="back" flip label={t('ui.back')} onClick={() => go({ n: save.whoChosen ? 'harita' : 'dil' })} /></div>
       <div style={s('position: absolute; left: 24px; right: 24px; top: 86px; text-align: center')}><H1 fs={40} lines={2}>{t('char.title')}</H1></div>
       {order.map((k, i) => { const on = k === who, w = on ? 196 : 122; return <button key={k} type="button" className="dugme nesne" data-id={`kim-${k}`} aria-label={t(`who.${k}`)} aria-pressed={on} onClick={() => { play('tik'); buzz.light(); setWho(k); }} style={{ position: 'absolute', left: i === 0 ? 2 : i === 1 ? 98 : 266, bottom: on ? 262 : 276, width: w, zIndex: on ? 1 : 0 }}><Raw className={on ? 'nefes' : ''} html={man(k, w, on ? 'h' : 's', on ? 'wave' : 'idle')} /></button>; })}
       <div style={s('position: absolute; left: 0; right: 0; bottom: 172px; display: flex; justify-content: center')}><span data-metin="" style={{ background: '#ffffff', borderRadius: 20, padding: '6px 26px 2px', fontFamily: LZ, fontWeight: 400, fontSize: 34, lineHeight: 1.2 }}>{t(`who.${who}`)}</span></div>
@@ -82,8 +84,7 @@ export function Karakter() {
 /** Bölgeye gir: ilk girişte dükkân sahnesi, sonra yol. */
 export const enterLevel = (id: string) => {
   const v = getSave(), r = regionOf(id);
-  if (limitLeft(v) <= 0) { go({ n: 'uyku' }); return; }
-  if (!v.visited.includes(r)) go({ n: 'dukkan', r, id }); else go({ n: 'oyun', id });
+  if (!v.visited.includes(r) && limitLeft(v) > 0) go({ n: 'dukkan', r, id }); else playLevel(id);
 };
 const roadOf = (r: number): Screen => ({ n: 'yol', r });
 export function Harita() {
@@ -175,7 +176,7 @@ export function Yol({ r, card, lock }: { r: number; card?: number; lock?: boolea
 export function Dukkan({ r, id }: { r: number; id: string }) {
   const v = useSave(), cu = greeter[r], rtl = rtlNow();
   const art = useMemo(() => shopBg(r) + `<g transform="translate(${rtl ? 206 : 18} 286) scale(1.04)">${person(PEOPLE[v.who], 's', 'idle')}</g><g transform="translate(${rtl ? 10 : 208} 276) scale(1.080)">${person(PEOPLE[cu], 'h', 'wave')}</g>`, [r, rtl, v.who, cu]);
-  const enter = () => { setSave((x) => ({ visited: [...x.visited, r] })); go({ n: 'oyun', id }); }, [how, setHow] = useState(false), [step, setStep] = useState(0);
+  const enter = () => { setSave((x) => ({ visited: [...x.visited, r] })); playLevel(id); }, [how, setHow] = useState(false), [step, setStep] = useState(0);
   if (how) return <div data-ekran="dukkan"><Ders o={level(levelId(r, 1)).ilk_oyun[0]} r={r} sesli={`${levelId(r, 1)}.1`} step={step} setStep={setStep} onDone={enter} /></div>;
   return (
     <div data-ekran="dukkan"><Bg html={art} />
@@ -228,7 +229,7 @@ export function Dukkanim() {
   const act = () => {
     if (have) { setSave({ placed: on ? v.placed.filter((k) => k !== sel) : [...v.placed, sel] }); return; }
     if (short > 0) return;
-    play('altin'); buzz.success(); setSave({ coins: v.coins - price, owned: [...v.owned, sel], placed: [...v.placed, sel] });
+    play('altin'); buzz.success(); hold(); setSave({ coins: v.coins - price, owned: [...v.owned, sel], placed: [...v.placed, sel] });
   };
   return (
     <div data-ekran="dukkanim"><Bg html={art} /><Bg html={decor} />
