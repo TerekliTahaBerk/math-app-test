@@ -1,6 +1,6 @@
 # Tosbi raporu (22 Aralık 2026)
 
-**Durum:** Tosbi 1.0.0 (1) ve `tosbi_full` ürünü 22 Aralık 2026 09.04'te Apple incelemesine gönderildi, inceleme bekliyor. AB satıcı beyanı henüz verilmedi.
+**Durum:** Tosbi 1.0.0 (1) ve `tosbi_full` ürünü 22 Aralık 2026 09.04'te Apple incelemesine gönderildi, inceleme bekliyor.
 
 ## Bağlantılar
 - TestFlight: **1.0.0, derleme 1** (22 Aralık 2026'da işlendi, 21 Mart 2027'ye kadar geçerli). "Ic test" grubunda yayında; telefonunda TestFlight davetini kabul etmen yeterli.
@@ -46,7 +46,7 @@ Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane 
 ## App Store sayfasında dolu olanlar
 13 yerelde metinler (İspanyolca es-ES ve es-MX), 234 ekran görüntüsü, kategori Eğitim, Kids 6-8, yaş derecesi 4+, gizlilik "Data Not Collected" (yayınlandı), ücretsiz fiyat, 174 ülke (Çin hariç), elle yayın, İngilizce inceleme notu. `tosbi_full`: 4,99 USD, 13 yerelde ad ve açıklama, görsel, inceleme görüntüsü; durumu "Ready to Submit".
 
-**Boş olan:** AB satıcı (DSA) beyanı. İnceleme iletişim bilgisi girildi. `tosbi_full` sürümle aynı gönderimde.
+**Boş olan yok.** İnceleme iletişim bilgisi girildi, AB (DSA) beyanını kullanıcı verdi (22 Aralık 2026, Active). `tosbi_full` sürümle aynı gönderimde. 174 ülke satışa hazır, yalnız Çin kapalı.
 
 ## İmza nasıl yapıldı
 `mathkids-build` anahtar zincirinin parolası bilinmediği için, senin izninle `~/.appstoreconnect/signing/dist.key` ile geçici bir zincir kuruldu ve yükleme bitince kaldırıldı. Yeni sertifika açılmadı. Sonraki yüklemede de aynı yol gerekir. Nisan 2027'den sonraki yüklemeler Xcode 27 istiyor.
@@ -65,6 +65,5 @@ Hepsi `docs/KARARLAR.md` içinde. Öne çıkanlar:
 - Gmail adresin herkese açık hiçbir yerde yok; mağazada ve sitede destek adresi yazıyor.
 
 ## Senin yapman gerekenler
-1. AB satıcı (DSA) beyanını ver: App Store Connect > Business > **Complete Compliance Requirements**. Satıcı olup olmadığını yalnız sen beyan edebilirsin. Bu beyan olmadan uygulama AB'nin 27 ülkesinde satılmaz; diğer ülkeleri etkilemez.
-2. Telefonunda TestFlight davetini kabul edip bir seviye oyna; sesi, titreşimi ve satın alma ekranını dene. Gerçek telefonda henüz denenmedi. Bir sorun görürsen gönderim App Review sayfasından geri çekilebilir.
-3. Apple onaylayınca sürüm sayfasında **Release This Version** de. Yayın ayarı elle; sen basmadan uygulama mağazada görünmez.
+1. TestFlight'taki Tosbi'de birkaç seviye oyna; sesi, titreşimi, sessiz tuşunu ve satın alma ekranını dene. Bir sorun görürsen gönderim App Review sayfasından geri çekilebilir.
+2. Apple onaylayınca sürüm sayfasında **Release This Version** de. Yayın ayarı elle; sen basmadan uygulama mağazada görünmez.
