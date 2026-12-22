@@ -163,7 +163,7 @@ export const diagnose = (o: Order, a: Answer, lv: number): Diagnosis => {
       return mk('genel_tabak');
     }
     case 'tabakta_kac': return mk(v === o.toplam - o.tabak ? 'bolme_yerine_cikardi' : v === o.tabak ? 'tabak_sayisini_soyledi' : 'genel_tabak');
-    case 'artan': return mk(v === o.tabakta ? 'tabaktakini_soyledi' : v === o.tabak ? 'tabak_sayisini_soyledi' : 'genel_tabak');
+    case 'artan': return mk(v === o.tabakta ? 'tabaktakini_soyledi' : 'genel_tabak');
     case 'dilim_ver': {
       const n = v === null ? NaN : +v;
       if (n === o.payda) return mk('alttaki_kadar_verdi');

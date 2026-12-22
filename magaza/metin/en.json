@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: Math Shop",
+ "alt": "Add, divide, read the clock",
+ "tanitim": "Run seven little shops on the back of Tosbi, a giant turtle. Every order is a math question, and every mistake comes with an explanation.",
+ "anahtar": "addition,subtraction,multiplication,division,fractions,clock,time,times tables,grade 1,grade 2",
+ "aciklama": "Tosbi is a giant turtle with a small town on its back. The town has seven shops. Your child runs them, and every customer’s order is a math question.\n\nWhat they learn\n• Fruit stall: adding\n• Cash desk: subtracting by giving change\n• Egg store: multiplying with rows\n• Cookie corner: dividing by sharing equally\n• Pizza oven: fractions\n• Clock tower: telling the time\n• Shop window: patterns and shapes\n\nWhen an answer is wrong\nThere is no red cross. Tosbi shows why it was wrong, and the child tries the same order again.\n\nFor parents\nSee which topics are moving forward, where your child gets stuck, and a three-minute activity to do at home.\n\nFree part and full version\n13 levels are free: the whole fruit stall and the first level of the other six shops. The other 36 levels open with a single one-time purchase. No subscription and no ads.",
+ "cap": [
+  "A math town on a turtle’s back",
+  "Learn adding at the fruit stall",
+  "See fractions in a pizza",
+  "Turn the hands, read the clock",
+  "Explains why it was wrong",
+  "See where your child gets stuck"
+ ],
+ "urunAd": "Tosbi full version",
+ "urunAciklama": "Opens 36 levels. Pay once, no subscription.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Privacy",
+   "sartlar": "Terms of use",
+   "destek": "Support",
+   "dil": "Language"
+  },
+  "magazada": "See it on the App Store",
+  "yakinda": "Soon on the App Store",
+  "guncel": "Last updated: December 22, 2026",
+  "gizlilik": {
+   "baslik": "Privacy policy",
+   "ozet": "Tosbi collects no information about your child. No accounts, no ads, no tracking.",
+   "bolum": [
+    [
+     "What stays on the device",
+     [
+      "The app saves these only on your device: the chosen language and character, finished levels, stars and coins, days and minutes played, the kinds of mistakes made, and the settings. The weekly report for parents is made from them.",
+      "None of this is sent to us or to anyone else. We don’t ask for your child’s name, age, photo or location."
+     ]
+    ],
+    [
+     "Purchases",
+     [
+      "Apple sells the full version. We never see your payment details. The app only asks the store for the price and whether the full version was bought. Apple gives us total sales reports that don’t show who you are."
+     ]
+    ],
+    [
+     "Internet use",
+     [
+      "The game works offline. The app connects to Apple’s store only for buying and restoring. The pages of this site open only when you open them from the parents’ area."
+     ]
+    ],
+    [
+     "Ads and tracking",
+     [
+      "The app has no ads, no analytics tools and no tracking code from other companies."
+     ]
+    ],
+    [
+     "Deleting the information",
+     [
+      "In {ayarlar}, inside the parents’ area, “{sifirla}” deletes the game record. Deleting the app deletes everything. If you back up your device, a copy may stay in the backup; you manage it in your device’s backup settings."
+     ]
+    ],
+    [
+     "If you write to us",
+     [
+      "If you email us for support, we use your address and message only to answer you. We delete the conversation when you ask us to."
+     ]
+    ],
+    [
+     "This website",
+     [
+      "The site uses no cookies and no tracking code."
+     ]
+    ],
+    [
+     "Changes and contact",
+     [
+      "If this text changes, the new version appears on this page with its date. Questions: {mail}. The person responsible for the app is the developer shown as the seller on its App Store page."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Terms of use",
+   "ozet": "These terms apply when you download and use Tosbi.",
+   "bolum": [
+    [
+     "Who it is for",
+     [
+      "Tosbi is made for children aged 6 to 8. A parent or guardian downloads the app and is in charge of purchases and settings."
+     ]
+    ],
+    [
+     "Free part and full version",
+     [
+      "13 levels are free: the whole fruit stall and the first level of the other six districts. The other 36 levels open with a single one-time purchase. There is no subscription and no payment that renews by itself. You see the price in the app before you pay.",
+      "On devices that use the same store account, “{geriYukle}” opens the full version without paying again."
+     ]
+    ],
+    [
+     "Refunds",
+     [
+      "Apple takes the payment and decides on refunds. You can ask for one at {iade}. After a refund the 36 levels close again; your child’s stars stay."
+     ]
+    ],
+    [
+     "Your right to use the app",
+     [
+      "You may use the app on your own devices for personal use. You may not copy or sell the drawings, texts or code without permission. For everything else, {eula} applies."
+     ]
+    ],
+    [
+     "Responsibility",
+     [
+      "Tosbi gives practice; it does not replace school or a teacher. We work to keep the app running well, but we can’t promise it will never have a fault. Your legal rights as a consumer are not affected."
+     ]
+    ],
+    [
+     "Contact",
+     [
+      "Questions: {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Support",
+   "ozet": "Something wrong? Write to us: {mail}",
+   "yaz": "Tell us your device model and what happened, so we can help faster. You don’t need to include your child’s name.",
+   "bolum": [
+    [
+     "I bought the full version but levels are closed",
+     [
+      "Go to the parents’ area, open {ayarlar} and tap “{geriYukle}”. You need to be signed in with the store account you used to buy it."
+     ]
+    ],
+    [
+     "How do I get into the parents’ area?",
+     [
+      "Tap “{veli}” on the map. You will see three numbers written as words. Tap those numbers in order."
+     ]
+    ],
+    [
+     "It says it is waiting for approval",
+     [
+      "The request went to your family organizer. All districts open by themselves once it is approved."
+     ]
+    ],
+    [
+     "There is no sound",
+     [
+      "Check the phone’s silent mode and volume. Then make sure “{efekt}” is on in {ayarlar}."
+     ]
+    ],
+    [
+     "How do I change the language?",
+     [
+      "Open {ayarlar} in the parents’ area and tap the language row. In Arabic you can also choose between the digits ١٢٣ and 123."
+     ]
+    ],
+    [
+     "I have a new phone and the progress is gone",
+     [
+      "The game record is kept only on the device. If you set up the new phone from a backup of the old one, the record comes along. The full version always comes back with “{geriYukle}”."
+     ]
+    ],
+    [
+     "I want to limit playing time",
+     [
+      "In {ayarlar}, set “{sure}” to 10, 20, 30 or 45 minutes. When time is up, Tosbi goes to sleep; you can add 10 minutes through the parents’ gate."
+     ]
+    ],
+    [
+     "I want my money back",
+     [
+      "Apple handles refunds. You can ask for one at {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

@@ -700,7 +700,7 @@
  "les.denk.cap2": "Same space, more slices",
  "les.saat.title": "Let’s set the clock",
  "les.saat.1": "The long hand shows the minutes. For {m} minutes it points to {k}.",
- "les.saat.2": "The short hand shows the hour. {pos, select, full {It’s exactly on {h}.} half {It’s right in the middle of {h} and {h2}.} other {It’s a little past {h}.}}",
+ "les.saat.2": "The short hand shows the hour. {pos, select, full {It’s exactly on {h}.} half {It’s right in the middle of {h} and {h2}.} other {It’s between {h} and {h2}.}}",
  "les.saat.cap1": "Long hand: minutes",
  "les.saat.cap2": "Short hand: hours",
  "les.piser.title": "{t} + {e}",

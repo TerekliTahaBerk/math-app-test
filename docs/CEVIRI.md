@@ -17,7 +17,7 @@ Ekranlar: `tasarim/ekranlar/` (Türkçe), İngilizce kareler `cikti/dil/en/*.png
 - Rakamlar hep 0-9 yazılır; Arapçada uygulama ٠-٩ biçimine kendisi çevirir.
 - Para birimi: yerel para adı ve "lira" yok. Bir tek kelime seç ("coins" karşılığı) ve her yerde onu kullan.
 - `×`, `÷`, `−`, `=`, `+`, `/`, `→` işaretli kalıplar (`les.*.cap*`, `les.*.title`) aynen kalır.
-- Adlar aynı kalır: Tosbi, Deniz, Kaan, Ada, Nermin, Rıza, Zeynep, Oya, Selim, Bipbip. Arapçada Arap harfleriyle: توسبي، دنيز، كان، آدا، نرمين، رضا، زينب، أويا، سليم، بيب بيب. Unvanlar çevrilir (Nermin Teyze, Rıza Kaptan, Çabuk Zeynep, Profesör Oya, Usta Selim, Robot Bipbip).
+- Adlar aynı kalır: Tosbi, Deniz, Kaan, Ada, Nermin, Rıza, Zeynep, Oya, Selim, Bipbip. Arapçada Arap harfleriyle: توسبي، دنيز، كاآن، آدا، نرمين، رضا، زينب، أويا، سليم، بيب بيب. Unvanlar çevrilir (Nermin Teyze, Rıza Kaptan, Zıpır Zeynep, Profesör Oya, Usta Selim, Robot Bipbip).
 
 ## Cümleler nasıl birleşiyor
 | Anahtar | Nerede |

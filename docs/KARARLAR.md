@@ -32,3 +32,12 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Yeni ekran göründüğü an dokunuş kabul edilir; geçiş süsü dokunuşu yutmaz.
 - Dokunma testleri Chromium'da koşar. Playwright'ın bu sürümdeki WebKit paketi bozuk iniyor; WebKit denetimi iOS simülatöründe yapılır.
 - Test derlemesi ayrıdır (`dist-test`); testin kullandığı `window.__tosbi` kapısı yayın derlemesinde yoktur.
+- Yerel mağaza testi iOS 26 simülatöründe uygulamayı "geliştirme için kurulu" saymıyor. Yalnız Debug simülatör derlemesine `get-task-allow` hakkı eklenir (`ios/App/Simulator.entitlements`, `scripts/ios-test-kosucu.py`); yayın derlemesine girmez.
+- "Bulunamadı" ekranı açıkken başka cihazdan alım ya da aile onayı gelirse teşekkür ekranı kendiliğinden açılır. Mağaza girişinden vazgeçilirse ekran sessizce yerinde kalır.
+
+## Diller
+- Tasarımdaki "Demir al!" geri sayarken söyleniyordu; geri sayımın sonunda gemi durduğu için "Demir at!" yapıldı.
+- Kalan (artan) sorusunda tabak sayısı söylenirse genel açıklama gösterilir; eski açıklama başka bir soruyu soruyordu.
+- Arapçada Kaan "كاآن" yazıldı. Ana dili Arapça olan biri bir kez bakmalı.
+- "Lira" yalnız Türkçede geçer; diğer dillerde para adı "altın/coin" karşılığıdır.
+- Küçük iPhone'da dil ve saat düğmelerinin arası açıldı; her düğmeye 56 puntoluk dokunma alanı düşer. Uzun yazı altındaki düğmeleri aşağı iter.

@@ -10,7 +10,8 @@
     "tip": "tsc --noEmit -p .",
     "lint": "eslint . --max-warnings 0",
     "test": "vitest run",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "ios": "npm run build && node scripts/ios-ayar.mjs && cap sync ios"
   },
   "dependencies": {
     "@capacitor/core": "^9.2.0",

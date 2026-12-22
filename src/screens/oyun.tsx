@@ -7,12 +7,13 @@ import { Tezgah } from '../components/tezgah';
 import { Gorsel, Ifade } from '../components/pieces';
 import { Bg, Btn, Bub, Fit, H1, Hx, Lnk, P, Pill, Raw, Rich, ScaleBox, Shade, Sheet, WH, coinSvg, starSvg } from '../components/ui';
 import { s } from '../components/css';
-import { check, diagnose, isEmpty } from '../engine/check';
+import { caught, check, diagnose, isEmpty } from '../engine/check';
 import { choices, isChoice } from '../engine/choices';
 import { level, levelId, levelNo, regionOf } from '../engine/data';
 import { generateLevel, topicLevel } from '../engine/generate';
 import { makeRng } from '../engine/rng';
 import type { Rng } from '../engine/rng';
+import { right } from '../engine/solve';
 import type { Answer, Diagnosis, Order } from '../engine/types';
 import { look, queue } from '../game/people';
 import { lesson, speech } from '../game/words';
@@ -29,7 +30,7 @@ interface Session { id: string; orders: Order[]; opts: (string | number)[][]; i:
 let paused: Session | null = null;
 export const forgetSession = () => { paused = null; };
 export const pausedLevel = () => paused?.id ?? null;
-declare global { interface Window { __tohum?: number } }
+declare global { interface Window { __tohum?: number; __oyun?: { git: (k: number) => void; yanlislar: () => number; hata: (k: number) => string; ders: (k: number) => number } } }
 const seed = () => window.__tohum ?? (Date.now() ^ Math.floor(Math.random() * 1e9));
 const start = (id: string): Session => {
   if (paused?.id === id) { const p = paused; paused = null; return p; }
@@ -94,6 +95,26 @@ export function Oyun({ id }: { id: string }) {
     const y: Session = { ...x, errors, tries, streak: 0, wrong: { ...x.wrong, [top]: (x.wrong[top] ?? 0) + 1 }, last: { a, d }, phase: exam && errors >= 3 ? 'azkaldi' : tries % 2 === 0 ? 'ders' : 'hata' };
     ref.current = y; setStep(0); setSes(y);
   };
+  // Dil testlerinin kapısı: her siparişin her tanısını ve ders adımını tek tek açar; uygulama paketinde yoktur.
+  if (import.meta.env.MODE !== 'production') {
+    const top = topicLevel(id, o), wrong = () => {
+      const d = right(o), c = caught(o, top), n = Number(o.cevap), a: Answer[] = c ? [c.a] : [];
+      if (isChoice(o)) a.push(...ses.opts[ses.i].map((v): Answer => ({ k: 'secim', v })));
+      else if (d.k === 'meyve') for (const [k, v] of Object.entries(d.sayi)) a.push(...[1, -1, 3].map((x): Answer => ({ ...d, sayi: { ...d.sayi, [k]: v + x } })), { ...d, sayi: { [k]: v } }, { ...d, sayi: { ...d.sayi, elma: 1, armut: 1, muz: 1 } });
+      else if (d.k === 'para') a.push(...[1, 5, 10, -10].map((x): Answer => ({ k: 'para', p: x > 0 ? [...d.p, x] : Array.from({ length: Math.max(1, n + x) }, () => 1) })), ...('urunler' in o ? o.urunler.map((u): Answer => ({ k: 'para', p: [o.verilen - u.fiyat] })) : []));
+      else if (d.k === 'tabak') a.push({ ...d, t: d.t.map((x) => x - 1), kalan: d.t.length }, { ...d, t: d.t.map((x, i) => (i === 0 ? x + 1 : i === 1 ? x - 1 : x)) });
+      else if (d.k === 'saat') a.push({ ...d, dk: (d.dk + 5) % 60 }, { ...d, kisa: (d.kisa + 6) % 12 }, { ...d, kisa: (d.kisa + 6) % 12, dk: (d.dk + 25) % 60 });
+      else if ('n' in d) a.push(...[1, -1, 2, 5].map((x): Answer => ({ ...d, n: Math.max(1, d.n + x) })));
+      const seen = new Set<string>();
+      return a.filter((x) => !isEmpty(x) && !check(o, x)).filter((x) => { const k = diagnose(o, x, top).id; return !seen.has(k) && !!seen.add(k); });
+    };
+    window.__oyun = {
+      git: (k) => { setAns(null); setStep(0); patch({ i: k, tries: 0, hint: false, last: null, phase: 'siparis' }); },
+      yanlislar: () => wrong().length,
+      hata: (k) => { const a = wrong()[k], d = diagnose(o, a, top); patch({ last: { a, d }, phase: 'hata' }); return d.id; },
+      ders: (k) => { setStep(k); patch({ phase: 'ders' }); return lesson(o).steps.length; },
+    };
+  }
   const openLesson = () => { setStep(0); patch({ phase: 'ders' }); };
   const back = (hint: boolean) => { setAns(null); patch({ phase: 'siparis', hint: ses.hint || hint }); };
   const quit = () => go({ n: 'yol', r });

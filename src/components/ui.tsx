@@ -128,5 +128,5 @@ export function Lnk({ children, onClick, color = '#0a6570', style, id }: { child
 export function Sheet({ children, style, className }: { children: ReactNode; style?: CSSProperties; className?: string }) {
   return <div className={`levha ${className ?? ''}`} style={{ position: 'absolute', left: 'calc(var(--ex) * -1px)', right: 'calc(var(--ex) * -1px)', bottom: 'calc(var(--eb) * -1px)', background: '#ffffff', borderRadius: '38px 38px 0 0', paddingTop: 24, paddingBottom: 'calc(22px + var(--eb) * 1px)', paddingInline: 'calc(24px + var(--ex) * 1px)', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12, textAlign: 'center', ...style }}>{children}</div>;
 }
-export const Shade = ({ a = 'b3' }: { a?: string }) => <div style={{ position: 'absolute', inset: 'calc(var(--et) * -1px) calc(var(--ex) * -1px) calc(var(--eb) * -1px)', background: `#07303a${a}` }} />;
-export const Paper = ({ c = '#f3faf8' }: { c?: string }) => <div style={{ position: 'absolute', inset: 'calc(var(--et) * -1px) calc(var(--ex) * -1px) calc(var(--eb) * -1px)', background: c }} />;
+export const Shade = ({ a = 'b3' }: { a?: string }) => <div className="perde" style={{ position: 'absolute', inset: 'calc(var(--et) * -1px) calc(var(--ex) * -1px) calc(var(--eb) * -1px)', background: `#07303a${a}` }} />;
+export const Paper = ({ c = '#f3faf8' }: { c?: string }) => <div className="perde" style={{ position: 'absolute', inset: 'calc(var(--et) * -1px) calc(var(--ex) * -1px) calc(var(--eb) * -1px)', background: c }} />;

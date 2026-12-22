@@ -6,7 +6,7 @@ const config: CapacitorConfig = {
   appId: uygulama.paket,
   appName: uygulama.ad,
   webDir: 'dist',
-  backgroundColor: '#0e7c86',
-  ios: { contentInset: 'never', scrollEnabled: false, backgroundColor: '#0e7c86', preferredContentMode: 'mobile', webContentsDebuggingEnabled: false },
+  backgroundColor: '#ff9058',
+  ios: { contentInset: 'never', scrollEnabled: false, backgroundColor: '#ff9058', preferredContentMode: 'mobile', webContentsDebuggingEnabled: false },
 };
 export default config;

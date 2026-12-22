@@ -52,9 +52,9 @@ export function Dil({ from }: { from?: 'ayarlar' }) {
     <div data-ekran="dil" lang={k} dir={k === 'ar' ? 'rtl' : 'ltr'}><Bg html={bg} />
       <div className="nefes" style={s('position: absolute; x: 108px; top: 130px')}><Raw className="canli-yuz" html={S('-110 -96 220 200', 174, 158, head('h'))} /></div>
       <div style={s('position: absolute; left: 0; right: 0; top: 24px; display: flex; justify-content: center')}><Bub style={{ padding: '16px 30px 12px' }}><H1 fs={44} as="p">{l.hello}</H1></Bub></div>
-      <div style={{ ...s('position: absolute; top: 272px; background: #ffffff; border-radius: 34px 34px 0 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center'), insetInline: 'calc(var(--ex) * -1px)', bottom: 'calc(var(--eb) * -1px)', padding: '20px calc(18px + var(--ex) * 1px) calc(20px + var(--eb) * 1px)' }}>
+      <div style={{ ...s('position: absolute; top: min(272px, calc(536px - 228px / var(--s))); background: #ffffff; border-radius: 34px 34px 0 0; box-sizing: border-box; display: flex; flex-direction: column; align-items: center'), insetInline: 'calc(var(--ex) * -1px)', bottom: 'calc(var(--eb) * -1px)', padding: '20px calc(18px + var(--ex) * 1px) calc(20px + var(--eb) * 1px)' }}>
         <H1 fs={30} style={{ textAlign: 'center', marginBottom: 12, width: '100%' }}>{l.pick}</H1>
-        <div style={s('display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 354px')}>
+        <div style={s('display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: max(10px, calc(57px / var(--s) - 56px)) 10px; width: 354px')}>
           {LANGUAGES.map((x) => <button key={x.k} type="button" lang={x.k} data-id={`dil-${x.k}`} className="dugme" aria-pressed={x.k === k} onClick={() => { play('tik'); buzz.light(); setK(x.k); }} style={{ height: 56, borderRadius: 19, fontWeight: 800, fontSize: 20, background: x.k === k ? GOLD : '#e6f5f2', boxShadow: `0 5px 0 ${x.k === k ? GOLDD : '#b7d9d3'}` }}>{x.n}</button>)}
         </div>
         <Btn id="dil-tamam" w={300} h={72} fs={28} label={l.ok} onClick={() => void done()} style={{ marginTop: 'auto' }} />
@@ -92,7 +92,7 @@ export function Harita() {
     <div data-ekran="harita"><Bg html={art} />
       {mapPos(rtl).map(([x, y], r) => <button key={r} type="button" className="dugme nesne" data-id={`bolge-${r + 1}`} aria-label={t('ui.levelStars', { name: t(`region.${r + 1}.name`), n: regionStars(v, r) })} onClick={() => { play('tik'); buzz.light(); go(roadOf(r)); }} style={{ position: 'absolute', left: x - 54, top: y - 52, width: 108, height: 104, borderRadius: 40 }} />)}
       <div style={s('position: absolute; left: 16px; right: 16px; top: 18px; display: flex; justify-content: space-between; align-items: center')}>
-        <button type="button" className="dugme nesne" data-id="kim" aria-label={t(`who.${v.who}`)} onClick={() => go({ n: 'karakter' })} style={s('display: block; width: 56px; height: 56px; border-radius: 28px; overflow: hidden; background: #ffd9ae; border: 4px solid #ffffff; box-sizing: border-box')}><Raw html={bust(v.who, 48, 's')} /></button>
+        <button type="button" className="dugme" data-id="kim" aria-label={t(`who.${v.who}`)} onClick={() => go({ n: 'karakter' })} style={{ display: 'block', width: 56, height: 56 }}><span style={s('display: block; width: 56px; height: 56px; border-radius: 28px; overflow: hidden; background: #ffd9ae; border: 4px solid #ffffff; box-sizing: border-box')}><Raw html={bust(v.who, 48, 's')} /></span></button>
         <span style={{ display: 'flex', gap: 8 }}><Pill icon={starSvg()} label={t('ui.stars', { n: totalStars(v) })} id="yildizlar">{D(totalStars(v))}</Pill><Pill icon={coinSvg()} label={t('ui.coins', { n: v.coins })} id="altin">{D(v.coins)}</Pill></span>
       </div>
       {all && <div aria-hidden="true" style={s('position: absolute; x: 165px; top: 66px')}><Raw html={S('-100 -100 200 200', 60, 60, FULL())} /></div>}
@@ -148,7 +148,7 @@ export function Yol({ r, card, lock }: { r: number; card?: number; lock?: boolea
       {sel !== null && (
         <><Shade />
           <Sheet style={{ paddingTop: 88, gap: 12 }}>
-            <div aria-hidden="true" style={s('position: absolute; left: 50%; top: -92px; width: 158px; height: 170px; margin-left: -79px')}><Raw html={S('-80 -82 160 172', 158, 170, `${hex(0, 12, 78, 78, ed, 16)}${hex(0, 0, 78, 78, DC[r], 16)}<path d="${hexP(0, 0, 62)}" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="5" stroke-linejoin="round"/>${exam ? T(0, 6, 1.5, '<path d="M-30-14l14 12L0-26l16 24 14-12-5 38h-50z" fill="#ffd25a" stroke="#ffd25a" stroke-width="8" stroke-linejoin="round"/>') : ''}`)} />{!exam && <span style={{ ...s('position: absolute; left: 0; right: 0; top: 36px; text-align: center; font-size: 92px; line-height: 1; color: #ffffff'), fontFamily: LZ, fontWeight: 400 }}>{D(sel)}</span>}</div>
+            <div aria-hidden="true" data-rozet="" style={s('position: absolute; left: 50%; top: -92px; width: 158px; height: 170px; margin-left: -79px')}><Raw html={S('-80 -82 160 172', 158, 170, `${hex(0, 12, 78, 78, ed, 16)}${hex(0, 0, 78, 78, DC[r], 16)}<path d="${hexP(0, 0, 62)}" fill="none" stroke="#ffffff" stroke-opacity=".5" stroke-width="5" stroke-linejoin="round"/>${exam ? T(0, 6, 1.5, '<path d="M-30-14l14 12L0-26l16 24 14-12-5 38h-50z" fill="#ffd25a" stroke="#ffd25a" stroke-width="8" stroke-linejoin="round"/>') : ''}`)} />{!exam && <span style={{ ...s('position: absolute; left: 0; right: 0; top: 36px; text-align: center; font-size: 92px; line-height: 1; color: #ffffff'), fontFamily: LZ, fontWeight: 400 }}>{D(sel)}</span>}</div>
             <div style={{ position: 'absolute', insetInlineEnd: 'calc(18px + var(--ex) * 1px)', top: 18 }}><Hx id="kart-kapat" size={50} icon="x" label={t('ui.close')} c="#e6f5f2" onClick={() => setSel(null)} /></div>
             <H1 fs={46} lines={2} h={78} style={{ width: 342 }}>{t(`lv.${id}.name`)}</H1><P fs={20} lines={3} style={{ width: 342 }}>{t(`lv.${id}.desc`)}</P>
             <CardArt id={id} />
@@ -193,10 +193,11 @@ export function Kabuk({ r }: { r: number }) {
   const title = t('shell.lit', { region: t(`region.${r + 1}.name`) });
   if (free) return (
     <div data-ekran="kabuk" data-tur="ucretsiz"><Bg html={art} />
-      <div style={s('position: absolute; left: 20px; right: 20px; top: 384px; text-align: center; color: #ffffff')}><H1 fs={44} lines={2} h={54}>{title}</H1><P fs={20} lines={3} style={{ marginTop: 6 }}>{t('shell.freeText')}</P></div>
-      <div style={s('position: absolute; left: 14px; right: 14px; top: 516px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 4px; justify-items: center')}>
+      <div style={s('position: absolute; left: 0; right: 0; top: 384px')}>{/* uzun dillerde yazı büyürse altındaki düğmeleri aşağı iter */}
+      <div style={s('box-sizing: border-box; min-height: 132px; padding: 0 20px 8px; text-align: center; color: #ffffff')}><H1 fs={44} lines={2} h={54}>{title}</H1><P fs={20} lines={3} style={{ marginTop: 6 }}>{t('shell.freeText')}</P></div>
+      <div style={s('margin: 0 14px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 4px; justify-items: center')}>
         {[1, 2, 3, 4, 5, 6].map((i) => <button key={i} type="button" className="dugme nesne" data-id={`dene-${i + 1}`} aria-label={t(`region.${i + 1}.name`)} onClick={() => { play('tik'); go({ n: 'yol', r: i, card: 1 }); }} style={s('display: flex; flex-direction: column; align-items: center; color: #ffffff; width: 116px')}><Raw html={S('-60 -92 120 156', 70, 91, hexTile(0, 0, 56, i, 'done'))} /><Fit fs={16} lines={1} style={{ width: '100%' }}>{t(`region.${i + 1}.short`)}</Fit></button>)}
-      </div>
+      </div></div>
       <div style={s('position: absolute; left: 0; right: 0; bottom: 14px; display: flex; justify-content: center')}><Lnk id="haritaya" color="#ffffff" onClick={() => go({ n: 'harita' })}>{t('ui.backToMap')}</Lnk></div>
     </div>
   );

@@ -238,7 +238,7 @@ function Clock({ p }: { p: BenchProps }) {
         {p.hint && <Cap glow>{cap.text}</Cap>}
         {plus ? <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}><Raw html={S('-108 -108 216 224', 152, 158, clockInner({ short: o.saat + o.dakika / 60, min: o.dakika }))} /><Raw className="ayna" html={S('0 0 40 30', 36, 28, '<path d="M3 15h28M21 4l12 11-12 11" fill="none" stroke="#ffc42e" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>')} /><Dial short={sh} min={mn} onSet={set} w={152} opts={{ ...opts, glow }} name={name} /></div> : <Dial short={sh} min={mn} onSet={set} w={250} opts={{ ...opts, glow }} name={name} />}
       </Masa>
-      <div style={s('position: absolute; left: 16px; right: 16px; bottom: 106px; display: flex; flex-direction: column; gap: 8px; align-items: center')}>{row(t('tool.short'), '#f4553f', 'short', stepS)}{row(t('tool.long'), INK, 'long', stepL)}</div>
+      <div style={s('position: absolute; left: 16px; right: 16px; bottom: 106px; display: flex; flex-direction: column; gap: max(8px, calc(57px / var(--s) - 58px)); align-items: center')}>{row(t('tool.short'), '#f4553f', 'short', stepS)}{row(t('tool.long'), INK, 'long', stepL)}</div>
       <Go p={p} label={t('go.clock')} />
     </>
   );

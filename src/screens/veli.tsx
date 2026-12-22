@@ -19,7 +19,7 @@ import { play } from '../platform/sound';
 import { VOICE_ENABLED } from '../platform/voice';
 import { go } from '../state/nav';
 import type { Screen } from '../state/nav';
-import { LIMITS, dayKey, getSave, playedToday, regionPassed, resetProgress, setSave, useSave, week } from '../state/save';
+import { LIMITS, dayKey, playedToday, regionPassed, resetProgress, setSave, useSave, week } from '../state/save';
 import { pausedLevel } from './oyun';
 
 const PALE: Tone = { c: '#dcefeb', e: '#b7d9d3' };
@@ -95,7 +95,7 @@ const Row = ({ id, icon, label, value, onClick, danger }: { id: string; icon?: s
 const Toggle = ({ id, label, on, set }: { id: string; label: string; on: boolean; set: (v: boolean) => void }) => <button type="button" role="switch" className="dugme nesne" data-id={id} aria-checked={on} onClick={() => { set(!on); play('tik'); buzz.light(); }} style={s('display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 60px; padding: 0; font-size: 19px; text-align: start')}><Fit fs={19} lines={2} lh={1.15} style={{ flex: 1, fontWeight: 700 }}>{label}</Fit><span style={{ display: 'flex', flex: 'none', width: 62, height: 36, borderRadius: 18, padding: 4, boxSizing: 'border-box', justifyContent: on ? 'flex-end' : 'flex-start', background: on ? '#1d7a4a' : '#7d9ba0' }}><span style={{ width: 28, height: 28, borderRadius: 14, background: '#ffffff' }} /></span></button>;
 export function Ayarlar() {
   const v = useSave(), [ask, setAsk] = useState(false), [busy, setBusy] = useState(false), digits = async (a: boolean) => { await loadLang(v.lang, a); setSave({ arabDigits: a }); };
-  const doRestore = async () => { if (busy) return; setBusy(true); const r = await restore(); setBusy(false); road = null; go(r ? { n: 'oldu' } : { n: 'geriyukle', fail: r === null }); };
+  const doRestore = async () => { if (busy) return; setBusy(true); const r = await restore(); setBusy(false); if (r === 'iptal') return; road = null; go(r ? { n: 'oldu' } : { n: 'geriyukle', fail: r === null }); };
   const seg = (on: boolean) => ({ height: 52, borderRadius: 16, background: on ? GOLD : '#e6f5f2', fontFamily: LZ, fontWeight: 400, fontSize: 28 });
   return (
     <div data-ekran="ayarlar" className="veli"><Paper />
@@ -104,7 +104,7 @@ export function Ayarlar() {
           <div style={{ ...card, padding: '2px 18px' }}><Row id="dil" icon="glb" label={t('set.lang')} value={LANGUAGES.find((l) => l.k === v.lang)!.n} onClick={() => go({ n: 'dil', from: 'ayarlar' })} /></div>
           <div style={{ ...card, padding: '12px 18px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}><span data-metin="" style={{ fontSize: 19 }}>{t('set.digits')}</span><div dir="ltr" style={s('display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px')}><button type="button" className="dugme" data-id="rakam-lat" aria-pressed={!v.arabDigits} onClick={() => void digits(false)} style={seg(!v.arabDigits)}>1 2 3</button><button type="button" className="dugme" data-id="rakam-ar" aria-pressed={v.arabDigits} onClick={() => void digits(true)} style={seg(v.arabDigits)}>{'١٢٣'}</button></div></div>
           <div style={{ ...card, padding: '2px 18px' }}>{VOICE_ENABLED && <Toggle id="anlatim" label={t('set.voice')} on set={() => undefined} />}<Toggle id="ses" label={t('set.sfx')} on={v.sfx} set={(x) => setSave({ sfx: x })} /><Toggle id="titresim" label={t('set.haptics')} on={v.haptics} set={(x) => setSave({ haptics: x })} /><Toggle id="hareket" label={t('set.reduce')} on={v.reduce} set={(x) => setSave({ reduce: x })} /></div>
-          <div style={{ ...card, padding: '12px 18px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}><Fit fs={19} lines={2}>{t('set.limit')}</Fit><div style={s('display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px')}>{LIMITS.map((m) => <button key={m} type="button" className="dugme" data-id={`sure-${m}`} aria-pressed={v.limit === m} onClick={() => { play('tik'); setSave({ limit: m }); }} style={{ height: 48, borderRadius: 15, background: v.limit === m ? GOLD : '#e6f5f2', fontWeight: 800, padding: '0 3px' }}><Fit fs={16} lines={1}>{m ? t('set.limitMin', { n: m }) : t('set.limitOff')}</Fit></button>)}</div></div>
+          <div style={{ ...card, padding: '12px 18px 16px', display: 'flex', flexDirection: 'column', gap: 10 }}><Fit fs={19} lines={2}>{t('set.limit')}</Fit><div style={s('display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 6px')}>{LIMITS.map((m) => <button key={m} type="button" className="dugme" data-id={`sure-${m}`} aria-pressed={v.limit === m} onClick={() => { play('tik'); setSave({ limit: m }); }} style={{ height: 48, borderRadius: 15, background: v.limit === m ? GOLD : '#e6f5f2', fontWeight: 800, padding: '0 3px' }}><Fit fs={16} lines={1}>{m ? t('set.limitMin', { n: m }) : t('set.limitOff')}</Fit></button>)}</div></div>
           <div style={{ ...card, padding: '2px 18px' }}>{!v.full && <Row id="tam-surum" label={t('set.fullClosed')} value={t('parent.seeFull')} onClick={() => { road = null; go({ n: 'satinal' }); }} />}<Row id="geri-yukle" label={v.full ? t('set.fullOpen') : t('buy.restore')} value={busy ? t('buy.working') : t('set.restore')} onClick={() => void doRestore()} /></div>
           <div style={{ ...card, padding: '2px 18px' }}><Row id="destek" label={t('set.support')} onClick={() => openLink(siteLink('support'))} /><Row id="gizlilik" label={t('set.privacy')} onClick={() => openLink(siteLink('privacy'))} /><Row id="sartlar" label={t('set.terms')} onClick={() => openLink(siteLink('terms'))} /></div>
           <div style={{ ...card, padding: '2px 18px' }}><Row id="sifirla" label={t('set.reset')} danger onClick={() => setAsk(true)} /></div>
@@ -123,7 +123,7 @@ export function Satinal() {
   useEffect(() => { void getPrice().then(setPrice); }, []);
   useEffect(() => { if (v.full && !busy) go({ n: 'oldu' }, { quiet: true }); }, [v.full, busy]);
   const pay = async () => { if (busy) return; setBusy('al'); const r = await buy(); if (r === 'tamam') go({ n: 'oldu' }); else { setBusy(''); if (r === 'bekliyor') go({ n: 'bekliyor' }); else if (r === 'olmadi') go({ n: 'olmadi' }); } };
-  const again = async () => { if (busy) return; setBusy('yukle'); const r = await restore(); if (r) go({ n: 'oldu' }); else { setBusy(''); go({ n: 'geriyukle', fail: r === null }); } };
+  const again = async () => { if (busy) return; setBusy('yukle'); const r = await restore(); if (r === 'iptal') setBusy(''); else if (r) go({ n: 'oldu' }); else { setBusy(''); go({ n: 'geriyukle', fail: r === null }); } };
   const lg = (f: string, e: string, x: string) => <div style={s('display: flex; align-items: center; gap: 8px; text-align: start')}><Raw html={S('-14 -14 28 28', 26, 26, `<path d="${hexP(0, 0, 9)}" fill="${f}" stroke="${e}" stroke-width="4" stroke-linejoin="round"/>`)} /><Fit fs={18} lines={3} lh={1.2} style={{ fontWeight: 800, flex: 1 }}>{x}</Fit></div>;
   return (
     <div data-ekran="satinal" data-fiyat={price ?? ''} className="veli"><Bg html={art} />
@@ -161,9 +161,11 @@ export function Olmadi() {
   return <State name="olmadi" art={art} title={t('buy.failTitle')} text={t('buy.failText')} btn={t('ui.retry')} onBtn={() => go({ n: 'satinal' })} link={t('buy.notNow')} onLink={() => go(leaveBuy())} />;
 }
 export function GeriYukle({ fail }: { fail?: boolean }) {
-  const [busy, setBusy] = useState(false), art = useMemo(() => S('-130 -120 260 250', 270, 260, `<g transform="translate(-14 6) scale(.820)">${head('l')}</g><g transform="translate(74 60)"><circle r="40" fill="#bdeaf2" fill-opacity=".7" stroke="${INK}" stroke-width="11"/><path d="M29 29l30 30" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M-18-12q6-12 18-13" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>`), []);
-  const search = async () => { if (busy) return; setBusy(true); const r = await restore(); setBusy(false); if (r) go({ n: 'oldu' }); else go({ n: 'geriyukle', fail: r === null }, { quiet: true }); };
-  return <State name="geriyukle" art={art} title={t(fail ? 'buy.noStore' : 'buy.noneTitle')} text={t(fail ? 'buy.noStoreText' : 'buy.noneText')} btn={busy ? t('buy.working') : t('buy.search')} onBtn={() => void search()} link={getSave().full ? t('ui.backToMap') : t('buy.seeFull')} onLink={() => go(getSave().full ? { n: 'harita' } : { n: 'satinal' })} />;
+  const v = useSave(), [ilk] = useState(v.full), [busy, setBusy] = useState(false), art = useMemo(() => S('-130 -120 260 250', 270, 260, `<g transform="translate(-14 6) scale(.820)">${head('l')}</g><g transform="translate(74 60)"><circle r="40" fill="#bdeaf2" fill-opacity=".7" stroke="${INK}" stroke-width="11"/><path d="M29 29l30 30" stroke="${INK}" stroke-width="16" stroke-linecap="round"/><path d="M-18-12q6-12 18-13" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/></g>`), []);
+  // Bu ekran açıkken başka cihazdaki satın alma ya da aile onayı gelirse kendiliğinden açılır.
+  useEffect(() => { if (v.full && !ilk && !busy) go({ n: 'oldu' }, { quiet: true }); }, [v.full, ilk, busy]);
+  const search = async () => { if (busy) return; setBusy(true); const r = await restore(); setBusy(false); if (r === 'iptal') return; if (r) go({ n: 'oldu' }); else go({ n: 'geriyukle', fail: r === null }, { quiet: true }); };
+  return <State name="geriyukle" art={art} title={t(fail ? 'buy.noStore' : 'buy.noneTitle')} text={t(fail ? 'buy.noStoreText' : 'buy.noneText')} btn={busy ? t('buy.working') : t('buy.search')} onBtn={() => void search()} link={v.full ? t('ui.backToMap') : t('buy.seeFull')} onLink={() => go(v.full ? { n: 'harita' } : { n: 'satinal' })} />;
 }
 export function Oldu() {
   const v = useSave(), rtl = rtlNow(), art = useMemo(() => dayRays(300) + cluster(195, 300, 0.9) + confetti(26, 500), []);

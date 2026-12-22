@@ -1,0 +1,7 @@
+// scripts/ios-ayar.mjs yazar, elle değiştirme.
+PRODUCT_BUNDLE_IDENTIFIER = com.digiones.tosbi
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+TOSBI_AD = Tosbi
+TOSBI_URUN = tosbi_full
+TOSBI_SITE = tosbi.yula.co

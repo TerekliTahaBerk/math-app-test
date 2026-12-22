@@ -1,0 +1,23 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "ar" : { "stringUnit" : { "state" : "translated", "value" : "توسبي" } },
+        "de" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "en" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "es" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "id" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "it" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "nl" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "pl" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "pt-BR" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "tr" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } },
+        "vi" : { "stringUnit" : { "state" : "translated", "value" : "Tosbi" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}

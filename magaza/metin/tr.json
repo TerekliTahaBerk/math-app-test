@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: Matematik Dükkânı",
+ "alt": "Toplamadan saate, adım adım",
+ "tanitim": "Sırtında kasaba taşıyan kaplumbağa Tosbi ile yedi dükkân işlet. Her sipariş bir matematik sorusu, her yanlışın bir açıklaması var.",
+ "anahtar": "toplama,çıkarma,çarpma,bölme,kesir,saat,ilkokul,çarpım tablosu,örüntü,sayılar",
+ "aciklama": "Tosbi dev bir kaplumbağa. Sırtında küçük bir kasaba, kasabada yedi dükkân var. Çocuğunuz dükkânları işletir, her müşterinin siparişi bir matematik sorusudur.\n\nNeler öğrenir\n• Manav: toplama\n• Kasa: para üstü vererek çıkarma\n• Yumurta deposu: sıra sıra dizerek çarpma\n• Kurabiye köşesi: eşit paylaştırarak bölme\n• Pizza fırını: kesirler\n• Saat kulesi: saat okuma\n• Vitrin: örüntüler ve şekiller\n\nYanlış yapınca\nKırmızı çarpı yok. Tosbi yanlışın nedenini gösterir, çocuk aynı siparişi yeniden dener.\n\nVeli bölümü\nHangi konuda ilerlediğini, nerede takıldığını ve evde yapabileceğiniz üç dakikalık bir etkinliği görürsünüz.\n\nÜcretsiz bölüm ve tam sürüm\n13 seviye ücretsiz: Manav’ın tamamı ve diğer altı dükkânın ilk seviyesi. Kalan 36 seviye tek seferlik bir satın alımla açılır. Abonelik ve reklam yok.",
+ "cap": [
+  "Kabuğun üstünde bir matematik kasabası",
+  "Toplamayı manavda öğrenir",
+  "Kesri pizza dilimiyle görür",
+  "Kolları çevirir, saati okur",
+  "Yanlışın nedenini anlatır",
+  "Nerede takıldığını görürsünüz"
+ ],
+ "urunAd": "Tosbi tam sürüm",
+ "urunAciklama": "36 seviyeyi açar. Tek ödeme, abonelik yok.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Gizlilik",
+   "sartlar": "Kullanım şartları",
+   "destek": "Destek",
+   "dil": "Dil"
+  },
+  "magazada": "App Store’da gör",
+  "yakinda": "Yakında App Store’da",
+  "guncel": "Son güncelleme: 22 Aralık 2026",
+  "gizlilik": {
+   "baslik": "Gizlilik politikası",
+   "ozet": "Tosbi çocuğunuz hakkında hiçbir bilgi toplamaz. Hesap, reklam ve izleme yok.",
+   "bolum": [
+    [
+     "Cihazda duran bilgiler",
+     [
+      "Uygulama şunları yalnız sizin cihazınıza yazar: seçilen dil ve karakter, geçilen seviyeler, yıldızlar ve altınlar, oynanan gün ve dakika, hangi tür yanlışların yapıldığı ve ayarlar. Veli bölümündeki haftalık rapor bunlardan hazırlanır.",
+      "Bu bilgiler bize ya da başka birine gönderilmez. Çocuğunuzun adını, yaşını, fotoğrafını ya da konumunu sormayız."
+     ]
+    ],
+    [
+     "Satın alma",
+     [
+      "Tam sürümü Apple satar. Ödeme bilgilerinizi görmeyiz. Uygulama, mağazadan yalnız ürünün fiyatını ve tam sürümün alınıp alınmadığını öğrenir. Apple bize kim olduğunuzu göstermeyen toplu satış raporları verir."
+     ]
+    ],
+    [
+     "İnternet kullanımı",
+     [
+      "Oyun internetsiz çalışır. Uygulama yalnız satın alma ve geri yükleme sırasında Apple’ın mağazasına bağlanır. Bu sitenin sayfaları, veli bölümünden siz açarsanız açılır."
+     ]
+    ],
+    [
+     "Reklam ve izleme",
+     [
+      "Uygulamada reklam, analiz aracı ve başka şirketlerin izleme kodu yoktur."
+     ]
+    ],
+    [
+     "Bilgileri silme",
+     [
+      "Veli bölümündeki {ayarlar} ekranından “{sifirla}” ile oyun kaydını silebilirsiniz. Uygulamayı silerseniz bütün kayıt silinir. Cihazınızı yedekliyorsanız yedeğin içinde bir kopya kalabilir; onu cihazınızın yedek ayarlarından yönetirsiniz."
+     ]
+    ],
+    [
+     "Bize yazarsanız",
+     [
+      "Destek için e-posta gönderirseniz adresinizi ve mesajınızı yalnız size cevap vermek için kullanırız. Yazışmayı silmemizi istediğinizde sileriz."
+     ]
+    ],
+    [
+     "Bu site",
+     [
+      "Sitede çerez ve izleme kodu yoktur."
+     ]
+    ],
+    [
+     "Değişiklikler ve iletişim",
+     [
+      "Bu metin değişirse yeni hâli bu sayfada, tarihiyle birlikte yayımlanır. Sorularınız için: {mail}. Uygulamanın sorumlusu, App Store sayfasında satıcı olarak görünen geliştiricidir."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Kullanım şartları",
+   "ozet": "Tosbi’yi indirip kullandığınızda bu şartlar geçerlidir.",
+   "bolum": [
+    [
+     "Kimler için",
+     [
+      "Tosbi 6-8 yaş çocuklar içindir. Uygulamayı bir ebeveyn ya da vasi indirir; satın almayı ve ayarları o yönetir."
+     ]
+    ],
+    [
+     "Ücretsiz bölüm ve tam sürüm",
+     [
+      "13 seviye ücretsizdir: Manav’ın tamamı ve diğer altı bölgenin ilk seviyesi. Kalan 36 seviye tek seferlik bir satın almayla açılır. Abonelik yoktur, kendiliğinden yenilenen bir ödeme yoktur. Fiyatı ödemeden önce uygulamada görürsünüz.",
+      "Aynı mağaza hesabını kullandığınız cihazlarda “{geriYukle}” ile tam sürümü yeniden ödemeden açarsınız."
+     ]
+    ],
+    [
+     "İade",
+     [
+      "Ödemeyi Apple alır, iade isteğine de Apple karar verir. İsteğinizi {iade} adresinden iletebilirsiniz. İade edilirse 36 seviye yeniden kapanır, çocuğunuzun yıldızları kalır."
+     ]
+    ],
+    [
+     "Kullanım hakkı",
+     [
+      "Uygulamayı kendi cihazlarınızda, kişisel amaçla kullanabilirsiniz. Çizimleri, metinleri ve kodu izin almadan kopyalayamaz ya da satamazsınız. Bunların dışında {eula} geçerlidir."
+     ]
+    ],
+    [
+     "Sorumluluk",
+     [
+      "Tosbi alıştırma yaptırır; okulun ya da öğretmenin yerine geçmez. Uygulamanın düzgün çalışması için çalışırız ama hiç hata çıkmayacağını garanti edemeyiz. Yasaların size tanıdığı tüketici hakları saklıdır."
+     ]
+    ],
+    [
+     "İletişim",
+     [
+      "Sorularınız için: {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Destek",
+   "ozet": "Bir sorun mu var? Bize yazın: {mail}",
+   "yaz": "E-postanıza cihazınızın modelini ve ne olduğunu yazarsanız daha çabuk yardım ederiz. Çocuğunuzun adını yazmanız gerekmez.",
+   "bolum": [
+    [
+     "Tam sürümü aldım ama seviyeler kapalı",
+     [
+      "Veli bölümüne girin, {ayarlar} ekranını açın ve “{geriYukle}” satırına dokunun. Satın alırken kullandığınız mağaza hesabıyla giriş yapmış olmanız gerekir."
+     ]
+    ],
+    [
+     "Veli bölümüne nasıl girerim?",
+     [
+      "Haritadaki “{veli}” düğmesine dokunun. Ekranda yazıyla üç sayı görürsünüz. Onlara sırayla dokunun."
+     ]
+    ],
+    [
+     "Onay bekliyor yazıyor",
+     [
+      "Satın alma isteği ailenizin düzenleyicisine gitti. Onaylandığında bütün bölgeler kendiliğinden açılır."
+     ]
+    ],
+    [
+     "Ses çıkmıyor",
+     [
+      "Telefonun sessiz modunu ve ses düzeyini kontrol edin. Sonra {ayarlar} ekranında “{efekt}” ayarının açık olduğuna bakın."
+     ]
+    ],
+    [
+     "Dili nasıl değiştiririm?",
+     [
+      "Veli bölümünde {ayarlar} ekranını açın ve dil satırına dokunun. Arapçada ١٢٣ ya da 123 rakamlarını da seçebilirsiniz."
+     ]
+    ],
+    [
+     "Yeni telefona geçtim, ilerleme gelmedi",
+     [
+      "Oyun kaydı yalnız cihazda durur. Yeni telefonu eskisinin yedeğinden kurarsanız kayıt da gelir. Tam sürüm ise “{geriYukle}” ile her zaman geri gelir."
+     ]
+    ],
+    [
+     "Süreyi sınırlamak istiyorum",
+     [
+      "{ayarlar} ekranındaki “{sure}” ayarından 10, 20, 30 ya da 45 dakika seçin. Süre dolunca Tosbi uyur; isterseniz veli kapısından 10 dakika eklersiniz."
+     ]
+    ],
+    [
+     "Ödememi geri almak istiyorum",
+     [
+      "İadeyi Apple yapar. {iade} adresinden isteyebilirsiniz."
+     ]
+    ]
+   ]
+  }
+ }
+}

@@ -3,14 +3,14 @@ import type { Page } from '@playwright/test';
 import { ac, dok, kayit, seviyeler } from './oyuncu';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-interface Sahte { satin?: string; geri?: boolean | 'hata'; fiyat?: string | null }
+interface Sahte { satin?: string; geri?: boolean | 'hata' | 'iptal'; fiyat?: string | null }
 /** Uygulamaya sahte mağaza takar; olaylar window.__olay ile gönderilir. */
 const magaza = (p: Page, m: Sahte) => p.addInitScript((x) => {
   const w = window as any; w.__cagri = []; w.__acik = false; w.__m = x;
   w.__sahteMagaza = {
     urun: () => { w.__cagri.push('urun'); return w.__m.fiyat === null ? Promise.reject(new Error('yok')) : Promise.resolve({ fiyat: w.__m.fiyat ?? '199,99 ₺' }); },
     satinAl: () => { w.__cagri.push('satinAl'); const durum = w.__m.satin ?? 'tamam'; if (durum === 'tamam') w.__acik = true; return new Promise((r) => setTimeout(() => r({ durum }), 60)); },
-    geriYukle: () => { w.__cagri.push('geriYukle'); if (w.__m.geri === 'hata') return Promise.reject(new Error('ağ')); if (w.__m.geri) w.__acik = true; return Promise.resolve({ acik: !!w.__m.geri }); },
+    geriYukle: () => { w.__cagri.push('geriYukle'); if (w.__m.geri === 'hata') return Promise.reject(new Error('ağ')); if (w.__m.geri === 'iptal') return Promise.resolve({ acik: false, iptal: true }); if (w.__m.geri) w.__acik = true; return Promise.resolve({ acik: !!w.__m.geri }); },
     durum: () => Promise.resolve({ acik: w.__acik }),
     ac: ({ url }: { url: string }) => { w.__cagri.push(url); return Promise.resolve(); },
     addListener: (_: string, f: (d: { acik: boolean }) => void) => { w.__olay = f; return Promise.resolve({ remove: () => Promise.resolve() }); },
@@ -54,6 +54,15 @@ test('geri yükleme: bulunmazsa ve mağazaya ulaşılamazsa ayrı ayrı söyleni
   const yok = await page.locator('[data-ekran="geriyukle"] h1').innerText();
   await page.evaluate(() => { (window as any).__m.geri = 'hata'; }); await dok(page, 'ana');
   await expect.poll(() => page.locator('[data-ekran="geriyukle"] h1').innerText()).not.toBe(yok);
+});
+test('geri yükleme: mağaza girişinden vazgeçilirse satın alma ekranında kalınır', async ({ page }) => {
+  await magaza(page, { geri: 'iptal' }); await yoldan(page); await dok(page, 'geri-yukle');
+  await expect.poll(() => page.evaluate(() => (window as any).__cagri.includes('geriYukle'))).toBe(true);
+  await page.waitForTimeout(600); await ekran(page, 'satinal'); await expect(page.locator('[data-id="satin-al"]')).toBeEnabled(); expect((await kayit(page)).full).toBe(false);
+});
+test('geri yükleme: bulunamadı ekranındayken başka cihazdan alım gelirse kendiliğinden açılır', async ({ page }) => {
+  await magaza(page, { geri: false }); await yoldan(page); await dok(page, 'geri-yukle'); await ekran(page, 'geriyukle');
+  await page.evaluate(() => (window as any).__olay({ acik: true })); await ekran(page, 'oldu'); expect((await kayit(page)).full).toBe(true);
 });
 test('iade: hak geri alınınca ücretli seviyeler yeniden kilitlenir, yıldızlar kalır', async ({ page }) => {
   await magaza(page, {}); await ac(page, { full: true, stars: { '2-1': 3, '2-2': 2 } }, { n: 'yol', r: 1 });

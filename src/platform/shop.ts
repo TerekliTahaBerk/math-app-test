@@ -7,7 +7,7 @@ export type BuyResult = 'tamam' | 'bekliyor' | 'iptal' | 'olmadi';
 export interface Magaza {
   urun(): Promise<{ fiyat: string }>;
   satinAl(): Promise<{ durum: BuyResult }>;
-  geriYukle(): Promise<{ acik: boolean }>;
+  geriYukle(): Promise<{ acik: boolean; iptal?: boolean }>;
   durum(): Promise<{ acik: boolean }>;
   ac(o: { url: string }): Promise<void>;
   addListener(e: 'degisti', f: (d: { acik: boolean }) => void): Promise<PluginListenerHandle>;
@@ -28,6 +28,6 @@ export const startShop = async () => {
 export const refreshShop = async () => { try { apply((await shop().durum()).acik); } catch { /* ulaşılamazsa son bilinen durum kalır */ } };
 export const getPrice = async (): Promise<string | null> => { try { return (await shop().urun()).fiyat || null; } catch { return null; } };
 export const buy = async (): Promise<BuyResult> => { try { const r = await shop().satinAl(); if (r.durum === 'tamam') apply(true); return r.durum; } catch { return 'olmadi'; } };
-/** true bulundu, false bu hesapta yok, null mağazaya ulaşılamadı. */
-export const restore = async (): Promise<boolean | null> => { try { const r = await shop().geriYukle(); apply(r.acik); return r.acik; } catch { return null; } };
+/** true bulundu, false bu hesapta yok, null mağazaya ulaşılamadı, 'iptal' mağaza girişinden vazgeçildi. */
+export const restore = async (): Promise<boolean | null | 'iptal'> => { try { const r = await shop().geriYukle(); if (r.iptal) return 'iptal'; apply(r.acik); return r.acik; } catch { return null; } };
 export const openLink = (url: string) => void shop().ac({ url }).catch(() => undefined);
