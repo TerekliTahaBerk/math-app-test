@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://tosbi.91.99.118.96.sslip.io/sitemap.xml
+Sitemap: https://tosbi.digiones.com/sitemap.xml

@@ -50,7 +50,7 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Site betiksiz ve çerezsiz düz HTML'dir; dili yalnız tarayıcının dil başlığından seçer, erişim kaydı tutmaz.
 - Uygulama yayına girene kadar sitede "Yakında App Store'da" yazar (`uygulama.json` içine `"yayinda": true` konunca bağlantıya döner).
 - Site herkese açık depodan yayınlanıyor; GitHub uygulamasına yeni erişim verilmedi. Depo gizliye alınırsa Coolify'daki kaynağa erişim tanımlanmalı. Güncelleme elle: Coolify'da `tosbi-site` > Deploy.
-- `yula.co` adresi çözülmediği için Coolify sunucusunun `sslip.io` adresi kullanıldı. Kendi alan adınız gelince `uygulama.json` içindeki `site` değişir, uygulama yeniden derlenir.
+- `yula.co` adresi çözülmüyor; `tosbi.digiones.com` zaten sunucuya çözüldüğü için GOREV.md'deki sıraya göre o kullanıldı (DNS'e dokunulmadı). Coolify'ın `sslip.io` adresi de yedek olarak çalışır. Adres `uygulama.json` içindeki `site` alanından değişir.
 
 ## Cila
 - Ses dosyaları cümleye göre adlandırılır; tekrar oyununda sayılar rastgele olduğu için sipariş ve ders sesi yalnız ilk oyundaki 203 siparişte çalar.

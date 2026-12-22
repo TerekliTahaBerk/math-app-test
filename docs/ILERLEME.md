@@ -8,7 +8,7 @@
 | 3 Ödeme ve veli | bitti | 12 sahte mağaza testi; simülatörde gerçek StoreKit ile satın alma, vazgeçme, bekleyen onay, hata, geri yükleme, iade: 6/6 |
 | 4 12 dil | bitti | 12 dil x 3 boy x bütün ekranlar: taşma ve eksik çeviri 0; Arapça 91 ekrana gözle bakıldı, iki kusur düzeltildi; mağaza ve site metinleri 12 dilde |
 | 5 Cila | bitti | VoiceOver adları 12 dilde (12 test), iPad yatay/bölünmüş 9 pencere x 3 dil (27 test), açılış 1,5-2,0 sn (Debug, simülatör), uygulama sürecinin ağ bağlantısı yok, `ses/satirlar.csv` 796 cümle x 12 dil |
-| 6 Site | bitti | https://tosbi.91.99.118.96.sslip.io : 48 sayfa 200, HTTPS dışarıdan doğrulandı |
+| 6 Site | bitti | https://tosbi.digiones.com : 48 sayfa 200, HTTPS dışarıdan doğrulandı |
 | 7 TestFlight | | |
 | 8 Mağaza sayfası | | |
 | 9 Bağımsız denetim | | |
