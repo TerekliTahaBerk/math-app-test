@@ -1,0 +1,16 @@
+Tosbi is an offline maths game for children aged 6 to 8. There is no account, no sign-in, no ads, no analytics and no third-party SDK. The app does not collect any data. Progress is stored only on the device.
+
+HOW TO REACH THE PARENTS' AREA (PARENTAL GATE)
+1. Open the app, choose a language and a character, and go through the short story.
+2. On the map, tap "Parents" at the bottom right.
+3. The gate shows three digits written as words, for example "four, seven, two". Tap those digits in that order on the keypad (4, 7, 2).
+4. Tap "Go to the parents' area". The digits are random each time.
+
+WHERE THE PURCHASE IS
+In the parents' area, tap "See the full version". The payment screen shows the price from the App Store and a "Restore purchase" button. Restore is also in the settings inside the parents' area. There is one product: tosbi_full, a non-consumable. There is no subscription. Children's screens show no price, no buy button and no external links. Links to the privacy policy, terms and support page are only behind the gate.
+
+WHAT IS FREE
+13 of the 49 levels are free: all 7 levels of the first shop (the fruit stall) and the first level of each of the other 6 shops. The full version opens the other 36 levels.
+
+LANGUAGES
+The app has its own language picker with 12 languages. It can be changed at any time in the settings inside the parents' area.

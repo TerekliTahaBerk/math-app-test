@@ -6,6 +6,7 @@ eval "$(node -e 'import("./scripts/asc.mjs").then(({kimlik})=>{const k=kimlik();
 K=(-allowProvisioningUpdates -authenticationKeyPath "$YOL" -authenticationKeyID "$KID" -authenticationKeyIssuerID "$ISS")
 gizle() { sed -e "s/$KID/ANAHTAR/g" -e "s/$ISS/ISSUER/g"; }
 npm run ios >/dev/null
+PROFIL=$(node scripts/profil.mjs)
 if [ "${1:-}" != yukle ]; then
   rm -rf "$B/Tosbi.xcarchive"
   xcodebuild archive -project ios/App/App.xcodeproj -scheme Tosbi -configuration Release -destination "generic/platform=iOS" -archivePath "$B/Tosbi.xcarchive" "${K[@]}" 2>&1 | gizle > "$B/arsiv.log" || { grep -E "error:|ARCHIVE" "$B/arsiv.log"; exit 1; }
@@ -14,6 +15,6 @@ fi
 cat > "$B/cikis.plist" <<P
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>${HEDEF:-upload}</string><key>teamID</key><string>G2FJ8944LT</string><key>signingStyle</key><string>automatic</string><key>uploadSymbols</key><true/><key>manageAppVersionAndBuildNumber</key><false/></dict></plist>
+<plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>${HEDEF:-upload}</string><key>teamID</key><string>G2FJ8944LT</string><key>signingStyle</key><string>manual</string><key>signingCertificate</key><string>Apple Distribution</string><key>provisioningProfiles</key><dict><key>com.digiones.tosbi</key><string>$PROFIL</string></dict><key>uploadSymbols</key><true/><key>manageAppVersionAndBuildNumber</key><false/></dict></plist>
 P
 xcodebuild -exportArchive -archivePath "$B/Tosbi.xcarchive" -exportOptionsPlist "$B/cikis.plist" -exportPath "$B/cikis" "${K[@]}" 2>&1 | gizle | tee "$B/yukle.log" | grep -E "error|EXPORT|Upload|Progress" | tail -12
