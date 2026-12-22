@@ -71,3 +71,4 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Yaş yanıtlarının hepsi "yok": şiddet, reklam, sohbet, kullanıcı içeriği, serbest web erişimi bulunmuyor. Veli kapısı "ebeveyn denetimi" sayılmadı.
 - Dağıtım Çin dışında 174 ülke; Çin'in istediği yayın belgeleri yok, belge çıkarsa ülke yeniden açılır. AB için gereken satıcı (DSA) beyanı kullanıcıya bırakıldı.
 - İnceleme iletişimi e-postası olarak destek adresi kullanılır; telefon depoya yazılmaz.
+- İncelemeye gönderme: ilk talimattaki yasağı kullanıcı 22 Aralık'ta kaldırdı. Tarayıcı oturumu düştüğü için `tosbi_full` taslağa API ile eklendi ve gönderim API ile yapıldı. AB satıcı beyanı hukuki olduğu için verilmedi.

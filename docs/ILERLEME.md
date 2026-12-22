@@ -10,7 +10,7 @@
 | 5 Cila | bitti | VoiceOver adları 12 dilde (12 test), iPad yatay/bölünmüş 9 pencere x 3 dil (27 test), açılış 1,5-2,0 sn (Debug, simülatör), uygulama sürecinin ağ bağlantısı yok, `ses/satirlar.csv` 799 cümle x 12 dil |
 | 6 Site | bitti | https://tosbi.digiones.com : 48 sayfa 200, HTTPS dışarıdan doğrulandı |
 | 7 TestFlight | bitti | 1.0.0 (1) yüklendi, VALID, iç test grubunda yayında ve sürüme bağlı |
-| 8 Mağaza sayfası | telefon ve AB satıcı beyanı hariç bitti | `node scripts/magaza-dogrula.mjs`: 13 yerel, 234/234 görsel, 0 fark; ürün READY_TO_SUBMIT |
+| 8 Mağaza sayfası | gönderildi | 1.0.0 (1) ve `tosbi_full` WAITING_FOR_REVIEW; AB satıcı beyanı kullanıcıda |
 | 9 Bağımsız denetim | bitti | Denetçinin bulduğu 7 kusur ve son kontrolde çıkan 1 kusur düzeltildi, her biri için test yazıldı; bütün testler son kodla yeniden koşuldu (246 dokunma testi, 268 birim testi) |
 
 ## Test komutları
