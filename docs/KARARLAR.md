@@ -73,8 +73,8 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - İnceleme iletişimi e-postası olarak destek adresi kullanılır; telefon depoya yazılmaz.
 - İncelemeye gönderme: ilk talimattaki yasağı kullanıcı 22 Aralık'ta kaldırdı. Tarayıcı oturumu düştüğü için `tosbi_full` taslağa API ile eklendi ve gönderim API ile yapıldı. AB satıcı beyanı hukuki olduğu için kullanıcıya bırakıldı; aynı gün kendisi verdi.
 
-## 1.0.1 hazırlığı
-Bunlar 1.0.0 gönderildikten sonra yapıldı; incelemedeki 1.0.0 (1) içinde yoktur.
+## Derleme 2 (1.0.0)
+Bunlar 1.0.0 (1) gönderildikten sonra yapıldı. Önce 1.0.1 için düşünülmüştü; 1.0.0 (2) ile yüklendi.
 - Yarıda kalan seviye kayda yazılır: uygulama kapansa da çocuk aynı sayılarla kaldığı siparişten sürer, hataları ve altını korunur. "Devam et" önce o seviyeye götürür.
 - Çocuk duraklatma menüsünden kendi çıkarsa ya da sınavı kaybederse seviye eskisi gibi baştan başlar.
 - Çizilemeyen bir ekrandan haritaya dönülünce yarım seviye bırakılır; yoksa "Devam et" aynı bozuk ekrana geri götürebilirdi.
@@ -85,5 +85,6 @@ Bunlar 1.0.0 gönderildikten sonra yapıldı; incelemedeki 1.0.0 (1) içinde yok
 - Süs alma düğmesi iki satıra inerse sayı ile para adı birlikte iner; İspanyolca, Fransızca, İtalyanca, Portekizce ve Felemenkçede "80" üstte, "monedas" altta kalıyordu.
 - Dil testi süslere yanlış adla baktığı için o adımı sessizce atlıyordu; şimdi 12 süsün hepsine dokunuyor ve bulamazsa düşüyor.
 - Sürüm numarası değiştirilmedi: 1.0.0 reddedilirse aynı sürümün 2. derlemesi, onaylanırsa 1.0.1 olarak yüklenir.
-- Apple'ın 22 Aralık'taki reddi yalnız bilgi istiyordu. Kullanıcı yeni derleme yerine yanıt göndermeyi seçti; düzeltmeler 1.0.1'e kaldı.
-- Yanıtlar yüklenen arşivden doğrulandı: yalnız Apple kitaplıkları ve açık kaynak Capacitor var. İnceleme notundaki "no third-party SDK" cümlesi sonraki gönderimde Capacitor'ı da anacak biçimde düzeltilmeli.
+- Apple'ın 22 Aralık'taki reddi yalnız bilgi istiyordu. Kullanıcı önce yalnız yanıt göndermeyi seçti; on saat sonra durum değişmeyince "Yükle ve gönder" dedi ve 1.0.0 (2) yeniden gönderildi.
+- Yanıtlar yüklenen arşivden doğrulandı: yalnız Apple kitaplıkları ve açık kaynak Capacitor var. İnceleme notundaki "no third-party SDK" cümlesi Capacitor'ı açıkça anacak biçimde düzeltildi.
+- Yeniden gönderme yolu: yeni derleme sürüme bağlanır, sürüm sayfasında **Update Review**, sonra gönderim sayfasında **Resubmit to App Review**. Yalnız yanıt yazmak düğmeyi açmıyor.

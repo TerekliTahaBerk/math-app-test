@@ -1,9 +1,9 @@
 # Tosbi raporu (22 Aralık 2026)
 
-**Durum:** Tosbi 1.0.0 (1) ve `tosbi_full` ürünü 22 Aralık 2026 09.04'te Apple incelemesine gönderildi. Apple 10.05'te sürümü "Rejected" yapıp çocuk kategorisi için otomatik dört soru sordu (analitik, reklam, veri paylaşımı, veri toplama); hata bildirmedi. Yanıt 10.46'da gönderildi. Sayfada durum hâlâ "Unresolved Issues"; Apple'ın dönüşü bekleniyor.
+**Durum:** Tosbi 1.0.0 (2) ve `tosbi_full` ürünü 22 Aralık 2026'da Apple incelemesinde sırada (Waiting for Review). İlk gönderimde (09.04, derleme 1) Apple yalnız çocuk kategorisi için dört gizlilik sorusu sordu, hata bildirmedi. Sorular 10.46'da yanıtlandı; düzeltilmiş derleme 2 aynı akşam yüklenip yeniden gönderildi.
 
 ## Bağlantılar
-- TestFlight: **1.0.0, derleme 1** (22 Aralık 2026'da işlendi, 21 Mart 2027'ye kadar geçerli). "Ic test" grubunda yayında; telefonuna kuruldu.
+- TestFlight: **1.0.0, derleme 2** (22 Aralık 2026'da işlendi, 22 Mart 2027'ye kadar geçerli). "Ic test" grubunda yayında. Telefonunda derleme 1 kuruluydu; TestFlight'tan güncelle.
 - App Store Connect: https://appstoreconnect.apple.com/apps/6850413981/distribution/ios/version/inflight
 - Site: https://tosbi.digiones.com (gizlilik: `/tr/privacy/`, destek: `/tr/support/`)
 
@@ -27,10 +27,10 @@ Hepsi denetim düzeltmelerinden sonra, son kodla yeniden koşuldu.
 
 Açılış süresi simülatörde 1,5-2,0 saniye. Uygulama sürecinin ağ bağlantısı yok.
 
-StoreKit testlerinden ikisi (hata, geri yükleme) Mac çok yüklüyken takıldı: simülatörün mağaza hizmeti isteği ödemeye geçirmedi. Simülatör yeniden açılınca altısı da geçti.
+StoreKit testleri Mac çok yüklüyken düşebiliyor: simülatörün mağaza hizmeti zaman aşımına uğruyor, uygulama o sırada doğru biçimde "mağaza bekleniyor" diyor. Derleme 2 öncesinde de ilk koşuda beşi böyle düştü; Mac sakinleşince aynı derlemede altısı da geçti.
 
-## Sonraki sürüm için hazır olanlar (1.0.1)
-Aşağıdakiler kodda düzeltildi ama **incelemedeki 1.0.0 (1) içinde yok**; yeni yükleme gerekir.
+## Derleme 2'de düzelenler
+Bunlar ilk gönderimden sonra yapıldı ve incelemedeki 1.0.0 (2) içinde var.
 - Uygulama seviye ortasında kapanınca çocuk kaldığı siparişten sürüyor.
 - Bütün bölgeler bitince "Devam et" yıldızı eksik seviyeye götürüyor.
 - Dükkânım'daki halı bütünüyle görünüyor.
@@ -39,7 +39,7 @@ Aşağıdakiler kodda düzeltildi ama **incelemedeki 1.0.0 (1) içinde yok**; ye
 - Süs alma düğmesinde sayı ile para adı artık ayrı satırlara düşmüyor.
 - Simülatörde (iOS 26.5) denendi: eski kayıt yeni sürümde açıldı, seviye ortasında zorla kapatılan uygulama aynı siparişten sürdü.
 
-Testler bu kodla: 258 dokunma, 287 birim, 0 hata. Simülatördeki gerçek StoreKit testleri yeniden koşulmadı; ödeme kodu değişmedi. Yüklemeden önce bir kez daha koşulmalı.
+Testler bu kodla: 258 dokunma, 287 birim, 6 gerçek StoreKit, 0 hata.
 
 ## Bağımsız denetim
 Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane daha çıktı. Sekizi de düzeltildi:
@@ -61,7 +61,7 @@ Uygulamayı yapmamış ayrı bir denetçi 7 kusur buldu, son kontrolde bir tane 
 **Boş olan yok.** İnceleme iletişim bilgisi girildi, AB (DSA) beyanını kullanıcı verdi (22 Aralık 2026, Active). `tosbi_full` sürümle aynı gönderimde. 174 ülke satışa hazır, yalnız Çin kapalı.
 
 ## İmza nasıl yapıldı
-`mathkids-build` anahtar zincirinin parolası bilinmediği için, senin izninle `~/.appstoreconnect/signing/dist.key` ile geçici bir zincir kuruldu ve yükleme bitince kaldırıldı. Yeni sertifika açılmadı. Sonraki yüklemede de aynı yol gerekir. Nisan 2027'den sonraki yüklemeler Xcode 27 istiyor.
+`mathkids-build` anahtar zincirinin parolası bilinmediği için, senin izninle `~/.appstoreconnect/signing/dist.key` ile geçici bir zincir kuruldu ve yükleme bitince kaldırıldı. Yeni sertifika açılmadı. Derleme 2 de senin ikinci izninle aynı yolla imzalandı, geçici zincir yine kaldırıldı. Sonraki yüklemede de aynı yol ve yeni izin gerekir. Nisan 2027'den sonraki yüklemeler Xcode 27 istiyor.
 
 ## Bilinen eksikler
 - Fiziksel iPhone'da denenmedi; titreşim ve sessiz anahtarı yalnız gerçek cihazda anlaşılır. iOS 27'de de denenmedi, simülatör testleri iOS 26.5'te yapıldı.
