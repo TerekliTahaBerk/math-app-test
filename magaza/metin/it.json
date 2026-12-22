@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: matematica in negozio",
+ "alt": "Dalle addizioni all’orologio",
+ "tanitim": "Sette negozi da gestire sul guscio di Tosbi, la tartaruga gigante. Ogni ordine è un piccolo problema di matematica e ogni errore viene spiegato.",
+ "anahtar": "sottrazioni,moltiplicazioni,divisioni,frazioni,tabelline,scuola primaria,elementari,calcolo,numeri",
+ "aciklama": "Tosbi è una tartaruga gigante. Sul guscio porta una piccola città con sette negozi. A gestirli sono i bambini, e l’ordine di ogni cliente è un piccolo problema di matematica.\n\nChe cosa si impara\n• Fruttivendolo: le addizioni\n• Cassa: le sottrazioni, dando il resto\n• Deposito uova: le moltiplicazioni, mettendo le uova in fila\n• Biscotteria: le divisioni, facendo parti uguali\n• Pizzeria: le frazioni\n• Torre delle ore: leggere l’ora\n• Vetrina: le sequenze e le forme\n\nQuando la risposta è sbagliata\nNiente X rossa sullo schermo. Tosbi fa vedere da dove nasce l’errore, poi si riprova con lo stesso ordine.\n\nArea genitori\nVedi in quali argomenti ci sono progressi e dove ci sono difficoltà. Trovi anche un’attività di tre minuti da fare a casa.\n\nParte gratuita e versione completa\n13 livelli sono gratuiti: tutti quelli del Fruttivendolo e il primo livello degli altri sei negozi. I restanti 36 livelli si aprono con un unico acquisto. Niente abbonamento, niente pubblicità.",
+ "cap": [
+  "Una città di numeri su un guscio",
+  "Le addizioni dal fruttivendolo",
+  "Le frazioni con le fette di pizza",
+  "Girare le lancette, leggere l’ora",
+  "Tosbi spiega da dove nasce l’errore",
+  "Vedi dove ci sono difficoltà"
+ ],
+ "urunAd": "Versione completa di Tosbi",
+ "urunAciklama": "36 livelli, acquisto unico senza abbonamento.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Privacy",
+   "sartlar": "Condizioni d’uso",
+   "destek": "Assistenza",
+   "dil": "Lingua"
+  },
+  "magazada": "Vedi su App Store",
+  "yakinda": "Presto su App Store",
+  "guncel": "Ultimo aggiornamento: 22 dicembre 2026",
+  "gizlilik": {
+   "baslik": "Informativa sulla privacy",
+   "ozet": "Tosbi non raccoglie nessuna informazione sui bambini. Niente account, niente pubblicità, niente tracciamento.",
+   "bolum": [
+    [
+     "Che cosa resta sul dispositivo",
+     [
+      "L’app salva queste informazioni solo sul tuo dispositivo: la lingua e il personaggio scelti, i livelli completati, le stelle, le monete e le decorazioni, i giorni e i minuti di gioco, i tipi di errore, le impostazioni e se la versione completa è attiva. Servono a preparare il riepilogo settimanale nell’area genitori.",
+      "Queste informazioni non vengono inviate né a noi né ad altri. Non chiediamo nome, età, foto o posizione di chi gioca."
+     ]
+    ],
+    [
+     "Acquisto",
+     [
+      "La versione completa è venduta da Apple. Noi non vediamo i tuoi dati di pagamento. L’app chiede ad App Store solo il prezzo della versione completa e se è stata acquistata. Apple ci fornisce rapporti di vendita complessivi, che non rivelano chi sei."
+     ]
+    ],
+    [
+     "Uso di internet",
+     [
+      "Il gioco funziona senza internet. L’app si collega solo ad App Store: per controllare se la versione completa è stata acquistata, per mostrarne il prezzo e per l’acquisto o il ripristino. Le pagine di questo sito si aprono solo se le apri tu dall’area genitori."
+     ]
+    ],
+    [
+     "Pubblicità e tracciamento",
+     [
+      "Nell’app non ci sono né pubblicità, né strumenti di analisi, né codici di tracciamento di altre aziende."
+     ]
+    ],
+    [
+     "Cancellare i dati",
+     [
+      "Nell’area genitori apri la schermata {ayarlar} e tocca “{sifirla}” per cancellare i dati di gioco; le impostazioni e il tuo acquisto restano. Se elimini l’app, si cancella tutto. Se fai il backup del dispositivo, una copia può restare nel backup: la gestisci dalle impostazioni di backup del dispositivo."
+     ]
+    ],
+    [
+     "Se ci scrivi",
+     [
+      "Se ci mandi un’email per chiedere assistenza, usiamo il tuo indirizzo e il tuo messaggio solo per risponderti. Se ce lo chiedi, cancelliamo la conversazione."
+     ]
+    ],
+    [
+     "Questo sito",
+     [
+      "Il sito non usa cookie né codici di tracciamento."
+     ]
+    ],
+    [
+     "Modifiche e contatti",
+     [
+      "Se questo testo cambia, la nuova versione viene pubblicata in questa pagina con la sua data. Per domande: {mail}. Il responsabile dell’app è lo sviluppatore indicato come venditore nella pagina dell’app su App Store."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Condizioni d’uso",
+   "ozet": "Queste condizioni valgono quando scarichi e usi Tosbi.",
+   "bolum": [
+    [
+     "A chi si rivolge",
+     [
+      "Tosbi è per bambini dai 6 agli 8 anni. A scaricare l’app e a gestire l’acquisto e le impostazioni è un genitore o un tutore."
+     ]
+    ],
+    [
+     "Parte gratuita e versione completa",
+     [
+      "13 livelli sono gratuiti: tutti quelli del Fruttivendolo e il primo livello delle altre sei zone. I restanti 36 livelli si aprono con un unico acquisto. Non ci sono abbonamenti né pagamenti che si rinnovano da soli. Vedi il prezzo nell’app prima di pagare.",
+      "Sui dispositivi in cui usi lo stesso account App Store, con “{geriYukle}” apri la versione completa senza pagare di nuovo."
+     ]
+    ],
+    [
+     "Rimborsi",
+     [
+      "È Apple che riceve il pagamento e decide sui rimborsi. Puoi fare richiesta a questo indirizzo: {iade}. In caso di rimborso i 36 livelli si chiudono di nuovo, ma le stelle guadagnate restano."
+     ]
+    ],
+    [
+     "Diritto d’uso",
+     [
+      "Puoi usare l’app sui tuoi dispositivi, a scopo personale. Non puoi copiare né vendere i disegni, i testi o il codice senza autorizzazione. Per tutto il resto vale {eula}."
+     ]
+    ],
+    [
+     "Responsabilità",
+     [
+      "Tosbi serve per esercitarsi: non sostituisce la scuola né gli insegnanti. Lavoriamo perché l’app funzioni bene, ma non possiamo garantire che non ci sarà mai un errore. Restano validi i diritti che la legge riconosce ai consumatori."
+     ]
+    ],
+    [
+     "Contatti",
+     [
+      "Per domande: {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Assistenza",
+   "ozet": "Qualcosa non va? Scrivici: {mail}",
+   "yaz": "Nell’email indica il modello del dispositivo e che cosa è successo: così possiamo aiutarti prima. Non serve scrivere il nome di chi gioca.",
+   "bolum": [
+    [
+     "Ho acquistato la versione completa, ma i livelli sono chiusi",
+     [
+      "Vai nell’area genitori, apri la schermata {ayarlar} e tocca “{geriYukle}”. Devi aver effettuato l’accesso con l’account App Store usato per l’acquisto."
+     ]
+    ],
+    [
+     "Come entro nell’area genitori?",
+     [
+      "Sulla mappa tocca il pulsante “{veli}”. Vedrai tre numeri scritti in lettere. Tocca quei numeri in ordine, poi tocca “{gec}”."
+     ]
+    ],
+    [
+     "Compare “In attesa di approvazione”",
+     [
+      "La richiesta di acquisto è stata inviata a chi gestisce il gruppo famiglia. Appena viene approvata, tutte le zone si aprono da sole."
+     ]
+    ],
+    [
+     "Non si sente l’audio",
+     [
+      "Controlla la modalità silenziosa e il volume del dispositivo. Poi verifica che l’opzione “{efekt}” sia attiva nella schermata {ayarlar}."
+     ]
+    ],
+    [
+     "Come cambio la lingua?",
+     [
+      "Nell’area genitori apri la schermata {ayarlar} e tocca la riga “Lingua”. Nella stessa schermata puoi scegliere tra le cifre 123 e ١٢٣."
+     ]
+    ],
+    [
+     "Ho cambiato dispositivo e i progressi non ci sono più",
+     [
+      "I dati di gioco restano solo sul dispositivo. Se configuri quello nuovo da un backup di quello vecchio, ritrovi anche i dati di gioco. La versione completa, invece, si recupera sempre con “{geriYukle}”."
+     ]
+    ],
+    [
+     "Voglio limitare il tempo di gioco",
+     [
+      "Nella schermata {ayarlar}, alla voce “{sure}”, scegli 10, 20, 30 o 45 minuti. Quando il tempo finisce, Tosbi si addormenta; a quel punto un adulto può aggiungere 10 minuti."
+     ]
+    ],
+    [
+     "Vorrei un rimborso",
+     [
+      "I rimborsi li gestisce Apple. Puoi chiederne uno a questo indirizzo: {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

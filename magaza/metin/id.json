@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: Toko Matematika",
+ "alt": "Dari tambah sampai baca jam",
+ "tanitim": "Kelola tujuh toko di punggung Tosbi, si kura-kura raksasa. Setiap pesanan adalah soal matematika, dan setiap kesalahan ada penjelasannya.",
+ "anahtar": "penjumlahan,pengurangan,perkalian,pembagian,pecahan,berhitung,belajar,game,anak,sd,kelas 1,angka",
+ "aciklama": "Tosbi adalah kura-kura raksasa. Di punggungnya ada kota kecil dengan tujuh toko. Anak Anda mengelola toko-toko itu, dan pesanan setiap pembeli adalah soal matematika.\n\nYang dipelajari\n• Kios buah: penjumlahan\n• Kasir: pengurangan lewat uang kembalian\n• Gudang telur: perkalian dengan menyusun baris\n• Pojok biskuit: pembagian dengan membagi rata\n• Oven pizza: pecahan\n• Menara jam: membaca jam\n• Etalase: pola dan bentuk\n\nKalau jawabannya salah\nTidak ada tanda silang merah. Tosbi menunjukkan kenapa jawabannya salah, lalu anak mencoba lagi pesanan yang sama.\n\nUntuk orang tua\nAnda bisa melihat topik yang sudah maju, bagian yang masih sulit bagi anak, dan satu kegiatan tiga menit untuk dilakukan di rumah.\n\nBagian gratis dan versi lengkap\nAda 13 level gratis: semua level di kios buah dan level pertama di enam toko lainnya. Sisanya, 36 level, terbuka dengan satu kali pembelian. Tanpa langganan dan tanpa iklan.",
+ "cap": [
+  "Kota matematika di punggung kura-kura",
+  "Belajar penjumlahan di kios buah",
+  "Melihat pecahan dari potongan pizza",
+  "Putar jarumnya, baca jamnya",
+  "Menjelaskan kenapa jawabannya salah",
+  "Lihat di mana anak masih kesulitan"
+ ],
+ "urunAd": "Tosbi versi lengkap",
+ "urunAciklama": "Buka 36 level. Sekali bayar, tanpa langganan.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Privasi",
+   "sartlar": "Ketentuan penggunaan",
+   "destek": "Bantuan",
+   "dil": "Bahasa"
+  },
+  "magazada": "Lihat di App Store",
+  "yakinda": "Segera hadir di App Store",
+  "guncel": "Terakhir diperbarui: 22 Desember 2026",
+  "gizlilik": {
+   "baslik": "Kebijakan privasi",
+   "ozet": "Tosbi tidak mengumpulkan informasi apa pun tentang anak Anda. Tanpa akun, tanpa iklan, tanpa pelacakan.",
+   "bolum": [
+    [
+     "Data yang tersimpan di perangkat",
+     [
+      "Aplikasi menyimpan data berikut hanya di perangkat Anda: bahasa dan karakter yang dipilih, level yang sudah selesai, bintang, koin, dan hiasan, hari dan menit bermain, jenis kesalahan yang dibuat, pengaturan, serta status versi lengkap. Laporan mingguan di halaman orang tua disusun dari data ini.",
+      "Data ini tidak dikirim kepada kami ataupun pihak lain. Kami tidak menanyakan nama, usia, foto, atau lokasi anak Anda."
+     ]
+    ],
+    [
+     "Pembelian",
+     [
+      "Versi lengkap dijual oleh Apple. Kami tidak melihat data pembayaran Anda. Dari toko aplikasi, Tosbi hanya mengetahui harga versi lengkap dan apakah versi itu sudah dibeli. Apple memberi kami laporan penjualan gabungan yang tidak menunjukkan siapa Anda."
+     ]
+    ],
+    [
+     "Penggunaan internet",
+     [
+      "Tosbi bisa dimainkan tanpa internet. Aplikasi hanya terhubung ke toko aplikasi Apple: untuk memeriksa apakah versi lengkap sudah dibeli, menampilkan harganya, serta memproses pembelian dan pemulihannya. Halaman situs ini hanya dibuka oleh aplikasi jika Anda sendiri yang memilihnya di halaman orang tua."
+     ]
+    ],
+    [
+     "Iklan dan pelacakan",
+     [
+      "Aplikasi ini tidak berisi iklan, alat analitik, ataupun kode pelacakan dari perusahaan lain."
+     ]
+    ],
+    [
+     "Menghapus data",
+     [
+      "Anda bisa menghapus catatan permainan lewat “{sifirla}” di layar {ayarlar} pada halaman orang tua; pengaturan dan pembelian Anda tetap tersimpan. Jika aplikasi dihapus, semua catatan ikut terhapus. Jika Anda mencadangkan perangkat, salinannya mungkin masih ada di cadangan itu. Anda bisa mengelolanya di pengaturan cadangan perangkat."
+     ]
+    ],
+    [
+     "Jika Anda menghubungi kami",
+     [
+      "Jika Anda mengirim email untuk meminta bantuan, alamat dan pesan Anda hanya kami pakai untuk membalas. Kami akan menghapus percakapan itu jika Anda memintanya."
+     ]
+    ],
+    [
+     "Situs ini",
+     [
+      "Situs ini tidak memakai cookie ataupun kode pelacakan."
+     ]
+    ],
+    [
+     "Perubahan dan kontak",
+     [
+      "Jika teks ini berubah, versi barunya dimuat di halaman ini beserta tanggalnya. Untuk pertanyaan, hubungi {mail}. Penanggung jawab aplikasi ini adalah pengembang yang tercantum sebagai penjual di halaman App Store Tosbi."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Ketentuan penggunaan",
+   "ozet": "Ketentuan ini berlaku saat Anda mengunduh dan menggunakan Tosbi.",
+   "bolum": [
+    [
+     "Untuk siapa",
+     [
+      "Tosbi dibuat untuk anak usia 6 sampai 8 tahun. Aplikasi ini diunduh oleh orang tua atau wali, yang juga mengurus pembelian dan pengaturannya."
+     ]
+    ],
+    [
+     "Bagian gratis dan versi lengkap",
+     [
+      "Ada 13 level gratis: semua level di kios buah dan level pertama di enam area lainnya. Sisanya, 36 level, terbuka dengan satu kali pembelian. Tidak ada langganan dan tidak ada pembayaran yang diperpanjang otomatis. Harganya bisa Anda lihat di aplikasi sebelum membayar.",
+      "Di perangkat dengan akun toko aplikasi yang sama, Anda bisa membuka versi lengkap lewat “{geriYukle}” tanpa membayar lagi."
+     ]
+    ],
+    [
+     "Pengembalian dana",
+     [
+      "Pembayaran diterima oleh Apple, dan Apple juga yang memutuskan permintaan pengembalian dana. Anda bisa mengajukannya lewat {iade}. Setelah dana dikembalikan, 36 level itu terkunci lagi, tetapi bintang anak Anda tetap ada."
+     ]
+    ],
+    [
+     "Hak penggunaan",
+     [
+      "Anda boleh menggunakan aplikasi ini di perangkat Anda sendiri untuk keperluan pribadi. Gambar, teks, dan kodenya tidak boleh disalin atau dijual tanpa izin. Untuk hal lainnya, berlaku {eula}."
+     ]
+    ],
+    [
+     "Tanggung jawab",
+     [
+      "Tosbi adalah sarana latihan, bukan pengganti sekolah atau guru. Kami berusaha agar aplikasi berjalan dengan baik, tetapi kami tidak bisa menjamin aplikasi ini selalu bebas dari gangguan. Hak Anda sebagai konsumen menurut hukum tetap berlaku."
+     ]
+    ],
+    [
+     "Kontak",
+     [
+      "Untuk pertanyaan, hubungi {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Bantuan",
+   "ozet": "Ada masalah? Kirim email ke {mail}",
+   "yaz": "Tuliskan model perangkat Anda dan apa yang terjadi supaya kami bisa membantu lebih cepat. Nama anak tidak perlu ditulis.",
+   "bolum": [
+    [
+     "Saya sudah membeli versi lengkap, tetapi levelnya masih terkunci",
+     [
+      "Masuk ke halaman orang tua, buka layar {ayarlar}, lalu ketuk “{geriYukle}”. Pastikan Anda sudah masuk dengan akun toko aplikasi yang dipakai saat membeli."
+     ]
+    ],
+    [
+     "Bagaimana cara masuk ke halaman orang tua?",
+     [
+      "Ketuk tombol “{veli}” di peta. Di layar muncul tiga angka yang ditulis dengan huruf. Ketuk ketiga angka itu secara berurutan, lalu ketuk tombol “{gec}”."
+     ]
+    ],
+    [
+     "Muncul tulisan “Menunggu persetujuan”",
+     [
+      "Permintaan pembelian sudah dikirim ke pengelola keluarga Anda. Begitu disetujui, semua area terbuka dengan sendirinya."
+     ]
+    ],
+    [
+     "Suaranya tidak keluar",
+     [
+      "Periksa mode senyap dan volume HP Anda. Setelah itu, pastikan “{efekt}” di layar {ayarlar} sudah aktif."
+     ]
+    ],
+    [
+     "Bagaimana cara mengganti bahasa?",
+     [
+      "Buka layar {ayarlar} di halaman orang tua, lalu ketuk baris bahasa. Di layar yang sama, Anda bisa memilih angka 123 atau ١٢٣."
+     ]
+    ],
+    [
+     "Saya ganti HP dan kemajuannya tidak ikut pindah",
+     [
+      "Catatan permainan hanya tersimpan di perangkat. Jika HP baru disiapkan dari cadangan HP lama, catatannya ikut pindah. Versi lengkap selalu bisa dikembalikan lewat “{geriYukle}”."
+     ]
+    ],
+    [
+     "Saya ingin membatasi waktu main",
+     [
+      "Di layar {ayarlar}, atur “{sure}” ke 10, 20, 30, atau 45 menit. Saat waktunya habis, Tosbi tidur. Jika perlu, Anda bisa menambah 10 menit setelah mengetuk tiga angka, seperti saat masuk ke halaman orang tua."
+     ]
+    ],
+    [
+     "Saya ingin uang saya kembali",
+     [
+      "Pengembalian dana diurus oleh Apple. Anda bisa mengajukannya lewat {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

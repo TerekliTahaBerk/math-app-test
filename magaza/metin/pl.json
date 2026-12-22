@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: Matematyka w sklepiku",
+ "alt": "Dodawanie, ułamki i zegar",
+ "tanitim": "Żółw Tosbi nosi na skorupie miasteczko z siedmioma sklepikami. Każde zamówienie to zadanie z matematyki, a każdy błąd ma swoje wyjaśnienie.",
+ "anahtar": "odejmowanie,mnożenie,dzielenie,tabliczka mnożenia,liczenie,nauka,klasa 1,klasa 2,zerówka,gry",
+ "aciklama": "Tosbi to olbrzymi żółw. Na skorupie nosi miasteczko, a w nim siedem sklepików. Prowadzi je twoje dziecko, a każde zamówienie klienta to zadanie z matematyki.\n\nCzego uczy się dziecko\n• Stragan: dodawanie\n• Kasa: odejmowanie przy wydawaniu reszty\n• Magazyn jajek: mnożenie na jajkach ułożonych w rzędach\n• Kącik ciastek: dzielenie po równo\n• Piec do pizzy: ułamki\n• Wieża zegarowa: odczytywanie godzin\n• Wystawa: rytmy i kształty\n\nGdy odpowiedź jest błędna\nNie ma czerwonego krzyżyka. Tosbi pokazuje, skąd wziął się błąd, a dziecko próbuje jeszcze raz z tym samym zamówieniem.\n\nStrefa rodzica\nZobaczysz, w czym dziecko robi postępy i co sprawia mu trudność. Znajdziesz też trzyminutowe ćwiczenie do zrobienia w domu.\n\nCzęść bezpłatna i pełna wersja\n13 poziomów jest bezpłatnych: cały Stragan i pierwszy poziom w każdym z sześciu innych sklepików. Pozostałe 36 poziomów otwiera jednorazowy zakup. Bez abonamentu i bez reklam.",
+ "cap": [
+  "Matematyczne miasteczko na skorupie",
+  "Dodawanie na straganie",
+  "Ułamki widać na pizzy",
+  "Ustaw wskazówki, odczytaj godzinę",
+  "Tosbi wyjaśnia, skąd wziął się błąd",
+  "Widzisz, co sprawia trudność"
+ ],
+ "urunAd": "Pełna wersja Tosbi",
+ "urunAciklama": "36 poziomów. Jedna płatność, bez abonamentu.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Prywatność",
+   "sartlar": "Warunki użytkowania",
+   "destek": "Pomoc",
+   "dil": "Język"
+  },
+  "magazada": "Zobacz w App Store",
+  "yakinda": "Wkrótce w App Store",
+  "guncel": "Ostatnia aktualizacja: 22 grudnia 2026 r.",
+  "gizlilik": {
+   "baslik": "Polityka prywatności",
+   "ozet": "Tosbi nie zbiera żadnych informacji o twoim dziecku. Bez kont, bez reklam, bez śledzenia.",
+   "bolum": [
+    [
+     "Informacje zapisane na urządzeniu",
+     [
+      "Te informacje aplikacja zapisuje tylko na twoim urządzeniu: wybrany język i postać, ukończone poziomy, gwiazdki, monety i ozdoby, dni i minuty gry, rodzaje popełnianych błędów, ustawienia oraz to, czy pełna wersja jest aktywna. Na ich podstawie powstaje raport tygodnia w strefie rodzica.",
+      "Nie trafiają one ani do nas, ani do nikogo innego. Nie pytamy o imię, wiek, zdjęcie ani lokalizację dziecka."
+     ]
+    ],
+    [
+     "Zakup",
+     [
+      "Pełną wersję sprzedaje Apple. Nie widzimy twoich danych płatniczych. Aplikacja sprawdza w sklepie tylko cenę i to, czy pełna wersja została kupiona. Apple przekazuje nam zbiorcze raporty sprzedaży, z których nie wynika, kim jesteś."
+     ]
+    ],
+    [
+     "Korzystanie z internetu",
+     [
+      "Gra działa bez internetu. Aplikacja łączy się tylko ze sklepem Apple: sprawdza, czy pełna wersja została kupiona, pokazuje jej cenę oraz obsługuje zakup i jego przywracanie. Strony tej witryny otwierają się tylko wtedy, gdy otworzysz je ze strefy rodzica."
+     ]
+    ],
+    [
+     "Reklamy i śledzenie",
+     [
+      "W aplikacji nie ma reklam, narzędzi analitycznych ani kodu śledzącego innych firm."
+     ]
+    ],
+    [
+     "Usuwanie informacji",
+     [
+      "Zapis gry możesz usunąć w strefie rodzica: na ekranie {ayarlar} wybierz „{sifirla}”. Ustawienia i zakup pozostaną. Usunięcie aplikacji kasuje wszystkie zapisane informacje. Jeśli tworzysz kopie zapasowe urządzenia, informacje mogą pozostać w takiej kopii; zarządzasz nią w ustawieniach kopii zapasowych urządzenia."
+     ]
+    ],
+    [
+     "Gdy do nas napiszesz",
+     [
+      "Jeśli wyślesz e-mail z prośbą o pomoc, twojego adresu i wiadomości użyjemy tylko po to, żeby ci odpowiedzieć. Na twoją prośbę usuniemy całą korespondencję."
+     ]
+    ],
+    [
+     "Ta witryna",
+     [
+      "Witryna nie używa plików cookie ani kodu śledzącego."
+     ]
+    ],
+    [
+     "Zmiany i kontakt",
+     [
+      "Jeśli ten tekst się zmieni, nowa wersja pojawi się na tej stronie razem z datą. Masz pytania? Napisz: {mail}. Za aplikację odpowiada deweloper podany jako dostawca na jej stronie w App Store."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Warunki użytkowania",
+   "ozet": "Te warunki obowiązują każdego, kto pobiera aplikację Tosbi i z niej korzysta.",
+   "bolum": [
+    [
+     "Dla kogo",
+     [
+      "Tosbi jest dla dzieci w wieku 6–8 lat. Aplikację pobiera rodzic lub opiekun i to on zarządza zakupem oraz ustawieniami."
+     ]
+    ],
+    [
+     "Część bezpłatna i pełna wersja",
+     [
+      "13 poziomów jest bezpłatnych: cały Stragan i pierwszy poziom w każdej z sześciu innych dzielnic. Pozostałe 36 poziomów otwiera jednorazowy zakup. Nie ma abonamentu ani płatności, które odnawiają się same. Cenę zobaczysz w aplikacji przed zapłatą.",
+      "Na urządzeniach z tym samym kontem w sklepie otworzysz pełną wersję bez ponownej płatności: wystarczy wybrać „{geriYukle}”."
+     ]
+    ],
+    [
+     "Zwrot pieniędzy",
+     [
+      "Płatność przyjmuje Apple i to Apple decyduje o zwrocie. Prośbę możesz złożyć na stronie {iade}. Po zwrocie 36 poziomów znów się zamknie, a gwiazdki dziecka zostaną."
+     ]
+    ],
+    [
+     "Prawo do korzystania",
+     [
+      "Możesz używać aplikacji na własnych urządzeniach, do celów prywatnych. Bez zgody nie wolno kopiować ani sprzedawać ilustracji, tekstów i kodu. W pozostałych sprawach obowiązuje {eula}."
+     ]
+    ],
+    [
+     "Odpowiedzialność",
+     [
+      "Tosbi pomaga ćwiczyć; nie zastępuje szkoły ani nauczyciela. Dbamy o to, żeby aplikacja działała dobrze, ale nie możemy zagwarantować, że nigdy nie pojawi się w niej błąd. Nie ogranicza to praw, które przysługują ci jako konsumentowi."
+     ]
+    ],
+    [
+     "Kontakt",
+     [
+      "Masz pytania? Napisz: {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Pomoc",
+   "ozet": "Coś nie działa? Napisz do nas: {mail}",
+   "yaz": "Podaj w e-mailu model urządzenia i opisz, co się stało. Dzięki temu pomożemy szybciej. Nie musisz podawać imienia dziecka.",
+   "bolum": [
+    [
+     "Mam pełną wersję, ale poziomy są zamknięte",
+     [
+      "Wejdź do strefy rodzica, otwórz ekran {ayarlar} i dotknij pozycji „{geriYukle}”. Musisz być na tym koncie w sklepie, na którym kupiono pełną wersję."
+     ]
+    ],
+    [
+     "Jak wejść do strefy rodzica?",
+     [
+      "Na mapie dotknij przycisku „{veli}”. Zobaczysz trzy liczby zapisane słowami. Dotknij tych liczb po kolei, a potem przycisku „{gec}”."
+     ]
+    ],
+    [
+     "Widzę komunikat „Czekamy na zgodę”",
+     [
+      "Prośba o zakup trafiła do organizatora rodziny. Po zatwierdzeniu wszystkie dzielnice otworzą się same."
+     ]
+    ],
+    [
+     "Nie słychać dźwięku",
+     [
+      "Sprawdź, czy telefon nie jest wyciszony i czy głośność nie jest za niska. Potem upewnij się, że na ekranie {ayarlar} opcja „{efekt}” jest włączona."
+     ]
+    ],
+    [
+     "Jak zmienić język?",
+     [
+      "W strefie rodzica otwórz ekran {ayarlar} i dotknij pozycji „Język”. Na tym samym ekranie możesz wybrać cyfry 123 albo ١٢٣."
+     ]
+    ],
+    [
+     "Mam nowy telefon i nie widzę postępów",
+     [
+      "Zapis gry jest tylko na urządzeniu. Jeśli skonfigurujesz nowy telefon z kopii zapasowej starego, zapis też się przeniesie. Pełną wersję zawsze odzyskasz, wybierając „{geriYukle}”."
+     ]
+    ],
+    [
+     "Chcę ograniczyć czas gry",
+     [
+      "Na ekranie {ayarlar} ustaw „{sure}” na 10, 20, 30 lub 45 minut. Gdy czas się skończy, Tosbi zaśnie. Jeśli chcesz, dodasz jeszcze 10 minut: trzeba wtedy dotknąć trzech liczb, tak jak przy wejściu do strefy rodzica."
+     ]
+    ],
+    [
+     "Chcę odzyskać pieniądze",
+     [
+      "Zwrotami zajmuje się Apple. Prośbę możesz złożyć na stronie {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

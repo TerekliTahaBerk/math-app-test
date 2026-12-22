@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: tienda de mates",
+ "alt": "Suma, divide y lee el reloj",
+ "tanitim": "Lleva siete tiendas sobre el caparazón de Tosbi, una tortuga gigante. Cada pedido es un reto de mates y cada error tiene su explicación.",
+ "anahtar": "sumar,restar,multiplicar,dividir,fracciones,hora,tablas,primaria,aprender,cálculo",
+ "aciklama": "Tosbi es una tortuga gigante con un pueblo sobre el caparazón. En el pueblo hay siete tiendas. Tu peque las lleva, y el pedido de cada cliente es una pregunta de matemáticas.\n\nQué aprende\n• Frutería: sumar\n• Caja: restar dando el cambio\n• Almacén de huevos: multiplicar con filas\n• Rincón de galletas: dividir repartiendo por igual\n• Horno de pizza: fracciones\n• Torre del reloj: leer la hora\n• Escaparate: patrones y formas\n\nCuando se equivoca\nNo hay cruz roja. Tosbi enseña el porqué del error y el niño o la niña repite el mismo pedido.\n\nPara las familias\nVerás en qué temas avanza, dónde se atasca y una actividad de tres minutos para hacer en casa.\n\nParte gratuita y versión completa\n13 niveles son gratis: toda la frutería y el primer nivel de las otras seis tiendas. Los otros 36 niveles se abren con una sola compra. Sin suscripción y sin anuncios.",
+ "cap": [
+  "Un pueblo de mates sobre una tortuga",
+  "Aprende a sumar en la frutería",
+  "Ve las fracciones en una pizza",
+  "Gira las agujas y lee la hora",
+  "Explica el porqué del error",
+  "Mira dónde se atasca tu peque"
+ ],
+ "urunAd": "Versión completa de Tosbi",
+ "urunAciklama": "Abre 36 niveles. Pago único, sin suscripción.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Privacidad",
+   "sartlar": "Términos de uso",
+   "destek": "Ayuda",
+   "dil": "Idioma"
+  },
+  "magazada": "Ver en el App Store",
+  "yakinda": "Pronto en el App Store",
+  "guncel": "Última actualización: 22 de diciembre de 2026",
+  "gizlilik": {
+   "baslik": "Política de privacidad",
+   "ozet": "Tosbi no recopila ninguna información sobre tu hijo o hija. Sin cuentas, sin anuncios y sin rastreo.",
+   "bolum": [
+    [
+     "Lo que se queda en el dispositivo",
+     [
+      "La app guarda estos datos solo en tu dispositivo: el idioma y el personaje elegidos, los niveles completados, las estrellas, las monedas y los adornos, los días y los minutos de juego, los tipos de errores cometidos, los ajustes y si la versión completa está activa. Con ellos se prepara el informe semanal de la sección Familias.",
+      "Estos datos no nos llegan a nosotros ni a nadie más. No pedimos el nombre, la edad, fotos ni la ubicación de tu hijo o hija."
+     ]
+    ],
+    [
+     "Compras",
+     [
+      "La versión completa la vende Apple. No vemos tus datos de pago. La app solo consulta en la tienda de Apple el precio y si la versión completa ya está comprada. Apple nos da informes generales de ventas que no muestran quién eres."
+     ]
+    ],
+    [
+     "Uso de internet",
+     [
+      "El juego funciona sin internet. La app solo se conecta a la tienda de Apple: para comprobar si la versión completa está comprada, mostrar su precio, hacer la compra y restaurarla. Las páginas de este sitio solo se abren si tocas su enlace dentro de la sección Familias."
+     ]
+    ],
+    [
+     "Anuncios y rastreo",
+     [
+      "La app no tiene anuncios, herramientas de análisis ni código de rastreo de otras empresas."
+     ]
+    ],
+    [
+     "Borrar los datos",
+     [
+      "En la sección Familias, abre {ayarlar} y toca «{sifirla}» para borrar los datos del juego; los ajustes y tu compra se conservan. Si eliminas la app, se borra todo. Si haces copias de seguridad del dispositivo, puede quedar una copia ahí; eso se controla en los ajustes de copia de seguridad del dispositivo."
+     ]
+    ],
+    [
+     "Si nos escribes",
+     [
+      "Si nos mandas un correo para pedir ayuda, usamos tu dirección y tu mensaje solo para responderte. Si nos pides que borremos la conversación, la borramos."
+     ]
+    ],
+    [
+     "Este sitio web",
+     [
+      "El sitio no usa cookies ni código de rastreo."
+     ]
+    ],
+    [
+     "Cambios y contacto",
+     [
+      "Si este texto cambia, la nueva versión se publicará en esta página con su fecha. Si tienes preguntas, escribe a {mail}. El responsable de la app es el desarrollador que figura como vendedor en la página de la app en el App Store."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Términos de uso",
+   "ozet": "Estos términos se aplican cuando descargas y usas Tosbi.",
+   "bolum": [
+    [
+     "Para quién es",
+     [
+      "Tosbi es para niños y niñas de 6 a 8 años. La app la descarga su madre, su padre o quien tenga su tutela, y esa misma persona se encarga de las compras y los ajustes."
+     ]
+    ],
+    [
+     "Parte gratuita y versión completa",
+     [
+      "13 niveles son gratis: toda la frutería y el primer nivel de los otros seis barrios. Los otros 36 niveles se abren con una sola compra. No hay suscripción ni pagos que se renueven solos. Ves el precio en la app antes de pagar.",
+      "En los dispositivos que usan la misma cuenta de la tienda de apps, «{geriYukle}» abre la versión completa sin volver a pagar."
+     ]
+    ],
+    [
+     "Reembolsos",
+     [
+      "Apple cobra la compra y también decide sobre los reembolsos. Puedes pedir el tuyo en {iade}. Si hay reembolso, los 36 niveles se cierran otra vez, pero las estrellas se conservan."
+     ]
+    ],
+    [
+     "Derecho de uso",
+     [
+      "Puedes usar la app en tus propios dispositivos con fines personales. No puedes copiar ni vender los dibujos, los textos ni el código sin permiso. En todo lo demás se aplica el {eula}."
+     ]
+    ],
+    [
+     "Responsabilidad",
+     [
+      "Tosbi sirve para practicar; no sustituye a la escuela ni a sus docentes. Trabajamos para que la app funcione bien, pero no podemos garantizar que nunca tenga errores. Se mantienen todos los derechos que la ley reconoce a los consumidores."
+     ]
+    ],
+    [
+     "Contacto",
+     [
+      "¿Tienes preguntas? Escríbenos: {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Ayuda",
+   "ozet": "¿Algo no funciona? Escríbenos: {mail}",
+   "yaz": "Cuéntanos en el correo qué modelo de dispositivo tienes y qué pasó; así podremos ayudarte más rápido. No hace falta que pongas el nombre de tu hijo o hija.",
+   "bolum": [
+    [
+     "Compré la versión completa, pero los niveles están cerrados",
+     [
+      "Ve a la sección Familias, abre {ayarlar} y toca «{geriYukle}». Tienes que haber iniciado sesión con la cuenta de la tienda de apps que usaste para comprar."
+     ]
+    ],
+    [
+     "¿Cómo abro la sección Familias?",
+     [
+      "Toca el botón «{veli}» en el mapa. Verás tres números escritos con letras. Toca esos números en el mismo orden y después toca «{gec}»."
+     ]
+    ],
+    [
+     "Aparece «Falta la aprobación»",
+     [
+      "La solicitud de compra se envió a quien administra tu grupo familiar. En cuanto la apruebe, todos los barrios se abrirán solos."
+     ]
+    ],
+    [
+     "No se oye nada",
+     [
+      "Revisa que el teléfono no esté en silencio y que tenga volumen. Después abre {ayarlar} en la sección Familias y comprueba que la opción «{efekt}» esté activada."
+     ]
+    ],
+    [
+     "¿Cómo cambio el idioma?",
+     [
+      "En la sección Familias, abre {ayarlar} y toca «Idioma». En la misma pantalla puedes elegir entre los números 123 y ١٢٣."
+     ]
+    ],
+    [
+     "Tengo un teléfono nuevo y no aparece el progreso",
+     [
+      "Los datos del juego se guardan solo en el dispositivo. Si configuras el teléfono nuevo con una copia de seguridad del anterior, los datos también pasan. La versión completa siempre se recupera con «{geriYukle}»."
+     ]
+    ],
+    [
+     "Quiero limitar el tiempo de juego",
+     [
+      "En la sección Familias, abre {ayarlar} y elige 10, 20, 30 o 45 minutos en «{sure}». Cuando se acaba el tiempo, Tosbi se duerme; si quieres, puedes dar 10 minutos más después de pasar el control de los tres números."
+     ]
+    ],
+    [
+     "Quiero que me devuelvan el dinero",
+     [
+      "De los reembolsos se encarga Apple. Puedes pedir el tuyo en {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

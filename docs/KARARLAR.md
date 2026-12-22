@@ -41,3 +41,11 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Arapçada Kaan "كاآن" yazıldı. Ana dili Arapça olan biri bir kez bakmalı.
 - "Lira" yalnız Türkçede geçer; diğer dillerde para adı "altın/coin" karşılığıdır.
 - Küçük iPhone'da dil ve saat düğmelerinin arası açıldı; her düğmeye 56 puntoluk dokunma alanı düşer. Uzun yazı altındaki düğmeleri aşağı iter.
+- Arapçada seviye kartındaki işlem de sağdan sola dizilir; bölmede sıra değişirse anlam değişiyordu.
+- Meksika İspanyolcasında "mates" yerine "matemáticas" yazıldı (ad: "Tosbi: tienda de matemáticas").
+
+## Mağaza ve site
+- Mağaza görsellerindeki oyun ekranları yalnız ücretsiz seviyelerden (1-5, 5-1, 6-1); harita ve veli raporu gerçek uygulamadan.
+- iPad görselinde iPad'in kendi ekranı var, telefon görüntüsü büyütülmedi.
+- Site betiksiz ve çerezsiz düz HTML'dir; dili yalnız tarayıcının dil başlığından seçer, erişim kaydı tutmaz.
+- Uygulama yayına girene kadar sitede "Yakında App Store'da" yazar (`uygulama.json` içine `"yayinda": true` konunca bağlantıya döner).

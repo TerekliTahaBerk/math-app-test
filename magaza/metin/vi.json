@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: Tiệm toán trên mai rùa",
+ "alt": "Từ phép cộng đến xem đồng hồ",
+ "tanitim": "Chú rùa Tosbi cõng trên mai một thị trấn nhỏ có bảy cửa tiệm. Mỗi đơn hàng là một bài toán, mỗi lần làm sai đều có lời giải thích.",
+ "anahtar": "trừ,nhân,chia,phân số,giờ,bảng cửu chương,lớp 1,lớp 2,tiểu học,bé học,game",
+ "aciklama": "Tosbi là một chú rùa khổng lồ. Trên mai chú có một thị trấn nhỏ với bảy cửa tiệm. Con bạn trông coi các cửa tiệm, và mỗi đơn hàng của khách là một bài toán.\n\nCon học những gì\n• Quầy trái cây: phép cộng\n• Quầy thu ngân: phép trừ qua việc trả tiền thừa\n• Kho trứng: phép nhân qua việc xếp trứng thành hàng\n• Góc bánh quy: phép chia qua việc chia đều bánh\n• Lò pizza: phân số\n• Tháp đồng hồ: xem giờ\n• Tủ kính: quy luật và hình học\n\nKhi con làm sai\nKhông có dấu X đỏ. Tosbi chỉ ra vì sao sai, rồi con làm lại chính đơn hàng đó.\n\nPhần phụ huynh\nBạn xem được con đang tiến bộ ở phần nào, còn vướng ở đâu, và có một hoạt động ba phút để làm cùng con ở nhà.\n\nPhần miễn phí và bản đầy đủ\n13 màn miễn phí: toàn bộ Quầy trái cây và màn đầu tiên ở cả sáu tiệm khác. 36 màn còn lại mở bằng một lần mua duy nhất. Không thu phí định kỳ, không quảng cáo.",
+ "cap": [
+  "Thị trấn toán học trên mai rùa",
+  "Con học phép cộng ở quầy trái cây",
+  "Thấy phân số qua miếng pizza",
+  "Xoay kim, đọc giờ",
+  "Tosbi giải thích vì sao chưa đúng",
+  "Bạn biết con đang vướng ở đâu"
+ ],
+ "urunAd": "Tosbi bản đầy đủ",
+ "urunAciklama": "Mở 36 màn. Trả một lần, không phí định kỳ.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Quyền riêng tư",
+   "sartlar": "Điều khoản sử dụng",
+   "destek": "Hỗ trợ",
+   "dil": "Ngôn ngữ"
+  },
+  "magazada": "Xem trên App Store",
+  "yakinda": "Sắp có trên App Store",
+  "guncel": "Cập nhật lần cuối: ngày 22 tháng 12 năm 2026",
+  "gizlilik": {
+   "baslik": "Chính sách quyền riêng tư",
+   "ozet": "Tosbi không thu thập bất kỳ thông tin nào về con bạn. Không tài khoản, không quảng cáo, không theo dõi.",
+   "bolum": [
+    [
+     "Thông tin lưu trên thiết bị",
+     [
+      "Những thông tin sau chỉ được lưu trên thiết bị của bạn: ngôn ngữ và nhân vật đã chọn, các màn đã hoàn thành, số sao, xu và đồ trang trí, ngày chơi và số phút chơi, các kiểu lỗi con mắc phải, các cài đặt và việc bản đầy đủ đã mở hay chưa. Báo cáo tuần trong phần phụ huynh được lập từ những thông tin này.",
+      "Những thông tin này không được gửi cho chúng tôi hay bất kỳ ai khác. Chúng tôi không hỏi tên, tuổi, ảnh hay vị trí của con bạn."
+     ]
+    ],
+    [
+     "Mua bản đầy đủ",
+     [
+      "Apple là bên bán bản đầy đủ. Chúng tôi không nhìn thấy thông tin thanh toán của bạn. Ứng dụng chỉ hỏi cửa hàng ứng dụng về giá và việc bản đầy đủ đã được mua hay chưa. Apple gửi cho chúng tôi báo cáo doanh số tổng hợp, trong đó không cho biết bạn là ai."
+     ]
+    ],
+    [
+     "Kết nối Internet",
+     [
+      "Trò chơi chạy được khi không có mạng. Ứng dụng chỉ kết nối với cửa hàng của Apple: để kiểm tra bản đầy đủ đã được mua hay chưa, hiển thị giá, và để bạn mua hoặc khôi phục giao dịch mua. Các trang của website này chỉ mở khi chính bạn mở từ phần phụ huynh."
+     ]
+    ],
+    [
+     "Quảng cáo và theo dõi",
+     [
+      "Ứng dụng không có quảng cáo, không có công cụ phân tích và không có mã theo dõi của công ty khác."
+     ]
+    ],
+    [
+     "Xóa thông tin",
+     [
+      "Để xóa dữ liệu chơi, bạn vào phần phụ huynh, mở màn hình {ayarlar} và chọn “{sifirla}”. Các cài đặt và bản đầy đủ bạn đã mua vẫn được giữ. Nếu bạn xóa ứng dụng, toàn bộ dữ liệu sẽ bị xóa. Nếu bạn có sao lưu thiết bị, dữ liệu có thể vẫn còn trong bản sao lưu; bạn quản lý bản sao lưu đó trong phần cài đặt sao lưu của thiết bị."
+     ]
+    ],
+    [
+     "Khi bạn viết cho chúng tôi",
+     [
+      "Nếu bạn gửi email để được hỗ trợ, chúng tôi chỉ dùng địa chỉ và nội dung thư để trả lời bạn. Khi bạn yêu cầu, chúng tôi sẽ xóa toàn bộ thư trao đổi."
+     ]
+    ],
+    [
+     "Website này",
+     [
+      "Website không dùng cookie và không có mã theo dõi."
+     ]
+    ],
+    [
+     "Thay đổi và liên hệ",
+     [
+      "Nếu nội dung này thay đổi, bản mới sẽ được đăng trên trang này kèm ngày cập nhật. Mọi thắc mắc xin gửi về: {mail}. Bên chịu trách nhiệm về ứng dụng là nhà phát triển có tên ở mục nhà cung cấp trên trang App Store của ứng dụng."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Điều khoản sử dụng",
+   "ozet": "Các điều khoản này áp dụng khi bạn tải và sử dụng Tosbi.",
+   "bolum": [
+    [
+     "Dành cho ai",
+     [
+      "Tosbi dành cho trẻ từ 6 đến 8 tuổi. Cha mẹ hoặc người giám hộ là người tải ứng dụng, quyết định việc mua và quản lý các cài đặt."
+     ]
+    ],
+    [
+     "Phần miễn phí và bản đầy đủ",
+     [
+      "13 màn miễn phí: toàn bộ Quầy trái cây và màn đầu tiên ở cả sáu khu khác. 36 màn còn lại mở bằng một lần mua duy nhất. Không thu phí định kỳ, không có khoản thanh toán nào tự động gia hạn. Bạn thấy giá trong ứng dụng trước khi trả tiền.",
+      "Trên các thiết bị dùng cùng tài khoản cửa hàng ứng dụng, bạn chọn “{geriYukle}” để mở bản đầy đủ mà không phải trả tiền lại."
+     ]
+    ],
+    [
+     "Hoàn tiền",
+     [
+      "Apple nhận thanh toán và cũng là bên quyết định việc hoàn tiền. Bạn có thể gửi yêu cầu tại {iade}. Sau khi hoàn tiền, 36 màn sẽ khóa lại, còn số sao của con vẫn được giữ."
+     ]
+    ],
+    [
+     "Quyền sử dụng",
+     [
+      "Bạn được dùng ứng dụng trên các thiết bị của mình cho mục đích cá nhân. Bạn không được sao chép hay bán hình vẽ, nội dung chữ và mã nguồn khi chưa được cho phép. Những vấn đề khác áp dụng theo {eula}."
+     ]
+    ],
+    [
+     "Trách nhiệm",
+     [
+      "Tosbi giúp con luyện tập, không thay thế trường học hay thầy cô. Chúng tôi cố gắng để ứng dụng chạy tốt, nhưng không thể bảo đảm sẽ không bao giờ có lỗi. Các quyền mà pháp luật dành cho bạn với tư cách người tiêu dùng vẫn được giữ nguyên."
+     ]
+    ],
+    [
+     "Liên hệ",
+     [
+      "Mọi thắc mắc xin gửi về: {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Hỗ trợ",
+   "ozet": "Bạn gặp trục trặc? Hãy viết cho chúng tôi: {mail}",
+   "yaz": "Trong email, bạn hãy ghi kiểu máy và kể lại chuyện đã xảy ra để chúng tôi giúp được nhanh hơn. Bạn không cần ghi tên con.",
+   "bolum": [
+    [
+     "Tôi đã mua bản đầy đủ nhưng các màn vẫn khóa",
+     [
+      "Vào phần phụ huynh, mở màn hình {ayarlar} rồi chạm vào dòng “{geriYukle}”. Bạn cần đăng nhập bằng tài khoản cửa hàng ứng dụng đã dùng khi mua."
+     ]
+    ],
+    [
+     "Làm sao để vào phần phụ huynh?",
+     [
+      "Trên bản đồ, chạm vào nút “{veli}”. Bạn sẽ thấy ba số được viết bằng chữ. Hãy chạm lần lượt vào ba số đó, rồi chạm vào nút “{gec}”."
+     ]
+    ],
+    [
+     "Màn hình báo “Đang chờ phê duyệt”",
+     [
+      "Yêu cầu mua đã được gửi đến người quản lý gia đình. Ngay khi được duyệt, tất cả các khu sẽ tự động mở."
+     ]
+    ],
+    [
+     "Không có tiếng",
+     [
+      "Kiểm tra xem điện thoại có đang ở chế độ im lặng hay âm lượng có quá nhỏ không. Sau đó vào màn hình {ayarlar} và xem mục “{efekt}” đã bật chưa."
+     ]
+    ],
+    [
+     "Làm sao để đổi ngôn ngữ?",
+     [
+      "Trong phần phụ huynh, mở màn hình {ayarlar} và chạm vào dòng “Ngôn ngữ”. Cũng trong màn hình đó, bạn có thể chọn chữ số 123 hoặc ١٢٣."
+     ]
+    ],
+    [
+     "Tôi đổi điện thoại mới và không thấy tiến độ cũ",
+     [
+      "Dữ liệu chơi chỉ nằm trên thiết bị. Nếu bạn thiết lập điện thoại mới từ bản sao lưu của máy cũ, dữ liệu chơi cũng được chuyển sang. Còn bản đầy đủ thì lúc nào cũng lấy lại được bằng mục “{geriYukle}”."
+     ]
+    ],
+    [
+     "Tôi muốn giới hạn thời gian chơi",
+     [
+      "Trong màn hình {ayarlar}, đặt mục “{sure}” thành 10, 20, 30 hoặc 45 phút. Hết giờ, Tosbi sẽ đi ngủ. Nếu muốn, bạn có thể thêm 10 phút: chỉ cần chạm vào ba số như khi vào phần phụ huynh."
+     ]
+    ],
+    [
+     "Tôi muốn được hoàn tiền",
+     [
+      "Apple là bên xử lý việc hoàn tiền. Bạn có thể gửi yêu cầu tại {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

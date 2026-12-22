@@ -20,7 +20,8 @@ html,body,#root{height:100%;margin:0;overflow:hidden;background:#0e7c86}
 [dir=rtl] .sahne-yon{transform:scaleX(-1)}
 @keyframes yuz{50%{transform:translateY(7px)}}@keyframes kirp{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@keyframes dalga{50%{transform:translateX(-14px)}}@keyframes nab{50%{stroke-opacity:.35}}
 .yuz{animation:yuz 4.6s ease-in-out infinite}.kirp{animation:kirp 5s infinite}.dalga{animation:dalga 6s ease-in-out infinite}.nab{animation:nab 1.4s infinite}
-@keyframes nefes{50%{transform:scale(1.015,.975)}}.nefes{animation:nefes 3s ease-in-out infinite;transform-origin:50% 100%}
+/* scale ayrı özellik: aynalanmış (transform:scaleX(-1)) çizimle çakışmaz */
+@keyframes nefes{50%{scale:1.015 .975}}.nefes{animation:nefes 3s ease-in-out infinite;transform-origin:50% 100%}
 @keyframes don{to{transform:rotate(360deg)}}.don{animation:don 70s linear infinite}
 @keyframes parla{0%,100%{opacity:1}50%{opacity:.45}}.parla{animation:parla 1.1s ease-in-out infinite}
 @keyframes parla-yazi{0%,100%{text-shadow:0 0 0 #ffc42e00}50%{text-shadow:0 0 14px #ffe58a}}.parla-yazi{animation:parla-yazi 1.2s ease-in-out infinite}

@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: Lojinha de Matemática",
+ "alt": "Somar, dividir e ler as horas",
+ "tanitim": "Cuide de sete lojas no casco de Tosbi, uma tartaruga gigante. Cada pedido é um desafio de matemática, e cada erro vem com uma explicação.",
+ "anahtar": "tabuada,adição,subtração,multiplicação,divisão,frações,relógio,continhas,infantil,jogos",
+ "aciklama": "Tosbi é uma tartaruga gigante que leva no casco uma cidadezinha com sete lojas. Seu filho ou sua filha cuida das lojas, e o pedido de cada cliente é uma questão de matemática.\n\nO que a criança aprende\n• Quitanda: somar\n• Caixa: subtrair dando o troco\n• Casa dos ovos: multiplicar com fileiras\n• Biscoitaria: dividir em partes iguais\n• Forno de pizza: frações\n• Torre do relógio: ler as horas\n• Vitrine: padrões e formas\n\nQuando a criança erra\nNão aparece um X vermelho. Tosbi mostra o porquê do erro, e a criança tenta o mesmo pedido de novo.\n\nPara os pais\nVeja em quais assuntos a criança avança, onde tem dificuldade e uma atividade de três minutos para fazer em casa.\n\nParte gratuita e versão completa\n13 fases são gratuitas: a quitanda inteira e a primeira fase das outras seis lojas. As outras 36 fases são liberadas com uma compra única. Sem assinatura e sem anúncios.",
+ "cap": [
+  "Uma cidade da matemática no casco",
+  "Aprenda a somar na quitanda",
+  "Veja as frações na pizza",
+  "Gire os ponteiros e leia as horas",
+  "Tosbi explica o porquê do erro",
+  "Saiba onde a criança tem dificuldade"
+ ],
+ "urunAd": "Tosbi: versão completa",
+ "urunAciklama": "Abre 36 fases. Compra única, sem assinatura.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Privacidade",
+   "sartlar": "Termos de uso",
+   "destek": "Suporte",
+   "dil": "Idioma"
+  },
+  "magazada": "Ver na App Store",
+  "yakinda": "Em breve na App Store",
+  "guncel": "Última atualização: 22 de dezembro de 2026",
+  "gizlilik": {
+   "baslik": "Política de privacidade",
+   "ozet": "Tosbi não coleta nenhuma informação sobre seu filho ou sua filha. Sem contas, sem anúncios e sem rastreamento.",
+   "bolum": [
+    [
+     "O que fica no aparelho",
+     [
+      "O app grava estes dados somente no seu aparelho: o idioma e o personagem escolhidos, as fases concluídas, as estrelas, as moedas e os enfeites, os dias e os minutos de jogo, os tipos de erro cometidos, os ajustes e se a versão completa está ativa. É com eles que o app monta o relatório semanal da área dos pais.",
+      "Nada disso é enviado para nós nem para mais ninguém. Não pedimos o nome, a idade, fotos nem a localização da criança."
+     ]
+    ],
+    [
+     "Compras",
+     [
+      "A versão completa é vendida pela Apple. Nós não vemos seus dados de pagamento. O app só consulta na loja da Apple o preço e se a versão completa já foi comprada. A Apple nos fornece relatórios gerais de vendas, que não mostram quem você é."
+     ]
+    ],
+    [
+     "Uso da internet",
+     [
+      "O jogo funciona sem internet. O app só se conecta à loja da Apple: para verificar se a versão completa foi comprada, mostrar o preço, fazer a compra e restaurá-la. As páginas deste site só abrem quando você toca no link dentro da área dos pais."
+     ]
+    ],
+    [
+     "Anúncios e rastreamento",
+     [
+      "O app não tem anúncios, ferramentas de análise nem código de rastreamento de outras empresas."
+     ]
+    ],
+    [
+     "Como apagar os dados",
+     [
+      "Na área dos pais, abra {ayarlar} e toque em “{sifirla}” para apagar os dados do jogo; os ajustes e a sua compra continuam. Se você excluir o app, todos os dados também serão apagados. Se você faz backup do aparelho, uma cópia pode continuar no backup; isso é controlado nos ajustes de backup do aparelho."
+     ]
+    ],
+    [
+     "Se você escrever para nós",
+     [
+      "Se você mandar um e-mail para o suporte, usamos seu endereço e sua mensagem só para responder a você. Se você pedir, apagamos a conversa."
+     ]
+    ],
+    [
+     "Este site",
+     [
+      "O site não usa cookies nem código de rastreamento."
+     ]
+    ],
+    [
+     "Mudanças e contato",
+     [
+      "Se este texto mudar, a nova versão será publicada nesta página, com a data. Em caso de dúvida, escreva para {mail}. O responsável pelo app é o desenvolvedor que aparece como vendedor na página do app na App Store."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Termos de uso",
+   "ozet": "Estes termos valem quando você baixa e usa o app Tosbi.",
+   "bolum": [
+    [
+     "Para quem é",
+     [
+      "Tosbi é para crianças de 6 a 8 anos. Quem baixa o app é a mãe, o pai ou o responsável legal, que também cuida das compras e dos ajustes."
+     ]
+    ],
+    [
+     "Parte gratuita e versão completa",
+     [
+      "13 fases são gratuitas: a quitanda inteira e a primeira fase dos outros seis bairros. As outras 36 fases são liberadas com uma compra única. Não há assinatura nem cobrança com renovação automática. Você vê o preço no app antes de pagar.",
+      "Nos aparelhos que usam a mesma conta da loja de aplicativos, “{geriYukle}” libera a versão completa sem que você pague de novo."
+     ]
+    ],
+    [
+     "Reembolso",
+     [
+      "É a Apple que recebe o pagamento e decide sobre os pedidos de reembolso. Você pode fazer o seu em {iade}. Se houver reembolso, as 36 fases voltam a ficar bloqueadas, mas as estrelas da criança são mantidas."
+     ]
+    ],
+    [
+     "Direito de uso",
+     [
+      "Você pode usar o app nos seus próprios aparelhos, para fins pessoais. Não é permitido copiar nem vender os desenhos, os textos ou o código sem autorização. Para todo o resto, vale o {eula}."
+     ]
+    ],
+    [
+     "Responsabilidade",
+     [
+      "Tosbi serve para praticar; não substitui a escola nem os professores. Trabalhamos para que o app funcione bem, mas não podemos garantir que ele nunca terá falhas. Os direitos que a lei garante aos consumidores continuam valendo."
+     ]
+    ],
+    [
+     "Contato",
+     [
+      "Ficou com alguma dúvida? Escreva para {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Suporte",
+   "ozet": "Algum problema? Escreva para nós: {mail}",
+   "yaz": "Conte no e-mail qual é o modelo do seu aparelho e o que aconteceu; assim conseguimos ajudar mais rápido. Não precisa informar o nome da criança.",
+   "bolum": [
+    [
+     "Comprei a versão completa, mas as fases estão bloqueadas",
+     [
+      "Entre na área dos pais, abra {ayarlar} e toque em “{geriYukle}”. É preciso estar na mesma conta da loja de aplicativos usada na compra."
+     ]
+    ],
+    [
+     "Como entro na área dos pais?",
+     [
+      "Toque no botão “{veli}” no mapa. Você vai ver três números escritos por extenso. Toque nesses números, na mesma ordem, e depois em “{gec}”."
+     ]
+    ],
+    [
+     "Aparece “Aguardando aprovação”",
+     [
+      "O pedido de compra foi enviado a quem administra o grupo familiar. Assim que for aprovado, todos os bairros se abrem automaticamente."
+     ]
+    ],
+    [
+     "O jogo está sem som",
+     [
+      "Veja se o celular não está no modo silencioso e se o volume não está no mínimo. Depois, abra {ayarlar} na área dos pais e confira se a opção “{efekt}” está ativada."
+     ]
+    ],
+    [
+     "Como mudo o idioma?",
+     [
+      "Na área dos pais, abra {ayarlar} e toque em “Idioma”. Na mesma tela, você pode escolher entre os algarismos 123 e ١٢٣."
+     ]
+    ],
+    [
+     "Troquei de celular e o progresso não apareceu",
+     [
+      "Os dados do jogo ficam só no aparelho. Se você configurar o celular novo com um backup do antigo, eles vêm junto. Já a versão completa sempre volta com “{geriYukle}”."
+     ]
+    ],
+    [
+     "Quero limitar o tempo de jogo",
+     [
+      "Na área dos pais, abra {ayarlar} e escolha 10, 20, 30 ou 45 minutos em “{sure}”. Quando o tempo acaba, Tosbi vai dormir; se quiser, você pode dar mais 10 minutos depois de passar pela tela dos três números."
+     ]
+    ],
+    [
+     "Quero meu dinheiro de volta",
+     [
+      "Quem faz o reembolso é a Apple. Você pode pedir o seu em {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

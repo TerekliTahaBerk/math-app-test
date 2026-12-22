@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: De rekenwinkel",
+ "alt": "Van optellen tot klokkijken",
+ "tanitim": "Op de rug van schildpad Tosbi staan zeven winkeltjes, en je kind runt ze. Elke bestelling is een rekensom en na elke fout volgt uitleg.",
+ "anahtar": "rekenen,groep 3,groep 4,tafels,keersommen,aftrekken,delen,breuken,sommen,klok,basisschool,rekenspel",
+ "aciklama": "Tosbi is een reusachtige schildpad met een stadje op de rug. In dat stadje staan zeven winkels. Je kind runt ze, en elke bestelling van een klant is een rekensom.\n\nDit oefent je kind\n• Fruitkraam: optellen\n• Kassa: aftrekken door wisselgeld te geven\n• Eierschuur: vermenigvuldigen met rijen eieren\n• Koekjeshoek: delen door eerlijk te verdelen\n• Pizzaoven: breuken\n• Klokkentoren: klokkijken\n• Etalage: patronen en vormen\n\nBij een fout\nEr verschijnt geen rood kruis. Tosbi laat zien waarom het antwoord niet klopt en je kind probeert dezelfde bestelling opnieuw.\n\nVoor ouders\nJe ziet bij welke onderwerpen je kind vooruitgaat, waar het vastloopt en wat jullie thuis in drie minuten samen kunnen doen.\n\nGratis deel en volledige versie\n13 levels zijn gratis: de hele fruitkraam en het eerste level van elk van de zes andere winkels. De overige 36 levels open je met een eenmalige aankoop. Geen abonnement, geen reclame.",
+ "cap": [
+  "Een rekenstadje op de rug van Tosbi",
+  "Optellen bij de fruitkraam",
+  "Breuken zie je in pizzapunten",
+  "Draai de wijzers, lees de klok",
+  "Tosbi legt uit waarom het misging",
+  "Zie waar je kind vastloopt"
+ ],
+ "urunAd": "Volledige versie van Tosbi",
+ "urunAciklama": "Opent 36 levels. Eenmalig, geen abonnement.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Privacy",
+   "sartlar": "Gebruiksvoorwaarden",
+   "destek": "Hulp",
+   "dil": "Taal"
+  },
+  "magazada": "Bekijk in de App Store",
+  "yakinda": "Binnenkort in de App Store",
+  "guncel": "Laatst bijgewerkt: 22 december 2026",
+  "gizlilik": {
+   "baslik": "Privacybeleid",
+   "ozet": "Tosbi verzamelt geen gegevens over je kind. Geen account, geen reclame, geen tracking.",
+   "bolum": [
+    [
+     "Wat er op het apparaat blijft",
+     [
+      "De app bewaart deze gegevens alleen op je eigen apparaat: de gekozen taal en speelfiguur, gehaalde levels, sterren, munten en versieringen, speeldagen en speelminuten, het soort fouten, de instellingen en of de volledige versie actief is. Daarvan wordt het weekrapport op de ouderpagina gemaakt.",
+      "Er gaat niets naar ons of naar iemand anders. We vragen niet naar de naam, de leeftijd, een foto of de locatie van je kind."
+     ]
+    ],
+    [
+     "Aankoop",
+     [
+      "De volledige versie wordt verkocht door Apple. Wij zien je betaalgegevens niet. De app vraagt de appwinkel alleen wat de prijs is en of de volledige versie is gekocht. Apple geeft ons verkooptotalen waarin niet te zien is wie je bent."
+     ]
+    ],
+    [
+     "Internetverbinding",
+     [
+      "Het spel werkt zonder internet. De app maakt alleen verbinding met de appwinkel van Apple: om te kijken of de volledige versie is gekocht, om de prijs te tonen en om de aankoop te doen of te herstellen. De pagina’s van deze website gaan alleen open als je ze zelf opent vanaf de ouderpagina."
+     ]
+    ],
+    [
+     "Reclame en tracking",
+     [
+      "De app bevat geen reclame, geen analysetools en geen trackingcode van andere bedrijven."
+     ]
+    ],
+    [
+     "Gegevens wissen",
+     [
+      "Open {ayarlar} op de ouderpagina en tik op “{sifirla}” om het opgeslagen spel te verwijderen; je instellingen en je aankoop blijven bewaard. Verwijder je de app, dan zijn alle gegevens weg. Maak je reservekopieën van je apparaat, dan kan daar nog een kopie in zitten. Die beheer je bij de reservekopie-instellingen van je apparaat."
+     ]
+    ],
+    [
+     "Als je ons mailt",
+     [
+      "Mail je ons voor hulp, dan gebruiken we je adres en je bericht alleen om je te antwoorden. Als je erom vraagt, verwijderen we de mailwisseling."
+     ]
+    ],
+    [
+     "Deze website",
+     [
+      "Deze website gebruikt geen cookies en geen trackingcode."
+     ]
+    ],
+    [
+     "Wijzigingen en contact",
+     [
+      "Als deze tekst verandert, staat de nieuwe versie met de datum erbij op deze pagina. Vragen? Mail naar {mail}. Verantwoordelijk voor de app is de ontwikkelaar die op de App Store-pagina als verkoper staat vermeld."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Gebruiksvoorwaarden",
+   "ozet": "Deze voorwaarden gelden als je Tosbi downloadt en gebruikt.",
+   "bolum": [
+    [
+     "Voor wie is Tosbi?",
+     [
+      "Tosbi is gemaakt voor kinderen van 6 tot en met 8 jaar. Een ouder of voogd downloadt de app en gaat over de aankoop en de instellingen."
+     ]
+    ],
+    [
+     "Gratis deel en volledige versie",
+     [
+      "13 levels zijn gratis: de hele fruitkraam en het eerste level van elk van de zes andere buurten. De overige 36 levels open je met een eenmalige aankoop. Er is geen abonnement en er wordt niets automatisch verlengd. Je ziet de prijs in de app voordat je betaalt.",
+      "Op apparaten met hetzelfde account in de appwinkel open je de volledige versie met “{geriYukle}”, zonder opnieuw te betalen."
+     ]
+    ],
+    [
+     "Terugbetaling",
+     [
+      "De betaling loopt via Apple en Apple beslist ook over terugbetalingen. Je kunt er een aanvragen via {iade}. Na een terugbetaling gaan de 36 levels weer op slot. De sterren van je kind blijven bewaard."
+     ]
+    ],
+    [
+     "Gebruiksrecht",
+     [
+      "Je mag de app privé gebruiken op je eigen apparaten. De tekeningen, teksten en code mag je niet zonder toestemming kopiëren of verkopen. Voor al het overige geldt {eula}."
+     ]
+    ],
+    [
+     "Aansprakelijkheid",
+     [
+      "Tosbi is bedoeld om te oefenen en komt niet in de plaats van de school of de leerkracht. We doen ons best om de app goed te laten werken, maar we kunnen niet garanderen dat er nooit iets misgaat. Je wettelijke rechten als consument blijven gewoon gelden."
+     ]
+    ],
+    [
+     "Contact",
+     [
+      "Vragen? Mail naar {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Hulp",
+   "ozet": "Werkt er iets niet? Mail ons: {mail}",
+   "yaz": "Zet het model van je apparaat in je mail en vertel wat er gebeurde. Dan kunnen we je sneller helpen. De naam van je kind hoeft er niet bij.",
+   "bolum": [
+    [
+     "Ik heb de volledige versie gekocht, maar de levels zijn op slot",
+     [
+      "Ga naar de ouderpagina, open {ayarlar} en tik op “{geriYukle}”. Je moet in de appwinkel zijn ingelogd met het account waarmee je de volledige versie hebt gekocht."
+     ]
+    ],
+    [
+     "Hoe kom ik op de ouderpagina?",
+     [
+      "Tik op de knop “{veli}” op de kaart. Je ziet dan drie getallen, uitgeschreven in woorden. Tik die getallen op volgorde aan en tik daarna op “{gec}”."
+     ]
+    ],
+    [
+     "Er staat “Wachten op goedkeuring”",
+     [
+      "Je aankoopverzoek is naar de gezinsorganisator gestuurd. Na goedkeuring gaan alle buurten vanzelf open."
+     ]
+    ],
+    [
+     "Ik hoor geen geluid",
+     [
+      "Kijk of de telefoon op stil staat en of het volume hoog genoeg is. Controleer daarna in {ayarlar} of de optie “{efekt}” aanstaat."
+     ]
+    ],
+    [
+     "Hoe verander ik de taal?",
+     [
+      "Open {ayarlar} op de ouderpagina en tik op “Taal”. Op hetzelfde scherm kun je kiezen tussen de cijfers 123 en ١٢٣."
+     ]
+    ],
+    [
+     "Ik heb een nieuwe telefoon en de voortgang is weg",
+     [
+      "De voortgang staat alleen op het apparaat zelf. Zet je een reservekopie van je oude telefoon op de nieuwe, dan komt de voortgang mee. De volledige versie krijg je altijd terug met “{geriYukle}”."
+     ]
+    ],
+    [
+     "Ik wil de speeltijd beperken",
+     [
+      "Kies in {ayarlar} bij “{sure}” voor 10, 20, 30 of 45 minuten. Als de tijd om is, gaat Tosbi slapen. Je kunt 10 minuten extra geven. Daarvoor tik je weer drie getallen aan."
+     ]
+    ],
+    [
+     "Ik wil mijn geld terug",
+     [
+      "Terugbetalingen regelt Apple. Je vraagt ze aan via {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

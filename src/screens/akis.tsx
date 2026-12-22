@@ -127,7 +127,7 @@ function CardArt({ id }: { id: string }) {
       case 'kose_say': return <>{[3, 4, 6].map((k) => <Raw key={k} html={S('-34 -34 68 68', 58, 58, `<path d="M${Array.from({ length: k }, (_, i) => { const a = ((i + (k % 2 ? 0 : 0.5)) * 2 * Math.PI) / k; return `${(24 * Math.sin(a)).toFixed(1)} ${(-24 * Math.cos(a)).toFixed(1)}`; }).join('L')}z" fill="#f5c07c" stroke="#d98f45" stroke-width="7" stroke-linejoin="round"/>`)} />)}</>;
     }
   })();
-  return <div aria-hidden="true" data-konu={r} style={s('display: flex; align-items: center; justify-content: center; gap: 16px; background: #e6f5f2; border-radius: 26px; padding: 10px 26px; min-height: 72px; min-width: 200px; box-sizing: border-box; direction: ltr')}>{art}</div>;
+  return <div aria-hidden="true" data-konu={r} style={s('display: flex; align-items: center; justify-content: center; gap: 16px; background: #e6f5f2; border-radius: 26px; padding: 10px 26px; min-height: 72px; min-width: 200px; box-sizing: border-box')}>{art}</div>;
 }
 export function Yol({ r, card, lock }: { r: number; card?: number; lock?: boolean }) {
   const v = useSave(), rtl = rtlNow(), ids = [1, 2, 3, 4, 5, 6, 7].map((n) => levelId(r, n)), nx = nextIn(v, r), open = ids.map((id) => canPlay(v, id)), pay = ids.map((id) => needsPay(v, id));

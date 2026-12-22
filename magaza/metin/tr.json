@@ -32,7 +32,7 @@
     [
      "Cihazda duran bilgiler",
      [
-      "Uygulama şunları yalnız sizin cihazınıza yazar: seçilen dil ve karakter, geçilen seviyeler, yıldızlar ve altınlar, oynanan gün ve dakika, hangi tür yanlışların yapıldığı ve ayarlar. Veli bölümündeki haftalık rapor bunlardan hazırlanır.",
+      "Uygulama şunları yalnız sizin cihazınıza yazar: seçilen dil ve karakter, geçilen seviyeler, yıldızlar, altınlar ve süsler, oynanan gün ve dakika, hangi tür yanlışların yapıldığı, ayarlar ve tam sürümün açık olup olmadığı. Veli bölümündeki haftalık rapor bunlardan hazırlanır.",
       "Bu bilgiler bize ya da başka birine gönderilmez. Çocuğunuzun adını, yaşını, fotoğrafını ya da konumunu sormayız."
      ]
     ],
@@ -45,7 +45,7 @@
     [
      "İnternet kullanımı",
      [
-      "Oyun internetsiz çalışır. Uygulama yalnız satın alma ve geri yükleme sırasında Apple’ın mağazasına bağlanır. Bu sitenin sayfaları, veli bölümünden siz açarsanız açılır."
+      "Oyun internetsiz çalışır. Uygulama yalnız Apple’ın mağazasına bağlanır: tam sürümün alınıp alınmadığına bakar, fiyatını gösterir, satın almayı ve geri yüklemeyi yapar. Bu sitenin sayfaları, veli bölümünden siz açarsanız açılır."
      ]
     ],
     [
@@ -57,7 +57,7 @@
     [
      "Bilgileri silme",
      [
-      "Veli bölümündeki {ayarlar} ekranından “{sifirla}” ile oyun kaydını silebilirsiniz. Uygulamayı silerseniz bütün kayıt silinir. Cihazınızı yedekliyorsanız yedeğin içinde bir kopya kalabilir; onu cihazınızın yedek ayarlarından yönetirsiniz."
+      "Veli bölümündeki {ayarlar} ekranından “{sifirla}” ile oyun kaydını silebilirsiniz; ayarlar ve satın alımınız durur. Uygulamayı silerseniz bütün kayıt silinir. Cihazınızı yedekliyorsanız yedeğin içinde bir kopya kalabilir; onu cihazınızın yedek ayarlarından yönetirsiniz."
      ]
     ],
     [
@@ -137,13 +137,13 @@
     [
      "Veli bölümüne nasıl girerim?",
      [
-      "Haritadaki “{veli}” düğmesine dokunun. Ekranda yazıyla üç sayı görürsünüz. Onlara sırayla dokunun."
+      "Haritadaki “{veli}” düğmesine dokunun. Ekranda yazıyla üç sayı görürsünüz. Onlara sırayla dokunun, sonra “{gec}” düğmesine basın."
      ]
     ],
     [
-     "Onay bekliyor yazıyor",
+     "“Onay bekleniyor” yazıyor",
      [
-      "Satın alma isteği ailenizin düzenleyicisine gitti. Onaylandığında bütün bölgeler kendiliğinden açılır."
+      "Satın alma isteği aile yöneticisine gitti. Onaylandığında bütün bölgeler kendiliğinden açılır."
      ]
     ],
     [
@@ -155,7 +155,7 @@
     [
      "Dili nasıl değiştiririm?",
      [
-      "Veli bölümünde {ayarlar} ekranını açın ve dil satırına dokunun. Arapçada ١٢٣ ya da 123 rakamlarını da seçebilirsiniz."
+      "Veli bölümünde {ayarlar} ekranını açın ve dil satırına dokunun. Rakamları da aynı ekranda 123 ya da ١٢٣ olarak seçebilirsiniz."
      ]
     ],
     [

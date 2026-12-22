@@ -1,0 +1,182 @@
+{
+ "ad": "Tosbi: Der Mathe-Laden",
+ "alt": "Vom Plusrechnen bis zur Uhr",
+ "tanitim": "Auf dem Rücken der Schildkröte Tosbi stehen sieben kleine Läden, und Ihr Kind führt sie. Jede Bestellung ist eine Matheaufgabe, zu jedem Fehler gibt es eine Erklärung.",
+ "anahtar": "rechnen,grundschule,einmaleins,1x1,minus,teilen,brüche,uhrzeit,1. klasse,2. klasse,lernspiel",
+ "aciklama": "Tosbi ist eine riesige Schildkröte mit einer kleinen Stadt auf dem Rücken. In der Stadt gibt es sieben Läden. Ihr Kind führt sie, und jede Bestellung ist eine Matheaufgabe.\n\nDas übt Ihr Kind\n• Obststand: Plusrechnen\n• Kasse: Minusrechnen beim Rückgeld\n• Eierlager: Malnehmen mit Eiern in Reihen\n• Keksecke: Teilen, sodass alle gleich viel bekommen\n• Pizzaofen: Brüche\n• Uhrturm: Uhr lesen\n• Schaufenster: Muster und Formen\n\nBei einem Fehler\nEs gibt kein rotes Kreuz. Tosbi zeigt, woran es lag, und Ihr Kind versucht dieselbe Bestellung noch einmal.\n\nFür Eltern\nSie sehen, bei welchen Themen Ihr Kind vorankommt, wo es noch hakt und was Sie zu Hause in drei Minuten gemeinsam machen können.\n\nKostenloser Teil und Vollversion\n13 Level sind kostenlos: der ganze Obststand und das jeweils erste Level der sechs anderen Läden. Die übrigen 36 Level schalten Sie mit einem einmaligen Kauf frei. Kein Abo, keine Werbung.",
+ "cap": [
+  "Eine Mathe-Stadt auf Tosbis Rücken",
+  "Plusrechnen am Obststand",
+  "Pizza macht Brüche sichtbar",
+  "Zeiger drehen, Uhr lesen",
+  "Tosbi erklärt, woran es lag",
+  "Sie sehen, wo es noch hakt"
+ ],
+ "urunAd": "Tosbi-Vollversion",
+ "urunAciklama": "Öffnet 36 Level. Einmal zahlen, kein Abo.",
+ "site": {
+  "menu": {
+   "giris": "Tosbi",
+   "gizlilik": "Datenschutz",
+   "sartlar": "Nutzungsbedingungen",
+   "destek": "Support",
+   "dil": "Sprache"
+  },
+  "magazada": "Im App Store ansehen",
+  "yakinda": "Bald im App Store",
+  "guncel": "Zuletzt aktualisiert: 22. Dezember 2026",
+  "gizlilik": {
+   "baslik": "Datenschutzerklärung",
+   "ozet": "Tosbi sammelt keine Daten über Ihr Kind. Kein Konto, keine Werbung, kein Tracking.",
+   "bolum": [
+    [
+     "Was auf dem Gerät bleibt",
+     [
+      "Die App speichert Folgendes nur auf Ihrem Gerät: die gewählte Sprache und Figur, geschaffte Level, Sterne, Münzen und Deko, Spieltage und Spielminuten, die Art der Fehler, die Einstellungen und ob die Vollversion aktiv ist. Daraus entsteht der Wochenbericht im Elternbereich.",
+      "Nichts davon wird an uns oder an andere gesendet. Wir fragen nicht nach Name, Alter, Foto oder Standort Ihres Kindes."
+     ]
+    ],
+    [
+     "Kauf",
+     [
+      "Die Vollversion wird von Apple verkauft. Ihre Zahlungsdaten sehen wir nicht. Die App erfährt vom Store nur den Preis und ob die Vollversion gekauft wurde. Apple gibt uns zusammengefasste Verkaufsberichte, in denen nicht zu erkennen ist, wer Sie sind."
+     ]
+    ],
+    [
+     "Internetverbindung",
+     [
+      "Das Spiel funktioniert ohne Internet. Die App verbindet sich nur mit dem Store von Apple: um zu prüfen, ob die Vollversion gekauft wurde, um den Preis anzuzeigen und um die Vollversion zu kaufen oder den Kauf wiederherzustellen. Die Seiten dieser Website öffnen sich nur, wenn Sie sie selbst im Elternbereich aufrufen."
+     ]
+    ],
+    [
+     "Werbung und Tracking",
+     [
+      "Die App enthält keine Werbung, keine Analyse-Tools und keinen Tracking-Code anderer Firmen."
+     ]
+    ],
+    [
+     "Daten löschen",
+     [
+      "Im Elternbereich finden Sie in den {ayarlar} den Punkt „{sifirla}“. Damit entfernen Sie den Spielstand; Einstellungen und Kauf bleiben erhalten. Wenn Sie die App löschen, sind alle Daten weg. Falls Sie Ihr Gerät sichern, kann im Backup eine Kopie erhalten bleiben. Diese verwalten Sie in den Backup-Einstellungen Ihres Geräts."
+     ]
+    ],
+    [
+     "Wenn Sie uns schreiben",
+     [
+      "Wenn Sie uns eine E-Mail an den Support schicken, verwenden wir Ihre Adresse und Ihre Nachricht nur, um Ihnen zu antworten. Auf Wunsch löschen wir den gesamten E-Mail-Verkehr mit Ihnen."
+     ]
+    ],
+    [
+     "Diese Website",
+     [
+      "Diese Website verwendet keine Cookies und keinen Tracking-Code."
+     ]
+    ],
+    [
+     "Änderungen und Kontakt",
+     [
+      "Wenn sich dieser Text ändert, steht die neue Fassung mit Datum auf dieser Seite. Bei Fragen: {mail}. Verantwortlich für die App ist der Entwickler, der auf der App-Store-Seite als Anbieter angegeben ist."
+     ]
+    ]
+   ]
+  },
+  "sartlar": {
+   "baslik": "Nutzungsbedingungen",
+   "ozet": "Diese Bedingungen gelten, wenn Sie Tosbi herunterladen und nutzen.",
+   "bolum": [
+    [
+     "Für wen Tosbi gedacht ist",
+     [
+      "Tosbi ist für Kinder von 6 bis 8 Jahren. Ein Elternteil oder eine andere sorgeberechtigte Person lädt die App herunter und kümmert sich um Kauf und Einstellungen."
+     ]
+    ],
+    [
+     "Kostenloser Teil und Vollversion",
+     [
+      "13 Level sind kostenlos: der ganze Obststand und das jeweils erste Level der sechs anderen Stationen. Die übrigen 36 Level schalten Sie mit einem einmaligen Kauf frei. Es gibt kein Abo und keine Zahlung, die sich automatisch wiederholt. Den Preis sehen Sie in der App, bevor Sie zahlen.",
+      "Auf Geräten mit demselben Store-Konto öffnen Sie die Vollversion mit „{geriYukle}“, ohne noch einmal zu zahlen."
+     ]
+    ],
+    [
+     "Erstattung",
+     [
+      "Die Zahlung läuft über Apple, und Apple entscheidet auch über Erstattungen. Eine Erstattung beantragen Sie unter {iade}. Nach einer Erstattung sind die 36 Level wieder gesperrt, die Sterne Ihres Kindes bleiben."
+     ]
+    ],
+    [
+     "Nutzungsrecht",
+     [
+      "Sie dürfen die App auf Ihren eigenen Geräten für private Zwecke nutzen. Zeichnungen, Texte und Code dürfen Sie ohne Erlaubnis weder kopieren noch verkaufen. Für alles Weitere gilt {eula}."
+     ]
+    ],
+    [
+     "Haftung",
+     [
+      "Tosbi ist zum Üben da und ersetzt weder die Schule noch eine Lehrkraft. Wir arbeiten daran, dass die App gut läuft, können aber nicht garantieren, dass nie ein Fehler auftritt. Ihre gesetzlichen Verbraucherrechte bleiben davon unberührt."
+     ]
+    ],
+    [
+     "Kontakt",
+     [
+      "Bei Fragen: {mail}"
+     ]
+    ]
+   ]
+  },
+  "destek": {
+   "baslik": "Support",
+   "ozet": "Etwas funktioniert nicht? Schreiben Sie uns: {mail}",
+   "yaz": "Nennen Sie in Ihrer E-Mail Ihr Gerätemodell und beschreiben Sie, was passiert ist. Dann können wir schneller helfen. Den Namen Ihres Kindes brauchen wir nicht.",
+   "bolum": [
+    [
+     "Ich habe die Vollversion gekauft, aber die Level sind gesperrt",
+     [
+      "Öffnen Sie im Elternbereich die {ayarlar} und tippen Sie auf „{geriYukle}“. Sie müssen dafür mit dem Store-Konto angemeldet sein, mit dem Sie gekauft haben."
+     ]
+    ],
+    [
+     "Wie komme ich in den Elternbereich?",
+     [
+      "Tippen Sie auf der Karte auf „{veli}“. Dann stehen dort drei Zahlen in Worten. Tippen Sie diese Zahlen nacheinander an und dann auf „{gec}“."
+     ]
+    ],
+    [
+     "In der App steht „Warten auf Zustimmung“",
+     [
+      "Ihre Kaufanfrage ist beim Familienorganisator. Nach der Zustimmung öffnen sich alle Stationen von selbst."
+     ]
+    ],
+    [
+     "Es ist kein Ton zu hören",
+     [
+      "Prüfen Sie, ob das Handy stummgeschaltet oder zu leise gestellt ist. Sehen Sie dann in den {ayarlar} nach, ob die Option „{efekt}“ eingeschaltet ist."
+     ]
+    ],
+    [
+     "Wie ändere ich die Sprache?",
+     [
+      "Öffnen Sie im Elternbereich die {ayarlar} und tippen Sie auf „Sprache“. Dort können Sie auch zwischen den Ziffern 123 und ١٢٣ wählen."
+     ]
+    ],
+    [
+     "Ich habe ein neues Handy und der Spielstand fehlt",
+     [
+      "Der Spielstand liegt nur auf dem Gerät. Wenn Sie das neue Handy mit einem Backup des alten einrichten, ist er wieder da. Die Vollversion bekommen Sie mit „{geriYukle}“ jederzeit zurück."
+     ]
+    ],
+    [
+     "Ich möchte die Spielzeit begrenzen",
+     [
+      "Wählen Sie in den {ayarlar} unter „{sure}“ 10, 20, 30 oder 45 Minuten. Wenn die Zeit um ist, schläft Tosbi ein. Sie können dann 10 Minuten dazugeben: Dafür tippen Sie wieder drei Zahlen an."
+     ]
+    ],
+    [
+     "Ich möchte mein Geld zurück",
+     [
+      "Um Erstattungen kümmert sich Apple. Den Antrag stellen Sie unter {iade}."
+     ]
+    ]
+   ]
+  }
+ }
+}

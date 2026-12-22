@@ -32,7 +32,7 @@
     [
      "What stays on the device",
      [
-      "The app saves these only on your device: the chosen language and character, finished levels, stars and coins, days and minutes played, the kinds of mistakes made, and the settings. The weekly report for parents is made from them.",
+      "The app saves these only on your device: the chosen language and character, finished levels, stars, coins and decorations, days and minutes played, the kinds of mistakes made, the settings, and whether the full version is open. The weekly report for parents is made from them.",
       "None of this is sent to us or to anyone else. We don’t ask for your child’s name, age, photo or location."
      ]
     ],
@@ -45,7 +45,7 @@
     [
      "Internet use",
      [
-      "The game works offline. The app connects to Apple’s store only for buying and restoring. The pages of this site open only when you open them from the parents’ area."
+      "The game works offline. The app connects only to Apple’s store: to check whether the full version was bought, to show its price, and to buy or restore it. The pages of this site open only when you open them from the parents’ area."
      ]
     ],
     [
@@ -57,7 +57,7 @@
     [
      "Deleting the information",
      [
-      "In {ayarlar}, inside the parents’ area, “{sifirla}” deletes the game record. Deleting the app deletes everything. If you back up your device, a copy may stay in the backup; you manage it in your device’s backup settings."
+      "In {ayarlar}, inside the parents’ area, “{sifirla}” deletes the game record; your settings and your purchase stay. Deleting the app deletes everything. If you back up your device, a copy may stay in the backup; you manage it in your device’s backup settings."
      ]
     ],
     [
@@ -137,7 +137,7 @@
     [
      "How do I get into the parents’ area?",
      [
-      "Tap “{veli}” on the map. You will see three numbers written as words. Tap those numbers in order."
+      "Tap “{veli}” on the map. You will see three numbers written as words. Tap those numbers in order, then tap “{gec}”."
      ]
     ],
     [
@@ -155,7 +155,7 @@
     [
      "How do I change the language?",
      [
-      "Open {ayarlar} in the parents’ area and tap the language row. In Arabic you can also choose between the digits ١٢٣ and 123."
+      "Open {ayarlar} in the parents’ area and tap the language row. On the same screen you can choose between the numerals 123 and ١٢٣."
      ]
     ],
     [
