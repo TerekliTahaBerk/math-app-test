@@ -9,9 +9,9 @@
 | 4 12 dil | bitti | 12 dil x 3 boy x bütün ekranlar: taşma ve eksik çeviri 0; Arapça 91 ekrana gözle bakıldı, iki kusur düzeltildi; mağaza ve site metinleri 12 dilde |
 | 5 Cila | bitti | VoiceOver adları 12 dilde (12 test), iPad yatay/bölünmüş 9 pencere x 3 dil (27 test), açılış 1,5-2,0 sn (Debug, simülatör), uygulama sürecinin ağ bağlantısı yok, `ses/satirlar.csv` 796 cümle x 12 dil |
 | 6 Site | bitti | https://tosbi.digiones.com : 48 sayfa 200, HTTPS dışarıdan doğrulandı |
-| 7 TestFlight | | |
-| 8 Mağaza sayfası | | |
-| 9 Bağımsız denetim | | |
+| 7 TestFlight | kullanıcıyı bekliyor | Arşiv oluşuyor; imza, macOS anahtar zinciri onayında duruyor. Onaydan sonra `scripts/testflight.sh` yükler ve sürüme bağlar |
+| 8 Mağaza sayfası | derleme, telefon ve ürün bağlama hariç bitti | `node scripts/magaza-dogrula.mjs`: 13 yerel, 234/234 görsel, 0 fark; ürün READY_TO_SUBMIT |
+| 9 Bağımsız denetim | sürüyor | |
 
 ## Test komutları
 - `npm run tip`, `npm run lint`
@@ -26,3 +26,5 @@
 - `node scripts/magaza-denetle.mjs`: mağaza ve site metinlerinin sınırları
 - `node scripts/magaza-gorsel.mjs`: 13 mağaza dilinin görselleri (`cikti/magaza/`)
 - `node scripts/site-uret.mjs`: siteyi `site/public` içine üretir
+- `scripts/testflight.sh`: arşivler, yükler, işlenmesini bekler, sürüme bağlar
+- `node scripts/magaza-yukle.mjs <adım>`: App Store sayfasını doldurur; `node scripts/magaza-dogrula.mjs`: geri okuyup karşılaştırır

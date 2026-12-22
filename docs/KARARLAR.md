@@ -56,3 +56,11 @@ Tasarımın açık bıraktığı ya da iki yerde farklı söylediği konularda v
 - Ses dosyaları cümleye göre adlandırılır; tekrar oyununda sayılar rastgele olduğu için sipariş ve ders sesi yalnız ilk oyundaki 203 siparişte çalar.
 - iPad'de pencere en az 320x667 olur; daha küçüğünde düğmeler 56 puntonun altına inerdi.
 - Oyun sesi sessiz anahtarına uyar ve çalan müziği kesmez.
+
+## TestFlight ve mağaza sayfası
+- İmza, macOS'un onay penceresinde durdu. `~/.appstoreconnect` içindeki parola ve anahtar dosyalarıyla bu pencere atlatılmadı; izin yalnız API anahtarı içindi.
+- Yalnız Tosbi için "Tosbi App Store" imza profili ve "Ic test" iç test grubu açıldı; gruba yalnız hesap sahibi eklendi.
+- Fransızca mağaza adında dar boşluk yerine normal boşluk var: Apple ötekini kabul etmiyor.
+- Yaş yanıtlarının hepsi "yok": şiddet, reklam, sohbet, kullanıcı içeriği, serbest web erişimi bulunmuyor. Veli kapısı "ebeveyn denetimi" sayılmadı.
+- Dağıtım 175 ülkenin hepsi. Çin ve AB (DSA) için gereken hukuki beyanlar kullanıcıya bırakıldı.
+- İnceleme iletişimi e-postası olarak destek adresi kullanılır; telefon depoya yazılmaz.

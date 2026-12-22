@@ -1,4 +1,4 @@
-// App Store Connect'teki Tosbi sayfasını doldurur: node scripts/magaza-yukle.mjs metin|kunye|fiyat|dagitim|urun|inceleme|gorsel
+// App Store Connect'teki Tosbi sayfasını doldurur: node scripts/magaza-yukle.mjs metin|kunye|fiyat|dagitim|urun|inceleme|gorsel|derleme
 // Var olanı günceller, eksik olanı oluşturur; hiçbir şeyi silmez. İncelemeye gönderme adımı bilerek yoktur.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -45,11 +45,24 @@ const ADIM = {
   },
   async inceleme() {
     const s = await surum(), v = (await asc('GET', `/v1/appStoreVersions/${s.id}/appStoreReviewDetail`)).data;
-    if (!/^\+\d[\d ]{7,}$/.test(process.env.TELEFON ?? '')) throw new Error("Apple telefon istiyor: TELEFON='+90 …' node scripts/magaza-yukle.mjs inceleme"); // numara depoya yazılmaz
+    // Telefon depoya yazılmaz: TELEFON='+90 …' node scripts/magaza-yukle.mjs inceleme
+    if (!process.env.TELEFON) throw new Error('Apple bu kaydı telefonsuz kabul etmiyor: başına TELEFON="+90 …" yaz');
     const oz = { contactPhone: process.env.TELEFON, contactFirstName: 'Taha Berk', contactLastName: 'Terekli', contactEmail: U.destek, demoAccountRequired: false, notes: fs.readFileSync('magaza/inceleme-notu.txt', 'utf8').trim() };
     if (v) await asc('PATCH', `/v1/appStoreReviewDetails/${v.id}`, { data: { type: 'appStoreReviewDetails', id: v.id, attributes: oz } });
     else await asc('POST', '/v1/appStoreReviewDetails', { data: { type: 'appStoreReviewDetails', attributes: oz, relationships: { appStoreVersion: rel('appStoreVersions', s.id) } } });
-    console.log('inceleme notu tamam');
+    console.log('inceleme bilgisi tamam');
+  },
+  /** Yüklenen derlemenin işlenmesini bekler ve sürüme bağlar. */
+  async derleme() {
+    const son = Date.now() + 45 * 60_000; let onceki = '';
+    for (;;) {
+      const d = (await asc('GET', `/v1/builds?filter[app]=${APP}&filter[version]=${U.derleme}&filter[preReleaseVersion.version]=${U.surum}&limit=5`)).data[0], hal = d?.attributes.processingState ?? 'henüz listede değil';
+      if (hal !== onceki) console.log('derleme', `${U.surum} (${U.derleme}):`, (onceki = hal));
+      if (hal === 'VALID') { const s = await surum(); await asc('PATCH', `/v1/appStoreVersions/${s.id}/relationships/build`, rel('builds', d.id)); console.log('sürüme bağlandı'); return; }
+      if (hal === 'INVALID' || hal === 'FAILED') throw new Error('Apple derlemeyi kabul etmedi');
+      if (Date.now() > son) throw new Error('45 dakikada işlenmedi; sonra yeniden çalıştır: node scripts/magaza-yukle.mjs derleme');
+      await new Promise((c) => setTimeout(c, 30_000));
+    }
   },
   async gorsel() {
     const s = await surum(), is = [];

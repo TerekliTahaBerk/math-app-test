@@ -18,3 +18,5 @@ cat > "$B/cikis.plist" <<P
 <plist version="1.0"><dict><key>method</key><string>app-store-connect</string><key>destination</key><string>${HEDEF:-upload}</string><key>teamID</key><string>G2FJ8944LT</string><key>signingStyle</key><string>manual</string><key>signingCertificate</key><string>Apple Distribution</string><key>provisioningProfiles</key><dict><key>com.digiones.tosbi</key><string>$PROFIL</string></dict><key>uploadSymbols</key><true/><key>manageAppVersionAndBuildNumber</key><false/></dict></plist>
 P
 xcodebuild -exportArchive -archivePath "$B/Tosbi.xcarchive" -exportOptionsPlist "$B/cikis.plist" -exportPath "$B/cikis" "${K[@]}" 2>&1 | gizle | tee "$B/yukle.log" | grep -E "error|EXPORT|Upload|Progress" | tail -12
+grep -q 'EXPORT SUCCEEDED' "$B/yukle.log" || exit 1
+[ "${HEDEF:-upload}" = upload ] && node scripts/magaza-yukle.mjs derleme
