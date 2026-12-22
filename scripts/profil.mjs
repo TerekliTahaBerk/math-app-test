@@ -1,5 +1,6 @@
-// Tosbi için App Store imza profilini bulur ya da oluşturur ve kurar; adını yazar. Sertifika ve anahtar oluşturmaz.
+// Tosbi için App Store imza profilini bulur ya da oluşturur ve kurar; adını ve içindeki sertifikanın parmak izini yazar (hesapta aynı adlı birden çok sertifika olabilir). Sertifika ve anahtar oluşturmaz.
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import { asc as istek } from './asc.mjs';
@@ -12,4 +13,5 @@ let p = (await istek('GET', `/v1/profiles?filter[name]=${encodeURIComponent(AD)}
 p ??= (await istek('POST', '/v1/profiles', { data: { type: 'profiles', attributes: { name: AD, profileType: 'IOS_APP_STORE' }, relationships: { bundleId: { data: { type: 'bundleIds', id: paket.id } }, certificates: { data: [{ type: 'certificates', id: sert.id }] } } } })).data;
 const dir = `${os.homedir()}/Library/Developer/Xcode/UserData/Provisioning Profiles`; fs.mkdirSync(dir, { recursive: true });
 fs.writeFileSync(`${dir}/${p.attributes.uuid}.mobileprovision`, Buffer.from(p.attributes.profileContent, 'base64'));
-console.log(AD);
+const [c] = (await istek('GET', `/v1/profiles/${p.id}/certificates`)).data;
+console.log(`${AD}|${crypto.createHash('sha1').update(Buffer.from(c.attributes.certificateContent, 'base64')).digest('hex').toUpperCase()}`);
